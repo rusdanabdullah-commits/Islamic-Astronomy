@@ -1172,6 +1172,7 @@
           <li><a href="https://science.nasa.gov/mission/webb/early-universe/">NASA Webb · เอกภพยุคแรก</a></li>
           <li><a href="https://science.nasa.gov/asset/webb/first-stars-timeline-of-the-universe/">NASA · ลำดับเวลาเอกภพและดาวรุ่นแรก</a></li>
           <li><a href="https://science.nasa.gov/universe/stars/">NASA · วัฏจักรของดาวฤกษ์</a></li>
+          <li><a href="https://science.nasa.gov/solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/">NASA · การหาดาวเหนือจากดาวชี้ในกลุ่มดาวหมีใหญ่</a></li>
           <li><a href="https://plato.stanford.edu/entries/cosmology/">Stanford Encyclopedia of Philosophy · Philosophy of Cosmology</a></li>
           <li><a href="https://thaiastro.nectec.or.th/library/article/88-iau-constellations/">สมาคมดาราศาสตร์ไทย · ชื่อกลุ่มดาว 88 กลุ่ม</a></li>
           <li><a href="https://iauarchive.eso.org/public/themes/constellations/">IAU · ขอบเขตกลุ่มดาว</a></li>
@@ -2919,9 +2920,27 @@
             <select id="starFilterSelect" onchange="filterConstellations()">
               <option value="all">ทุกกลุ่มดาว</option>
               <option value="zodiac">กลุ่มดาวจักรราศีตามประเพณี 12 กลุ่ม</option>
+              <option value="qibla">หาทิศกิบลัตจากดวงดาว</option>
             </select>
           </label>
         </div>
+        <section id="starQiblaGuide" class="reader-prose reader-section" hidden>
+          <h3>หาทิศกิบลัตโดยอ้างอิงดาวเหนือ</h3>
+          <ol>
+            <li>มองหาดาว Merak และ Dubhe ที่ขอบกระบวยใหญ่ในกลุ่มดาวหมีใหญ่ ลากแนวจาก Merak ผ่าน Dubhe ออกไปราว 5 เท่าของระยะระหว่างดาวทั้งสอง จะพบดาวเหนือ (Polaris) ในกลุ่มดาวหมีเล็ก</li>
+            <li>มองลงจากดาวเหนือในแนวดิ่งถึงขอบฟ้าเพื่อประมาณทิศเหนือจริง ในประเทศไทยดาวเหนืออยู่ค่อนข้างต่ำ จึงควรมองหาจากจุดที่ขอบฟ้าทิศเหนือเปิดโล่ง</li>
+            <li>เลือกจังหวัดแล้วหันจากทิศเหนือไปตามมุมที่แสดง</li>
+          </ol>
+          <div class="reader-controls">
+            <label for="starQiblaProvince">จังหวัด</label>
+            <select id="starQiblaProvince" onchange="updateStarQibla()">
+              ${THAI_PROVINCES.map((province, index) => `<option value="${index}">${province.name}</option>`).join('')}
+            </select>
+          </div>
+          <p id="starQiblaResult" role="status"></p>
+          <p>ดาวเหนืออยู่ใกล้ขั้วฟ้าเหนือ จึงใช้หาทิศโดยประมาณได้ ค่ามุมด้านบนอ้างอิงพิกัดประจำจังหวัด หากต้องการใช้พิกัดของคุณ ให้เปิด <a href="#qibla">เครื่องคำนวณทิศกิบลัต</a></p>
+          <p><a href="https://science.nasa.gov/solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/">NASA · วิธีหาดาวเหนือ</a></p>
+        </section>
         <p id="constellationCount" class="reader-meta" role="status"></p>
         <div id="constellationTableBody" class="constellation-index"></div>
         <details class="reader-disclosure reader-section">
@@ -2942,7 +2961,11 @@
       const tbody = document.getElementById('constellationTableBody');
       if (!tbody) return;
 
+      document.getElementById('starQiblaGuide').hidden = mode !== 'qibla';
+      if (mode === 'qibla') updateStarQibla();
+
       const filtered = CONSTELLATIONS_88.filter(c => {
+        if (mode === 'qibla' && c.en !== 'Ursa Major' && c.en !== 'Ursa Minor') return false;
         if (mode === 'zodiac' && !c.z) return false;
         if (!q) return true;
         return (
@@ -2965,6 +2988,15 @@
             ${constellationChartMarkup(c.no - 1)}
           </div>
         </details>`).join('') || '<p class="reader-empty">ไม่พบกลุ่มดาว ลองใช้ชื่อภาษาอื่นหรือล้างตัวกรอง</p>';
+    }
+
+    function updateStarQibla() {
+      const province = THAI_PROVINCES[Number(document.getElementById('starQiblaProvince').value)];
+      const {azimuth, westFromNorth} = computeQiblaData(province.lat, province.lon);
+      const direction = azimuth > 180 ? 'ทวนเข็มนาฬิกา' : 'ตามเข็มนาฬิกา';
+      const turn = Math.min(azimuth, westFromNorth).toFixed(1);
+      document.getElementById('starQiblaResult').textContent =
+        `หัน${direction} ${turn}° จากทิศเหนือจริง (มุมทิศ ${azimuth.toFixed(1)}°)`;
     }
 
     function renderSphereModal(container) {

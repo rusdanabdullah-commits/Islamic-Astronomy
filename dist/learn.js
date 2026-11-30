@@ -71,6 +71,7 @@ const learningActivities = {
       explanation: 'มินตากา อัลนิลัม และอัลนิตัก คือดาวสามดวงที่เรียงกันเป็นเข็มขัดนายพราน (Orion’s Belt)',
       next: 'ค้นหากลุ่มดาวนายพราน',
       action() {
+        document.getElementById('starFilterSelect').value = 'all';
         document.getElementById('starSearchInput').value = 'Orion';
         filterConstellations();
         revealLearningTarget(document.getElementById('starSearchInput'));

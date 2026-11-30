@@ -59,6 +59,7 @@ async function openConstellationChart(disclosure, index) {
       <canvas width="640" height="380" role="img" aria-label="เส้นเชื่อมดาวใน${group.th}"></canvas>
       <div class="star-chart-controls">
         <label><input type="checkbox" checked class="show-star-lines"> แสดงเส้นเชื่อม</label>
+        <label><input type="checkbox" checked class="show-star-names"> แสดงชื่อดาว</label>
         <label>เลือกดาว <select class="chart-star-picker">
           <option value="">ดูทั้งกลุ่ม</option>
           ${names.map((name, i) => `<option value="${i}">${name}</option>`).join('')}
@@ -73,13 +74,14 @@ async function openConstellationChart(disclosure, index) {
       const selected = picker.value === '' ? null : Number(picker.value);
       const neighbors = new Set(edges.filter(edge => edge.includes(selected)).map(edge => edge.find(i => i !== selected)));
       content.querySelector('.star-chart-reading').textContent = selected === null
-        ? 'เลือกดาวเพื่อดูว่าลากเส้นไปยังดาวดวงใด'
+        ? 'เลือกดาวเพื่อเน้นจุดและเส้นที่เชื่อมกัน เปิดรายชื่อคู่ดาวด้านล่างเพื่ออ่านชื่อในบริเวณที่จุดดาวอยู่ชิดกัน'
         : names[selected] + ' เชื่อมกับ ' + [...neighbors].map(i => names[i]).join(', ');
-      drawConstellationChart(canvas, data, points, edges, names, selected, neighbors, lines.checked);
+      drawConstellationChart(canvas, data, points, edges, names, selected, neighbors, lines.checked, labels.checked);
     }
     const canvas = content.querySelector('canvas');
     const picker = content.querySelector('.chart-star-picker');
     const lines = content.querySelector('.show-star-lines');
+    const labels = content.querySelector('.show-star-names');
     const points = projectConstellationStars(data.stars);
     const edges = [];
     const seen = new Set();
@@ -146,7 +148,7 @@ function projectConstellationStars(stars) {
   return points.map(([px, py]) => [320 + (px - (left + right) / 2) * scale, 190 + (py - (top + bottom) / 2) * scale]);
 }
 
-function drawConstellationChart(canvas, data, points, edges, names, active, neighbors, showLines) {
+function drawConstellationChart(canvas, data, points, edges, names, active, neighbors, showLines, showNames) {
   const ctx = logicalCanvas(canvas, 640, 380);
   if (!ctx) return;
   const glow = ctx.createRadialGradient(285, 145, 5, 320, 190, 390);
@@ -170,11 +172,43 @@ function drawConstellationChart(canvas, data, points, edges, names, active, neig
     ctx.beginPath();
     ctx.arc(x, y, Math.max(2.3, 5.5 - mag * .55) + (active === i ? 2 : 0), 0, Math.PI * 2);
     ctx.fill();
-    if (!(active === i || (active === null && mag <= 2.2))) return;
-    ctx.font = '600 15px system-ui';
-    ctx.textAlign = x > 490 ? 'right' : 'left';
-    ctx.fillText(names[i], x + (x > 490 ? -9 : 9), y - 9, 135);
   });
+  if (!showNames) return;
+
+  const order = points.map((_, i) => i).sort((a, b) =>
+    Number(b === active) - Number(a === active) ||
+    Number(neighbors.has(b)) - Number(neighbors.has(a)) ||
+    data.stars[a][3] - data.stars[b][3]
+  );
+  const occupied = points.map(([x, y]) => ({left: x - 7, right: x + 7, top: y - 7, bottom: y + 7}));
+  ctx.font = '600 15px system-ui';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  for (const i of order) {
+    const [x, y] = points[i];
+    const width = Math.ceil(ctx.measureText(names[i]).width) + 6;
+    const positions = [[10, -20], [10, 3], [-width - 10, -20], [-width - 10, 3],
+      [10, -38], [10, 20], [-width - 10, -38], [-width - 10, 20]];
+    const label = positions.map(([dx, dy]) => ({
+      left: x + dx, right: x + dx + width, top: y + dy, bottom: y + dy + 18
+    })).find(box => box.left >= 3 && box.right <= 637 && box.top >= 3 && box.bottom <= 377 &&
+      !occupied.some(other => box.left < other.right && box.right > other.left &&
+        box.top < other.bottom && box.bottom > other.top));
+    if (!label) continue;
+    occupied.push(label);
+    ctx.strokeStyle = '#a8b6ca';
+    ctx.lineWidth = .75;
+    ctx.beginPath();
+    const edge = label.left > x ? label.left : label.right;
+    ctx.moveTo(x + Math.sign(edge - x) * 6, y);
+    ctx.lineTo(edge, label.top + 9);
+    ctx.stroke();
+    ctx.strokeStyle = '#07111d';
+    ctx.lineWidth = 3;
+    ctx.fillStyle = active === i || neighbors.has(i) ? '#ffe4a3' : '#f1f6ff';
+    ctx.strokeText(names[i], label.left + 3, label.top + 1);
+    ctx.fillText(names[i], label.left + 3, label.top + 1);
+  }
 }
 
 function startHomepageExperience() {
