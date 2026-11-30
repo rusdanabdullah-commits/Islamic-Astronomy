@@ -1,0 +1,52 @@
+.instrument-lab { display: grid; gap: clamp(1rem, 3vw, 1.6rem); }
+.instrument-choice { display: flex; flex-wrap: wrap; gap: .45rem; }
+.instrument-choice button { min-height: 44px; padding-inline: .85rem; }
+.instrument-choice [aria-pressed=true] { background: #25493d; color: #fffbeb; border-color: #25493d; }
+.instrument-intro p:last-child { max-width: 72ch; margin-top: .55rem; }
+.instrument-workspace { display: grid; gap: .8rem; }
+.instrument-controls, .instrument-adjust { display: flex; gap: .5rem .9rem; flex-wrap: wrap; align-items: end; }
+.instrument-controls label, .instrument-adjust label { flex: 1 1 145px; display: grid; gap: .3rem; min-width: 0; color: var(--reader-ink); font-size: .9rem; }
+.instrument-controls label[hidden] { display: none; }
+.instrument-controls select, .instrument-controls input[type=date] {
+  width: 100%; max-width: 100%; min-width: 0; min-height: 44px; font: inherit;
+  padding: .35rem .55rem; border: 1px solid #a6a292; border-radius: 6px; background: #fffefa; color: #182838;
+}
+.instrument-controls input[type=date] { margin: 0; }
+.instrument-controls input[type=range], .instrument-adjust input[type=range] { width: 100%; min-height: 26px; accent-color: #815434; }
+.instrument-controls output, .instrument-adjust output { color: #65462c; font-family: var(--font-data); }
+.instrument-figure { margin: 0; }
+.instrument-figure canvas { width: 100%; height: auto; aspect-ratio: 7 / 4; display: block; border-radius: 10px; touch-action: none; cursor: grab; }
+.instrument-figure canvas:active { cursor: grabbing; }
+.instrument-figure figcaption, .instrument-artifact figcaption { margin-top: .45rem; font-size: .85rem; color: var(--reader-muted); }
+.instrument-readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr)); gap: 1px; background: #d8d3c2; border: 1px solid #d8d3c2; border-radius: 7px; overflow: hidden; }
+.instrument-readings div { background: #f2eadb; padding: .55rem .65rem; }
+.instrument-readings dt { font-size: .84rem; }
+.instrument-readings dd { margin: .2rem 0 0; font: 600 1.1rem var(--font-data); }
+.instrument-hint { color: #25493d; font-weight: 650; }
+.instrument-explanation { border-top: 1px solid var(--reader-line); padding-top: 1rem; }
+.instrument-explanation ol { padding-inline-start: 1.45rem; margin-bottom: .8rem; }
+.instrument-explanation li + li, .instrument-explanation p + p { margin-top: .4rem; }
+.instrument-artifact { margin: .8rem 0; }
+.instrument-artifact img { display: block; width: 160px; max-width: 100%; height: auto; border-radius: 6px; }
+@media (max-width: 520px) {
+  .instrument-controls label, .instrument-adjust label { flex-basis: 125px; }
+}
+.instrument-view-actions { display: flex; justify-content: flex-end; margin-bottom: .45rem; }
+.instrument-viewport { overflow: hidden; border-radius: 10px; }
+.instrument-viewport.instrument-enlarged { overflow: auto; max-height: 58dvh; }
+.instrument-viewport.instrument-enlarged canvas { width: max(1120px, 155%); max-width: none; touch-action: pan-x pan-y; cursor: auto; }
+.ritual-practice { border: 1px solid #c5b99e; padding: clamp(.8rem, 3vw, 1.4rem); border-radius: 9px; background: #faf5e9; }
+.ritual-practice summary { cursor: pointer; font-weight: 700; padding-block: .38rem; }
+.ritual-practice ol { padding-inline-start: 1.4rem; margin-block: .55rem .9rem; }
+.ritual-actions, .ritual-criteria, .ritual-result, .ritual-status { margin-block: .65rem; }
+.ritual-actions button:disabled { opacity: .45; cursor: default; }
+.ritual-criteria input { width: 100%; min-height: 44px; color: #182838; background: #fffefa; border: 1px solid #a6a292; border-radius: 6px; padding: .45rem; font: inherit; }
+.ritual-status { color: #25493d; font-weight: 650; }
+.ritual-formulas { border-top: 1px solid #d8d3c2; margin-top: 1rem; }
+.instrument-view-actions { gap: .45rem; flex-wrap: wrap; }
+.instrument-3d-controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .6rem; }
+.instrument-3d-controls [hidden], .instrument-3d-controls[hidden], #instrument-3d-host[hidden] { display: none; }
+#instrument-3d-host { width: 100%; height: clamp(310px, 59vh, 620px); border-radius: 12px; overflow: hidden; background: #172b36; }
+#instrument-3d-host canvas { width: 100%; height: 100%; cursor: grab; touch-action: none; }
+#instrument-3d-host canvas:active { cursor: grabbing; }
+.instrument-3d-status:not(:empty), .instrument-3d-legend { color: var(--reader-muted); font-size: .875rem; margin-block: .35rem; }
