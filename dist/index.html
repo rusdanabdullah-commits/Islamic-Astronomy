@@ -1173,6 +1173,10 @@
           <li><a href="https://science.nasa.gov/asset/webb/first-stars-timeline-of-the-universe/">NASA · ลำดับเวลาเอกภพและดาวรุ่นแรก</a></li>
           <li><a href="https://science.nasa.gov/universe/stars/">NASA · วัฏจักรของดาวฤกษ์</a></li>
           <li><a href="https://science.nasa.gov/solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/">NASA · การหาดาวเหนือจากดาวชี้ในกลุ่มดาวหมีใหญ่</a></li>
+          <li><a href="https://assa.saao.ac.za/wp-content/uploads/sites/23/2024/01/Celestial-direction-finding.pdf">Astronomical Society of Southern Africa · Celestial Direction Finding</a></li>
+          <li><a href="https://aladin.cds.unistra.fr/hips/">CDS / STScI · ภาพสำรวจ DSS2 สี</a></li>
+          <li><a href="https://astronomycenter.net/pdf/polasik.pdf">Polašik · ที่มาชื่อดาวเข็มขัดนายพราน</a></li>
+          <li><a href="https://assets.cambridge.org/97805217/14051/excerpt/9780521714051_excerpt.pdf">Cambridge University Press · ที่มาชื่อ Rigel, Fomalhaut และ Sirius</a></li>
           <li><a href="https://plato.stanford.edu/entries/cosmology/">Stanford Encyclopedia of Philosophy · Philosophy of Cosmology</a></li>
           <li><a href="https://thaiastro.nectec.or.th/library/article/88-iau-constellations/">สมาคมดาราศาสตร์ไทย · ชื่อกลุ่มดาว 88 กลุ่ม</a></li>
           <li><a href="https://iauarchive.eso.org/public/themes/constellations/">IAU · ขอบเขตกลุ่มดาว</a></li>
@@ -2925,21 +2929,10 @@
           </label>
         </div>
         <section id="starQiblaGuide" class="reader-prose reader-section" hidden>
-          <h3>หาทิศกิบลัตโดยอ้างอิงดาวเหนือ</h3>
-          <ol>
-            <li>มองหาดาว Merak และ Dubhe ที่ขอบกระบวยใหญ่ในกลุ่มดาวหมีใหญ่ ลากแนวจาก Merak ผ่าน Dubhe ออกไปราว 5 เท่าของระยะระหว่างดาวทั้งสอง จะพบดาวเหนือ (Polaris) ในกลุ่มดาวหมีเล็ก</li>
-            <li>มองลงจากดาวเหนือในแนวดิ่งถึงขอบฟ้าเพื่อประมาณทิศเหนือจริง ในประเทศไทยดาวเหนืออยู่ค่อนข้างต่ำ จึงควรมองหาจากจุดที่ขอบฟ้าทิศเหนือเปิดโล่ง</li>
-            <li>เลือกจังหวัดแล้วหันจากทิศเหนือไปตามมุมที่แสดง</li>
-          </ol>
-          <div class="reader-controls">
-            <label for="starQiblaProvince">จังหวัด</label>
-            <select id="starQiblaProvince" onchange="updateStarQibla()">
-              ${THAI_PROVINCES.map((province, index) => `<option value="${index}">${province.name}</option>`).join('')}
-            </select>
-          </div>
-          <p id="starQiblaResult" role="status"></p>
-          <p>ดาวเหนืออยู่ใกล้ขั้วฟ้าเหนือ จึงใช้หาทิศโดยประมาณได้ ค่ามุมด้านบนอ้างอิงพิกัดประจำจังหวัด หากต้องการใช้พิกัดของคุณ ให้เปิด <a href="#qibla">เครื่องคำนวณทิศกิบลัต</a></p>
-          <p><a href="https://science.nasa.gov/solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/">NASA · วิธีหาดาวเหนือ</a></p>
+          <h3>ใช้ดาวช่วยหาทิศอ้างอิงสำหรับกิบลัต</h3>
+          <p>เลือกกลุ่มดาวที่เห็นในคืนนั้นเพื่อหาทิศอ้างอิง แล้วใช้มุมกิบลัตของจุดสังเกตจาก <a href="#qibla">เครื่องคำนวณทิศกิบลัต</a> มุมทิศวัดตามเข็มนาฬิกาจากทิศเหนือจริง หากเริ่มจากทิศตะวันออก ให้หันซ้าย 90° เพื่อหาทิศเหนือ จากทิศตะวันตกให้หันขวา 90° และจากทิศใต้ให้กลับตัว 180°</p>
+          <p>ตำแหน่งดาวบนขอบฟ้าเปลี่ยนตามสถานที่และเวลา ใช้วิธีด้านล่างเมื่อมองเห็นดาวอ้างอิงและขอบฟ้าได้ชัด</p>
+          <p><a href="https://science.nasa.gov/solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/">NASA · วิธีหาดาวเหนือ</a> · <a href="https://assa.saao.ac.za/wp-content/uploads/sites/23/2024/01/Celestial-direction-finding.pdf">Astronomical Society of Southern Africa · วิธีหาทิศจากดาว</a></p>
         </section>
         <p id="constellationCount" class="reader-meta" role="status"></p>
         <div id="constellationTableBody" class="constellation-index"></div>
@@ -2947,13 +2940,22 @@
           <summary><strong>บัญชีตัวอย่างชื่อดาวฤกษ์ที่มีรากศัพท์ภาษาอาหรับ</strong></summary>
           <div class="reader-table-wrap" tabindex="0" role="region" aria-label="ชื่อดาวฤกษ์ที่มีรากศัพท์ภาษาอาหรับ">
             <table class="reader-table">
-              <thead><tr><th scope="col">ชื่อสากล</th><th scope="col">ชื่ออาหรับ</th><th scope="col">ตำแหน่งในกลุ่มดาว</th></tr></thead>
-              <caption>เทียบชื่อกับ <a href="https://iauarchive.eso.org/public/themes/naming_stars/">IAU Working Group on Star Names</a></caption><tbody>${ARABIC_STARS_SAMPLE.map(s => `<tr><th scope="row">${s.common}</th><td>${s.ar}</td><td>${s.star}</td></tr>`).join('')}</tbody>
+              <thead><tr><th scope="col">ชื่อสากล</th><th scope="col">ชื่ออาหรับ</th><th scope="col">ตำแหน่งในกลุ่มดาว</th><th scope="col">ความหมายภาษาไทย</th></tr></thead>
+              <caption>เทียบชื่อกับ <a href="https://iauarchive.eso.org/public/themes/naming_stars/">IAU Working Group on Star Names</a></caption><tbody>${ARABIC_STARS_SAMPLE.map(s => `<tr><th scope="row">${s.common}</th><td>${s.ar}</td><td>${s.star}</td><td>${starNameMeanings[s.common]}</td></tr>`).join('')}</tbody>
             </table>
           </div>
         </details>`;
       filterConstellations();
     }
+
+    const STAR_DIRECTION_GUIDES = new Map([
+      ['Ursa Major', 'ทิศเหนือ · ลากจาก Merak ผ่าน Dubhe ที่ขอบกระบวยใหญ่ แล้วต่อไปประมาณห้าเท่าของระยะระหว่างดาวคู่นี้ จะพบดาวเหนือ'],
+      ['Ursa Minor', 'ทิศเหนือ · ดาวเหนือ (Polaris) อยู่ที่ปลายด้ามกระบวยเล็ก มองลงสู่ขอบฟ้าในแนวดิ่งเพื่อประมาณทิศเหนือจริง'],
+      ['Cassiopeia', 'ช่วยค้นดาวเหนือ · มองหารูปตัว W หรือ M ของกลุ่มดาวค้างคาวที่อยู่คนละด้านของขั้วฟ้าเหนือกับกระบวยใหญ่ เมื่อพบ Polaris ให้มองลงสู่ขอบฟ้าในแนวดิ่ง'],
+      ['Orion', 'ตะวันออกและตะวันตก · Mintaka อยู่ใกล้เส้นศูนย์สูตรฟ้า จึงขึ้นใกล้ทิศตะวันออกและตกใกล้ทิศตะวันตก ใช้เทียบเมื่อดาวอยู่ใกล้ขอบฟ้า'],
+      ['Crux', 'ทิศใต้ · ลากจาก Gacrux ผ่าน Acrux ต่อไปประมาณสี่เท่าครึ่งของระยะดาวคู่นี้ถึงบริเวณขั้วฟ้าใต้ แล้วมองลงสู่ขอบฟ้า วิธีนี้เหมาะกับซีกโลกใต้ เพราะจากประเทศไทยขั้วฟ้าใต้อยู่ใต้ขอบฟ้า'],
+      ['Centaurus', 'ช่วยหากางเขนใต้ · ใช้แนวจาก Alpha Centauri ผ่าน Beta Centauri ชี้หากลุ่มดาวกางเขนใต้ แล้วใช้แกน Gacrux–Acrux หาขั้วฟ้าใต้ วิธีนี้เหมาะกับซีกโลกใต้']
+    ]);
 
     function filterConstellations() {
       const q = (document.getElementById('starSearchInput')?.value || "").trim().toLowerCase();
@@ -2962,12 +2964,12 @@
       if (!tbody) return;
 
       document.getElementById('starQiblaGuide').hidden = mode !== 'qibla';
-      if (mode === 'qibla') updateStarQibla();
 
       const filtered = CONSTELLATIONS_88.filter(c => {
-        if (mode === 'qibla' && c.en !== 'Ursa Major' && c.en !== 'Ursa Minor') return false;
+        if (mode === 'qibla' && !STAR_DIRECTION_GUIDES.has(c.en)) return false;
         if (mode === 'zodiac' && !c.z) return false;
         if (!q) return true;
+        if (mode === 'qibla' && STAR_DIRECTION_GUIDES.get(c.en).toLowerCase().includes(q)) return true;
         return (
           c.en.toLowerCase().includes(q) ||
           c.mean.toLowerCase().includes(q) ||
@@ -2982,21 +2984,13 @@
           <summary><strong>${c.th}</strong><span class="reader-meta" lang="en">${c.en}</span><span class="reader-index-arabic" lang="ar" dir="rtl">${c.ar}</span></summary>
           <div class="reader-entry reader-prose">
             <dl class="reader-facts">
-              <div><dt>ความหมาย</dt><dd>${c.mean}</dd></div>
+              <div><dt>ความหมายของชื่อกลุ่มดาว</dt><dd>${c.th.replaceAll('กลุ่มดาว', '').replaceAll(', ', ' / ').trim()}</dd></div>
               ${c.z ? '<div><dt>ประเภท</dt><dd>จักรราศี</dd></div>' : ''}
             </dl>
+            ${mode === 'qibla' ? `<p>${STAR_DIRECTION_GUIDES.get(c.en)}</p>` : ''}
             ${constellationChartMarkup(c.no - 1)}
           </div>
         </details>`).join('') || '<p class="reader-empty">ไม่พบกลุ่มดาว ลองใช้ชื่อภาษาอื่นหรือล้างตัวกรอง</p>';
-    }
-
-    function updateStarQibla() {
-      const province = THAI_PROVINCES[Number(document.getElementById('starQiblaProvince').value)];
-      const {azimuth, westFromNorth} = computeQiblaData(province.lat, province.lon);
-      const direction = azimuth > 180 ? 'ทวนเข็มนาฬิกา' : 'ตามเข็มนาฬิกา';
-      const turn = Math.min(azimuth, westFromNorth).toFixed(1);
-      document.getElementById('starQiblaResult').textContent =
-        `หัน${direction} ${turn}° จากทิศเหนือจริง (มุมทิศ ${azimuth.toFixed(1)}°)`;
     }
 
     function renderSphereModal(container) {

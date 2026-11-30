@@ -31,6 +31,42 @@ function logicalCanvas(canvas, width, height, enlargement = 1) {
 }
 
 let atlasRequest;
+let skyFieldRequest;
+const skySurveys = {
+  Orion: [['m42', 'เนบิวลานายพราน (M42)', 83.822, -5.39, 2.5]],
+  Cygnus: [['ngc7000', 'เนบิวลาอเมริกาเหนือ (NGC 7000)', 314.8, 44.35, 4]],
+  Sagittarius: [['m8', 'เนบิวลาทะเลสาบ (M8)', 270.90, -24.38, 3],
+    ['m20', 'เนบิวลาสามแฉก (M20)', 270.62, -23.02, 1.4]],
+  Serpens: [['m16', 'เนบิวลานกอินทรี (M16)', 274.70, -13.81, 1.6]],
+  Carina: [['ngc3372', 'เนบิวลากระดูกงูเรือ (NGC 3372)', 161.25, -59.86, 4]],
+  Taurus: [['m1', 'เนบิวลาปู (M1)', 83.63, 22.01, .55],
+    ['sh2-240', 'เนบิวลาสปาเกตตี (Sh2-240)', 84.65, 27.82, 4]],
+  Auriga: [['sh2-240', 'เนบิวลาสปาเกตตี (Sh2-240)', 84.65, 27.82, 4]],
+  Monoceros: [['ngc2237', 'เนบิวลาดอกกุหลาบ (NGC 2237)', 98.25, 4.95, 3]],
+  Perseus: [['ngc1499', 'เนบิวลาแคลิฟอร์เนีย (NGC 1499)', 60, 36.35, 4]]
+};
+const starNameMeanings = {
+  Polaris: 'ดาวขั้วฟ้าเหนือ',
+  Aldebaran: 'ผู้ติดตามกระจุกดาวลูกไก่',
+  Altair: 'นกที่กำลังบิน',
+  Mintaka: 'เข็มขัด',
+  Alnitak: 'สายคาดเอว',
+  Alnilam: 'สายไข่มุก',
+  Rigel: 'เท้าของนายพราน',
+  Fomalhaut: 'ปากปลา',
+  Sirius: 'ผู้ส่องประกาย'
+};
+
+function loadSkyField() {
+  skyFieldRequest ??= fetch('sky-star-field.json').then(response => {
+    if (!response.ok) throw new Error('Sky field unavailable');
+    return response.json();
+  }).catch(() => {
+    skyFieldRequest = undefined;
+    return [];
+  });
+  return skyFieldRequest;
+}
 function constellationChartMarkup(index) {
   return `<details class="star-chart" ontoggle="openConstellationChart(this, ${index})">
     <summary>ดูแผนภาพและเส้นเชื่อมดาว</summary>
@@ -54,12 +90,16 @@ async function openConstellationChart(disclosure, index) {
     const data = (await atlasRequest)[group.atlasKey || group.en];
     if (!disclosure.isConnected) return;
     if (!data) throw new Error('Group missing');
+    const field = await loadSkyField();
+    if (!disclosure.isConnected) return;
+    const surveys = skySurveys[group.en] ?? [];
     const names = data.stars.map((star, i) => star[2] || 'จุดดาว ' + (i + 1));
     content.innerHTML = `
       <canvas width="640" height="380" role="img" aria-label="เส้นเชื่อมดาวใน${group.th}"></canvas>
       <div class="star-chart-controls">
         <label><input type="checkbox" checked class="show-star-lines"> แสดงเส้นเชื่อม</label>
-        <label><input type="checkbox" checked class="show-star-names"> แสดงชื่อดาว</label>
+        <label><input type="checkbox" class="show-star-names"> แสดงชื่อดาว</label>
+        <label><input type="checkbox" class="animate-stars"> ดาววิบวับ</label>
         <label>เลือกดาว <select class="chart-star-picker">
           <option value="">ดูทั้งกลุ่ม</option>
           ${names.map((name, i) => `<option value="${i}">${name}</option>`).join('')}
@@ -67,22 +107,76 @@ async function openConstellationChart(disclosure, index) {
       </div>
       <p class="star-chart-reading" aria-live="polite"></p>
       <details><summary>รายชื่อคู่ดาวที่เชื่อมกัน</summary><ul class="star-edge-list"></ul></details>
-      <p class="reader-meta">ตำแหน่งดาวตามพิกัดฟ้าจริง · เส้นเป็นรูปแบบแผนที่สากลแบบหนึ่ง
+      ${surveys.length ? `<p class="reader-meta">ภาพสำรวจ ${surveys.map(([, name]) => name).join(' · ')} จาก <a href="https://aladin.cds.unistra.fr/hips/">DSS2 สี / CDS</a> สีจากภาพถ่ายสำรวจ</p>` : ''}
+      <p class="reader-meta">ตำแหน่งดาวและอันดับความสว่างปรากฏจากแค็ตตาล็อก · แสงวิบวับเป็นภาพจำลอง ·
+        <a href="https://astronomycenter.net/pdf/polasik.pdf">ที่มาชื่อดาวเข็มขัดนายพราน</a> ·
         <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">D3-Celestial</a> ·
         <a href="constellation-data-license.txt">สัญญาอนุญาต</a></p>`;
-    function sync() {
-      const selected = picker.value === '' ? null : Number(picker.value);
-      const neighbors = new Set(edges.filter(edge => edge.includes(selected)).map(edge => edge.find(i => i !== selected)));
-      content.querySelector('.star-chart-reading').textContent = selected === null
-        ? 'เลือกดาวเพื่อเน้นจุดและเส้นที่เชื่อมกัน เปิดรายชื่อคู่ดาวด้านล่างเพื่ออ่านชื่อในบริเวณที่จุดดาวอยู่ชิดกัน'
-        : names[selected] + ' เชื่อมกับ ' + [...neighbors].map(i => names[i]).join(', ');
-      drawConstellationChart(canvas, data, points, edges, names, selected, neighbors, lines.checked, labels.checked);
-    }
     const canvas = content.querySelector('canvas');
     const picker = content.querySelector('.chart-star-picker');
     const lines = content.querySelector('.show-star-lines');
     const labels = content.querySelector('.show-star-names');
-    const points = projectConstellationStars(data.stars);
+    const motion = content.querySelector('.animate-stars');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    motion.checked = !reducedMotion.matches;
+    const project = constellationProjection(data.stars);
+    const points = data.stars.map(star => project(...star));
+    const fieldPoints = field.flatMap(([ra, dec, magnitude, color]) => {
+      const [x, y] = project(ra, dec);
+      return x >= 0 && x <= 640 && y >= 0 && y <= 380 ? [[x, y, magnitude, color]] : [];
+    });
+    const surveyImages = [];
+    let active = null;
+    let neighbors = new Set();
+    let frame = 0;
+    let previous = 0;
+    let inView = true;
+    function draw(time = 0) {
+      drawConstellationChart(canvas, data, points, edges, names, active, neighbors,
+        lines.checked, labels.checked, fieldPoints, surveyImages, time);
+    }
+    function animate(time) {
+      frame = 0;
+      if (!motion.checked || !inView || !disclosure.isConnected || !canvas.getBoundingClientRect().width || document.hidden) return;
+      if (time - previous >= 65) {
+        draw(time / 1000);
+        previous = time;
+      }
+      frame = requestAnimationFrame(animate);
+    }
+    function sync() {
+      active = picker.value === '' ? null : Number(picker.value);
+      neighbors = new Set(edges.filter(edge => edge.includes(active)).map(edge => edge.find(i => i !== active)));
+      const meaning = starNameMeanings[names[active]];
+      content.querySelector('.star-chart-reading').textContent = active === null
+        ? 'เลือกดาวเพื่อดูอันดับความสว่าง ชื่อ และเส้นเชื่อม'
+        : `${names[active]}${meaning ? ' · ความหมาย: ' + meaning : ''} · โชติมาตรปรากฏ ${data.stars[active][3].toFixed(2)}` +
+          (neighbors.size ? ' · เชื่อมกับ ' + [...neighbors].map(i => names[i]).join(', ') : '');
+      draw();
+      if (motion.checked && inView && !frame && canvas.getBoundingClientRect().width) frame = requestAnimationFrame(animate);
+    }
+    const section = disclosure.parentElement.closest('details');
+    section?.addEventListener('toggle', sync);
+    disclosure.addEventListener('toggle', sync);
+    if (typeof IntersectionObserver === 'function') {
+      const observer = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        if (!disclosure.isConnected) observer.disconnect();
+        else if (inView) sync();
+      });
+      observer.observe(canvas);
+    }
+    for (const [file, , ra, dec, fov] of surveys) {
+      const image = new Image();
+      image.onload = () => {
+        const [x, y] = project(ra, dec);
+        const [ex, ey] = project(ra - fov / (2 * Math.cos(dec * Math.PI / 180)), dec);
+        const [sx, sy] = project(ra, dec - fov / 2);
+        surveyImages.push({image, x, y, ex: ex - x, ey: ey - y, sx: sx - x, sy: sy - y});
+        if (disclosure.isConnected) draw();
+      };
+      image.src = `sky-survey/${file}.webp`;
+    }
     const edges = [];
     const seen = new Set();
     for (const path of data.paths) {
@@ -120,45 +214,64 @@ async function openConstellationChart(disclosure, index) {
     disclosure.dataset.loaded = 'ready';
   } catch {
     delete disclosure.dataset.loaded;
-    content.querySelector('p').textContent = 'โหลดแผนภาพไม่สำเร็จ ลองปิดแล้วเปิดอีกครั้ง';
+    content.textContent = 'โหลดแผนภาพไม่สำเร็จ ลองปิดแล้วเปิดอีกครั้ง';
   }
 }
 
-function projectConstellationStars(stars) {
+function constellationProjection(stars) {
   const radians = Math.PI / 180;
-  const vectors = stars.map(([ra, dec]) => {
+  const vector = (ra, dec) => {
     const a = ra * radians;
     const d = dec * radians;
     return [Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)];
-  });
+  };
+  const vectors = stars.map(([ra, dec]) => vector(ra, dec));
   const [x, y, z] = vectors.reduce(([a, b, c], [p, q, r]) => [a + p, b + q, c + r], [0, 0, 0]);
   const a = Math.atan2(y, x);
   const d = Math.atan2(z, Math.hypot(x, y));
-  const points = vectors.map(([p, q, r]) => {
-    const forward = p * Math.cos(d) * Math.cos(a) + q * Math.cos(d) * Math.sin(a) + r * Math.sin(d);
-    return [
-      (p * Math.sin(a) - q * Math.cos(a)) / (1 + forward),
-      (p * Math.sin(d) * Math.cos(a) + q * Math.sin(d) * Math.sin(a) - r * Math.cos(d)) / (1 + forward)
-    ];
-  });
+  const [sinA, cosA, sinD, cosD] = [Math.sin(a), Math.cos(a), Math.sin(d), Math.cos(d)];
+  function tangent([p, q, r]) {
+    const forward = p * cosD * cosA + q * cosD * sinA + r * sinD;
+    if (forward <= 0) return [NaN, NaN];
+    return [(p * sinA - q * cosA) / forward, (p * sinD * cosA + q * sinD * sinA - r * cosD) / forward];
+  }
+  const points = vectors.map(tangent);
   const xs = points.map(point => point[0]);
   const ys = points.map(point => point[1]);
   const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
   const scale = Math.min(520 / Math.max(right - left, .001), 285 / Math.max(bottom - top, .001));
-  return points.map(([px, py]) => [320 + (px - (left + right) / 2) * scale, 190 + (py - (top + bottom) / 2) * scale]);
+  return (ra, dec) => {
+    const [px, py] = tangent(vector(ra, dec));
+    return [320 + (px - (left + right) / 2) * scale, 190 + (py - (top + bottom) / 2) * scale];
+  };
 }
 
-function drawConstellationChart(canvas, data, points, edges, names, active, neighbors, showLines, showNames) {
+function drawConstellationChart(canvas, data, points, edges, names, active, neighbors, showLines, showNames, field, surveys, time) {
   const ctx = logicalCanvas(canvas, 640, 380);
   if (!ctx) return;
-  const glow = ctx.createRadialGradient(285, 145, 5, 320, 190, 390);
-  glow.addColorStop(0, '#1a2d50');
-  glow.addColorStop(1, '#07111d');
-  ctx.fillStyle = glow;
+  ctx.fillStyle = '#060a13';
   ctx.fillRect(0, 0, 640, 380);
+  for (const {image, x, y, ex, ey, sx, sy} of surveys) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha = .63;
+    ctx.transform(ex * 2, ey * 2, sx * 2, sy * 2, x, y);
+    ctx.drawImage(image, -.5, -.5, 1, 1);
+    ctx.restore();
+  }
+  for (const [x, y, mag, bv] of field) {
+    const flux = Math.pow(10, -.4 * mag);
+    const pulse = time ? 1 + .14 * Math.sin(time * 2.4 + x * .71 + y) : 1;
+    ctx.globalAlpha = Math.min(.82, (.14 + Math.pow(flux, .26) * .55) * pulse);
+    ctx.fillStyle = bv == null ? '#e2e8f6' : bv < .28 ? '#bacfff' : bv > .85 ? '#ffd6ab' : '#ffefd5';
+    ctx.beginPath();
+    ctx.arc(x, y, Math.min(2.2, .5 + Math.pow(flux, .27) * 1.15), 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
   if (showLines) for (const [a, b] of edges) {
     const selected = a === active || b === active;
-    ctx.strokeStyle = selected ? '#ffe4a3' : active === null ? '#9cc6ec' : '#647690';
+    ctx.strokeStyle = selected ? '#ffe4a3' : active === null ? '#6887ad' : '#344760';
     ctx.lineWidth = selected ? 2.8 : 1.15;
     ctx.beginPath();
     ctx.moveTo(...points[a]);
@@ -167,12 +280,25 @@ function drawConstellationChart(canvas, data, points, edges, names, active, neig
   }
   points.forEach(([x, y], i) => {
     const mag = data.stars[i][3];
+    const flux = Math.pow(10, -.4 * mag);
     const selected = active === i || neighbors.has(i);
+    const pulse = time ? 1 + .18 * Math.sin(time * (2.3 + i % 4 * .36) + i * 2.4) : 1;
+    const radius = .8 + 2.8 * Math.pow(flux, .27);
+    if (mag < 2.6 || selected) {
+      const glow = ctx.createRadialGradient(x, y, 0, x, y, radius * 4);
+      glow.addColorStop(0, selected ? '#ffe2a4a0' : '#c9ddff80');
+      glow.addColorStop(1, '#9abaff00');
+      ctx.globalAlpha = Math.min(.95, (.3 + .5 * Math.sqrt(flux)) * pulse);
+      ctx.fillStyle = glow;
+      ctx.fillRect(x - radius * 4, y - radius * 4, radius * 8, radius * 8);
+    }
+    ctx.globalAlpha = selected ? 1 : Math.min(1, (.48 + Math.pow(flux, .22) * .46) * pulse);
     ctx.fillStyle = selected ? '#ffe4a3' : '#f1f6ff';
     ctx.beginPath();
-    ctx.arc(x, y, Math.max(2.3, 5.5 - mag * .55) + (active === i ? 2 : 0), 0, Math.PI * 2);
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
     ctx.fill();
   });
+  ctx.globalAlpha = 1;
   if (!showNames) return;
 
   const order = points.map((_, i) => i).sort((a, b) =>
@@ -181,16 +307,19 @@ function drawConstellationChart(canvas, data, points, edges, names, active, neig
     data.stars[a][3] - data.stars[b][3]
   );
   const occupied = points.map(([x, y]) => ({left: x - 7, right: x + 7, top: y - 7, bottom: y + 7}));
-  ctx.font = '600 15px system-ui';
+  const fontSize = Math.max(12, Math.min(20, 640 * 12 / (canvas.getBoundingClientRect().width || 640)));
+  const labelHeight = fontSize + 5;
+  ctx.font = `500 ${fontSize}px Manrope, system-ui, sans-serif`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
   for (const i of order) {
     const [x, y] = points[i];
     const width = Math.ceil(ctx.measureText(names[i]).width) + 6;
-    const positions = [[10, -20], [10, 3], [-width - 10, -20], [-width - 10, 3],
-      [10, -38], [10, 20], [-width - 10, -38], [-width - 10, 20]];
+    const positions = [10, -width - 10, 23, -width - 23, 42, -width - 42]
+      .flatMap(dx => [-labelHeight, 3, -labelHeight * 2, labelHeight, -labelHeight * 3, labelHeight * 2]
+        .map(dy => [dx, dy]));
     const label = positions.map(([dx, dy]) => ({
-      left: x + dx, right: x + dx + width, top: y + dy, bottom: y + dy + 18
+      left: x + dx, right: x + dx + width, top: y + dy, bottom: y + dy + labelHeight
     })).find(box => box.left >= 3 && box.right <= 637 && box.top >= 3 && box.bottom <= 377 &&
       !occupied.some(other => box.left < other.right && box.right > other.left &&
         box.top < other.bottom && box.bottom > other.top));
@@ -201,7 +330,7 @@ function drawConstellationChart(canvas, data, points, edges, names, active, neig
     ctx.beginPath();
     const edge = label.left > x ? label.left : label.right;
     ctx.moveTo(x + Math.sign(edge - x) * 6, y);
-    ctx.lineTo(edge, label.top + 9);
+    ctx.lineTo(edge, label.top + labelHeight / 2);
     ctx.stroke();
     ctx.strokeStyle = '#07111d';
     ctx.lineWidth = 3;
