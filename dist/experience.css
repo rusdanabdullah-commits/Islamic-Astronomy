@@ -1,0 +1,60 @@
+.scholar-visuals { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.scholar-visuals figure { margin: 0; flex: 0 1 185px; }
+.scholar-visuals img { display: block; height: 158px; width: 100%; object-fit: contain; object-position: left center; border-radius: 6px; }
+.scholar-visuals figcaption, .webb-observation figcaption { margin-top: .4rem; color: var(--reader-muted); font-size: .82rem; line-height: 1.55; }
+.learn-answer .scholar-visuals { margin-bottom: .1rem; }
+.learn-answer .scholar-visuals img { height: 124px; }
+.star-chart { margin-top: 1rem; border-top: 1px solid var(--reader-line); }
+.star-chart > summary { cursor: pointer; font-weight: 650; padding: .55rem 0; }
+.star-chart-content canvas { display: block; width: 100%; height: auto; aspect-ratio: 640 / 380; border-radius: 8px; cursor: crosshair; }
+.star-chart-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; margin: .75rem 0; }
+.star-chart-controls select { max-width: 12rem; padding: .45rem; border: 1px solid #89978f; border-radius: 4px; font: inherit; color: var(--reader-ink); background: #fff; }
+.star-chart-reading { margin: .45rem 0; }
+.star-edge-list { columns: 2; margin-block: .5rem; }
+.star-edge-list li { break-inside: avoid; }
+.webb-observation figure { margin: .5rem 0 1rem; }
+.webb-observation img { display: block; width: min(100%, 710px); height: auto; border-radius: 6px; }
+.welcome-nudge[hidden] { display: none; }
+.welcome-nudge {
+  position: fixed; z-index: 85; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex; gap: .8rem; justify-content: space-between; align-items: start;
+  width: min(calc(100% - 32px), 346px); padding: 1rem; color: var(--ivory);
+  background: #1d3740; border: 1px solid #abc7c280; border-radius: 12px;
+  box-shadow: 0 12px 38px #0f182642; animation: welcome-arrival 320ms cubic-bezier(.2,.75,.3,1) both;
+}
+.welcome-nudge p { margin: .2rem 0 .45rem; line-height: 1.5; color: #e4eee7; font-size: .875rem; }
+.welcome-nudge a { color: #f4dead; display: inline-flex; min-height: 36px; align-items: center; text-underline-offset: 3px; }
+.welcome-nudge button { color: #fff; border: 0; background: transparent; width: 44px; height: 44px; font-size: 1.5rem; cursor: pointer; }
+body.dialog-open .welcome-nudge, html:has(.mobile-navigation[open]) .welcome-nudge { display: none; }
+.home-in-view { animation: home-view 460ms cubic-bezier(.2,.72,.24,1) both; }
+@keyframes welcome-arrival { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes home-view { from { opacity: .68; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 550px) {
+  .star-edge-list { columns: 1; }
+  .scholar-visuals figure { flex-basis: min(100%, 150px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-in-view, .welcome-nudge { animation: none; }
+}
+
+.modal-overlay[data-section=stellarium] .modal-sheet {
+  width: min(1450px, 98vw);
+  height: 94dvh;
+}
+.modal-overlay[data-section=stellarium] .modal-body { padding: clamp(.65rem, 2vw, 1.4rem); }
+.stellarium-view { min-width: 0; }
+.stellarium-toolbar { display: flex; align-items: end; flex-wrap: wrap; gap: .55rem 1rem; margin-bottom: .55rem; }
+.stellarium-toolbar label { display: grid; gap: .25rem; color: var(--ivory); }
+.stellarium-toolbar :is(button, select, a) { min-height: 42px; }
+.stellarium-toolbar a { display: inline-flex; align-items: center; }
+.stellarium-note, .stellarium-help { font-size: .875rem; color: var(--sub); margin-block: .35rem; }
+.stellarium-stage { min-height: 360px; height: clamp(360px, 61dvh, 900px); border: 1px solid var(--line); border-radius: 6px; background: #080d16; overflow: hidden; }
+.stellarium-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.stellarium-stage:fullscreen { width: 100%; height: 100%; border: 0; border-radius: 0; }
+.stellarium-lesson-link { margin-bottom: 1rem; }
+@media (max-width: 620px) {
+  .modal-overlay[data-section=stellarium] { padding: 0; }
+  .modal-overlay[data-section=stellarium] .modal-sheet { width: 100%; height: 100dvh; border-radius: 0; }
+  .stellarium-stage { height: max(390px, 64dvh); }
+  .stellarium-toolbar label { flex: 1 1 100%; }
+}
