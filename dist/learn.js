@@ -36,30 +36,30 @@ const learningActivities = {
   },
   quran: {
     title: 'คืนนี้อยากเริ่มจากจันทร์เสี้ยวหรือวงโคจร?',
-    intro: 'เลือกภาพที่นึกถึง แล้วเปิดอ่านโองการภาษาอาหรับพร้อมสรุปใจความภาษาไทย',
+    intro: 'เลือกภาพที่นึกถึง แล้วเปิดอ่านอายัตภาษาอาหรับพร้อมคำแปลไทยและตัฟซีร',
     render(section) {
       const topics = [
-        ['จันทร์เสี้ยว', 'จันทร์เสี้ยว'],
-        ['ดวงอาทิตย์และวงโคจร', 'ดวงอาทิตย์ ดวงจันทร์'],
-        ['กลางวันกับกลางคืน', 'กลางวันและกลางคืน']
+        ['จันทร์เสี้ยว', '2:189', 1],
+        ['ดวงอาทิตย์และวงโคจร', '21:33', 2],
+        ['กลางวันกับกลางคืน', '39:5', 3]
       ];
       section.insertAdjacentHTML('beforeend', `<div class="learn-choices" aria-label="เลือกหัวข้ออ่าน">
         ${topics.map(([label], i) => `<button type="button" data-verse-pick="${i}" aria-pressed="false">${label}</button>`).join('')}
       </div><div class="learn-answer learn-ayah" aria-live="polite"></div>`);
       const choose = index => {
-        const verse = QURAN_ASTRONOMY_VERSES.find(item => item.cat.startsWith(topics[index][1]));
+        const [, key, topic] = topics[index];
+        const [ref, , arabic, thai] = QURAN_SKY_VERSES.find(verse => verse[0] === key);
         section.querySelectorAll('[data-verse-pick]').forEach(button => {
           button.setAttribute('aria-pressed', String(Number(button.dataset.versePick) === index));
         });
-        section.querySelector('.learn-ayah').innerHTML = `<p class="learn-caption"><a href="${verse.source}">อัลกุรอาน ${verse.ref}</a></p><blockquote lang="ar" dir="rtl">${verse.ar}</blockquote><p>${verse.th}</p>`;
+        section.querySelector('.learn-ayah').innerHTML = `<p class="learn-caption"><a href="${quranVerseLink(ref)}">อัลกุรอาน ${ref}</a></p><blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote><p>${quranText(thai)}</p>`;
         const select = document.getElementById('verseTopic');
-        select.value = verse.cat;
-        showVerseTopic();
+        select.value = String(topic);
+        select.dispatchEvent(new Event('change'));
       };
       section.querySelectorAll('[data-verse-pick]').forEach(button => {
         button.addEventListener('click', () => choose(Number(button.dataset.versePick)));
       });
-      choose(0);
     }
   },
   stars88: {
