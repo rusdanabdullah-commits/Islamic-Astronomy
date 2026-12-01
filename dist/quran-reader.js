@@ -9,6 +9,11 @@ function quranTafsirLink(ref, edition = 'ar-tafsir-ibn-kathir') {
   return `https://quran.com/${ref}/tafsirs/${edition}`;
 }
 
+function thaiTafsirLink(ref) {
+  const [surah, ayah] = ref.split(':');
+  return `https://quranenc.com/th/browse/thai_mokhtasar/${surah}/${ayah}#ayah_${ayah}`;
+}
+
 function quranText(value) {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
@@ -18,7 +23,7 @@ function renderQuranModal(container) {
     <section class="reader-prose reader-intro">
       <p class="reader-arabic" lang="ar" dir="rtl">السماء في القرآن الكريم</p>
       <p>คลังอายัตเกี่ยวกับฟากฟ้า ดวงดาว ดวงอาทิตย์ ดวงจันทร์ และปรากฏการณ์บนฟ้า คัดจากคำหลักภาษาอาหรับในคลังศัพท์และเพิ่มอายัตบริบทที่เกี่ยวข้อง บางอายัตใช้ภาพเปรียบหรือกล่าวถึงนิมิต ควรอ่านพร้อมบริบทของซูเราะฮ์</p>
-      <p class="reader-meta">คำแปลไทยจากศูนย์กษัตริย์ฟะฮัดตามที่เผยแพร่บน Quran.com ตัฟซีรใช้งานฉบับภาษาอาหรับของอิบนุกะษีร และมีลิงก์ฉบับย่อภาษาอังกฤษ</p>
+      <p class="reader-meta">คำแปลไทยจากศูนย์กษัตริย์ฟะฮัดตามที่เผยแพร่บน Quran.com เลือกอ่านตัฟซีรอัลมุคตะศ็อรฉบับไทยที่เผยแพร่บน QuranEnc หรือเปิดตัฟซีรอิบนุกะษีรฉบับภาษาอาหรับ</p>
     </section>
     <div class="reader-controls">
       <label for="verseTopic">เลือกหัวข้อ</label>
@@ -90,8 +95,12 @@ function renderQuranVerse([ref, tags, arabic, thai]) {
     <p class="reader-meta">${tags.map(index => QURAN_SKY_TOPICS[index]).join(' · ')}</p>
     <blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote>
     <p>${quranText(thai)}</p>
+    <p class="quran-tafsir-source">
+      <a href="${thaiTafsirLink(ref)}">อ่านตัฟซีรภาษาไทย · อัลมุคตะศ็อร</a>
+      <span class="reader-meta">อรรถาธิบายฉบับย่อจาก Tafsir Center for Quranic Studies เผยแพร่บน QuranEnc</span>
+    </p>
     <details class="reader-disclosure quran-tafsir" data-tafsir="${ref}">
-      <summary>ตัฟซีรอิบนุกะษีร</summary>
+      <summary>ตัฟซีรอิบนุกะษีร · ภาษาอาหรับ</summary>
       <p class="reader-meta"><a href="${quranTafsirLink(ref)}">ต้นฉบับภาษาอาหรับบน Quran.com</a> ·
         <a href="${quranTafsirLink(ref, 'en-tafisr-ibn-kathir')}">ฉบับย่อภาษาอังกฤษ</a></p>
       <p class="reader-meta" role="status"></p>

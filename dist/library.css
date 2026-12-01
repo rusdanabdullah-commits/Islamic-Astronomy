@@ -168,3 +168,4 @@
 .quran-tafsir-text { font: 1.2rem/1.95 "Noto Naskh Arabic", serif; }
 .quran-tafsir-text p { max-width: none; margin-block: .5rem; }
 #verseMore[hidden] { display: none; }
+.quran-tafsir-source > span { display: block; }
