@@ -19,6 +19,7 @@
       <div class="identity"><a href="../#home" aria-label="Al-Falak · กลับเว็บไซต์หลัก">AL-FALAK</a><h1>Universe Explorer</h1></div>
       <label class="search"><span class="sr-only">ค้นหาวัตถุท้องฟ้า</span><input type="search" id="object-search" placeholder="ค้นหาดาว เช่น โลก, Mars, القمر" autocomplete="off"></label>
       <div class="top-actions">
+        <label class="mode-label"><span class="sr-only">โหมดภาพ</span><select id="display-mode"><option value="cinematic">ภาพยนตร์</option><option value="scientific">วิทยาศาสตร์</option><option value="immersive">ดื่มด่ำ</option></select></label>
         <button id="show-library" type="button" aria-controls="objects" aria-expanded="false">วัตถุ</button>
         <button id="show-settings" type="button">ตั้งค่า</button>
         <button id="fullscreen" type="button" aria-pressed="false">เต็มจอ</button>
@@ -38,6 +39,11 @@
       <button id="hide-info" type="button" aria-label="ปิดข้อมูลวัตถุ">✕</button>
       <div id="info-content"></div>
     </section>
+    <div id="immersive-actions" hidden>
+      <button id="immersive-fullscreen" type="button" aria-pressed="false">เต็มจอ</button>
+      <button id="leave-immersive" type="button">ออก <kbd>Esc</kbd></button>
+    </div>
+    <p id="stage-note">จัดองค์ประกอบเพื่อการนำเสนอ · ตำแหน่งและขนาดปรับเพื่อการมองเห็น</p>
     <p id="status" role="status"></p>
     <div id="fallback" class="panel" hidden>
       <h2>เปิดการแสดงผล 3D ไม่ได้</h2>
@@ -58,6 +64,7 @@
         <span id="distance-ruler" hidden></span>
         <span id="scale-note">ขยายขนาดวัตถุและปรับระยะเพื่อให้เห็นง่าย</span>
         <button id="cancel" type="button" hidden>ยกเลิกการเดินทาง</button>
+        <button id="tour" type="button" aria-pressed="false">ทัวร์ระบบสุริยะ</button>
         <button id="reset" type="button">คืนมุมมอง</button>
       </div>
     </footer>
@@ -65,12 +72,14 @@
       <button class="dialog-close" type="button" aria-label="ปิดการตั้งค่า">✕</button>
       <h2 id="settings-title">ตั้งค่าการแสดงผล</h2>
       <div class="settings-grid" id="settings-fields"></div>
+      <p class="settings-note">โหมดภาพยนตร์ปรับตำแหน่งเพื่อจัดองค์ประกอบ เลือกตำแหน่งตามเวลาเพื่อใช้ข้อมูลจากแบบจำลองการคำนวณ</p>
     </dialog>
     <dialog id="help" aria-labelledby="help-title">
       <button class="dialog-close" type="button" aria-label="ปิดวิธีใช้">✕</button>
       <h2 id="help-title">สำรวจอย่างไร</h2>
       <p>ลากเพื่อหมุน ใช้ล้อเมาส์หรือจีบสองนิ้วเพื่อซูม และลากด้วยปุ่มขวาหรือสองนิ้วเพื่อเลื่อนกล้อง ใช้ปุ่มลูกศรเมื่อโฟกัสที่ภาพ หรือใช้รายการวัตถุเพื่อเดินทาง คลิกสองครั้งบนวัตถุเพื่อเดินทาง</p>
       <p>ตำแหน่งดาวเคราะห์และดวงจันทร์รองรับ ค.ศ. 1900–2100 ตามแบบจำลอง Astronomy Engine เวลาแสดงเป็น UTC ใช้เพื่อการเรียนรู้ แกนหมุนและการจัดแนวพื้นผิวเป็นค่าประมาณ ดาวหางฮัลเลย์ใช้วงโคจรเคปเลอร์จากชุดองค์ประกอบ JPL จึงคลาดเคลื่อนเมื่อห่างจากยุคอ้างอิง</p>
+      <p>พื้นผิวดวงอาทิตย์ใช้แผนที่ภาพร่วมกับลายเม็ดและพลาสมาจำลอง แสงโคโรนาและการปะทุเป็นภาพเพื่อการเรียนรู้ ค่าความสว่างและมุมของฉากทางช้างเผือกปรับเพื่อการแสดงผล</p>
       <p>กลุ่มจุดในแถบดาวเคราะห์น้อยและแถบไคเปอร์ รวมถึงดาวฉากหลังเป็นภาพประกอบ พื้นผิวแสดงจากแผนที่ภาพ ตำแหน่งที่เลือกเป็นพิกัดโดยประมาณ เงาที่แสดงมาจากด้านรับแสงและด้านกลางคืนของวัตถุ</p>
       <p>ตรวจแหล่งข้อมูลของรุ่นนี้เมื่อ 2 ธันวาคม 2569</p>
       <ul>
@@ -78,6 +87,9 @@
         <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA · Planetary Fact Sheet</a></li>
         <li><a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1P">JPL Small-Body Database · 1P/Halley</a></li>
         <li><a href="https://www.solarsystemscope.com/textures/">Solar System Scope · พื้นผิวจากข้อมูล NASA</a> ปรับเป็น WebP · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li><a href="https://www.eso.org/public/images/eso0932a/">ESO/S. Brunier · The Milky Way panorama</a> ปรับขนาดและโทนแสง · <a href="https://www.eso.org/public/outreach/copyright/">เงื่อนไขการใช้ภาพ ESO</a></li>
+        <li><a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA Earth Observatory · Black Marble 2012</a> ปรับเป็น WebP</li>
+        <li><a href="https://science.nasa.gov/photojournal/pluto-in-extended-color/">NASA/JHUAPL/SwRI · Pluto in Extended Color</a> ปรับขนาดและแปลงเป็น WebP</li>
         <li><a href="https://svs.gsfc.nasa.gov/4720/">NASA LRO · พื้นผิวและแผนที่ระดับความสูงดวงจันทร์</a></li>
       </ul>
     </dialog>

@@ -14,3 +14,22 @@ dialog{border:1px solid var(--edge);border-radius:.9rem;background:#111b29;color
 }
 #distance-ruler{display:inline-flex;align-items:center;gap:.38rem}
 #distance-ruler::before{content:"";display:inline-block;width:56px;height:5px;border:1px solid var(--accent);border-top:0}
+
+.topbar,.timebar,.panel{background:#111b29d7;backdrop-filter:blur(12px)}
+.topbar{padding:.48rem .65rem;gap:.65rem}
+#show-library{display:inline-block}
+.objects{display:none;z-index:4}
+.objects.is-open{display:flex}
+#stage-note{position:absolute;inset:auto 14px calc(var(--toolbar-height,108px) + 17px) auto;margin:0;color:#d0d4db;background:#0a1026b0;padding:.22rem .53rem;border-radius:.45rem;font-size:.7rem;pointer-events:none}
+#immersive-actions{position:absolute;top:12px;right:12px;z-index:8;display:flex;gap:.3rem;transition:opacity .25s}
+#leave-immersive kbd{font-size:.78rem;margin-left:.28rem;color:#a5b2c8}
+.immersive :is(.topbar,.objects,.info,.timebar,#status){display:none!important}
+.immersive #stage-note{bottom:12px}
+.immersive.idle #immersive-actions{opacity:.38}
+.immersive #immersive-actions:is(:hover,:focus-within){opacity:1}
+.settings-note{color:var(--muted);font-size:.82rem}
+@media(max-width:540px){
+  .mode-label select{padding:.23rem .28rem;font-size:.73rem}
+  .top-actions button{padding:.23rem .33rem;font-size:.73rem}
+  #stage-note{inset:auto 7px calc(var(--toolbar-height,145px) + 13px);text-align:center}
+}
