@@ -46,13 +46,15 @@ const learningActivities = {
       section.insertAdjacentHTML('beforeend', `<div class="learn-choices" aria-label="เลือกหัวข้ออ่าน">
         ${topics.map(([label], i) => `<button type="button" data-verse-pick="${i}" aria-pressed="false">${label}</button>`).join('')}
       </div><div class="learn-answer learn-ayah" aria-live="polite"></div>`);
+      const answer = section.querySelector('.learn-ayah');
+      bindThaiTafsirPanels(answer);
       const choose = index => {
         const [, key, topic] = topics[index];
         const [ref, , arabic, thai] = QURAN_SKY_VERSES.find(verse => verse[0] === key);
         section.querySelectorAll('[data-verse-pick]').forEach(button => {
           button.setAttribute('aria-pressed', String(Number(button.dataset.versePick) === index));
         });
-        section.querySelector('.learn-ayah').innerHTML = `<p class="learn-caption"><a href="${quranVerseLink(ref)}">อัลกุรอาน ${ref}</a></p><blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote><p>${quranText(thai)}</p><p><a class="reader-action" href="${thaiTafsirLink(ref)}">อ่านตัฟซีรอัลมุคตะศอร ฉบับไทย</a></p>`;
+        answer.innerHTML = `<p class="learn-caption"><a href="${quranVerseLink(ref)}">อัลกุรอาน ${ref}</a></p><blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote><p>${quranText(thai)}</p>${renderThaiTafsirPanel(ref)}`;
         const select = document.getElementById('verseTopic');
         select.value = String(topic);
         select.dispatchEvent(new Event('change'));

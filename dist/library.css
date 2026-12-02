@@ -165,5 +165,6 @@
 
 .quran-ayah h3 { margin-block: 0 .35rem; }
 #verseMore[hidden] { display: none; }
-.quran-tafsir-source > .reader-action { display: inline-block; }
-.quran-tafsir-source > span { display: block; }
+.quran-tafsir-panel { margin-top: .85rem; }
+.quran-tafsir-panel .tafsir-status:empty { display: none; }
+.quran-tafsir-thai { white-space: pre-wrap; overflow-wrap: anywhere; }

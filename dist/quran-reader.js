@@ -1,4 +1,6 @@
 const quranPageSize = 24;
+const quranTafsirEdition = 'thai_mokhtasar';
+const thaiTafsirRequests = new Map();
 
 function quranVerseLink(ref) {
   return `https://quran.com/${ref.replace(':', '/')}?translations=51`;
@@ -6,7 +8,7 @@ function quranVerseLink(ref) {
 
 function thaiTafsirLink(ref) {
   const [surah, ayah] = ref.split(':');
-  return `https://quranenc.com/th/browse/thai_mokhtasar/${surah}/${ayah}#ayah_${ayah}`;
+  return `https://quranenc.com/th/browse/${quranTafsirEdition}/${surah}/${ayah}#ayah_${ayah}`;
 }
 
 function quranText(value) {
@@ -18,7 +20,7 @@ function renderQuranModal(container) {
     <section class="reader-prose reader-intro">
       <p class="reader-arabic" lang="ar" dir="rtl">السماء في القرآن الكريم</p>
       <p>คลังอายัตเกี่ยวกับฟากฟ้า ดวงดาว ดวงอาทิตย์ ดวงจันทร์ และปรากฏการณ์บนฟ้า คัดจากคำหลักภาษาอาหรับในคลังศัพท์และเพิ่มอายัตบริบทที่เกี่ยวข้อง บางอายัตใช้ภาพเปรียบหรือกล่าวถึงนิมิต ควรอ่านพร้อมบริบทของซูเราะฮ์</p>
-      <p class="reader-meta">คำแปลไทยจากศูนย์กษัตริย์ฟะฮัดตามที่เผยแพร่บน Quran.com ทุกอายัตมีลิงก์อ่านตัฟซีรอัลมุคตะศอรฉบับไทยที่เผยแพร่บน QuranEnc</p>
+      <p class="reader-meta">คำแปลไทยจากศูนย์กษัตริย์ฟะฮัดตามที่เผยแพร่บน Quran.com กดเปิดตัฟซีรอัลมุคตะศอรฉบับไทยเพื่ออ่านใต้แต่ละอายัต ข้อความดึงจาก QuranEnc เมื่อเปิดอ่าน</p>
     </section>
     <div class="reader-controls">
       <label for="verseTopic">เลือกหัวข้อ</label>
@@ -70,6 +72,7 @@ function renderQuranModal(container) {
   topic.addEventListener('change', filter);
   search.addEventListener('input', filter);
   more.addEventListener('click', appendPage);
+  bindThaiTafsirPanels(list);
   filter();
 }
 
@@ -84,9 +87,78 @@ function renderQuranVerse([ref, tags, arabic, thai]) {
     <p class="reader-meta">${tags.map(index => QURAN_SKY_TOPICS[index]).join(' · ')}</p>
     <blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote>
     <p>${quranText(thai)}</p>
-    <p class="quran-tafsir-source">
-      <a class="reader-action" href="${thaiTafsirLink(ref)}">อ่านตัฟซีรอัลมุคตะศอร ฉบับไทย</a>
-      <span class="reader-meta">อรรถาธิบายฉบับย่อจาก Tafsir Center for Quranic Studies เผยแพร่บน QuranEnc</span>
-    </p>
+    ${renderThaiTafsirPanel(ref)}
   </article>`;
+}
+
+
+function renderThaiTafsirPanel(ref) {
+  return `<details class="reader-disclosure quran-tafsir-panel" data-tafsir-ref="${ref}">
+    <summary>อ่านตัฟซีรอัลมุคตะศอร ฉบับไทย</summary>
+    <div class="reader-entry">
+      <p class="reader-meta">อัลมุคตะศอร ฟีตัฟซีร อัลกุรอานิลกะรีม · อายัต ${ref}<br>
+        ต้นฉบับจัดทำโดย Tafsir Center for Quranic Studies · <a href="${thaiTafsirLink(ref)}">ฉบับภาษาไทยที่เผยแพร่บน QuranEnc</a>
+      </p>
+      <p class="reader-meta tafsir-status" role="status"></p>
+      <div class="quran-tafsir-thai" lang="th" hidden>
+        <p class="tafsir-text"></p>
+        <p class="tafsir-footnotes reader-meta" hidden></p>
+      </div>
+    </div>
+  </details>`;
+}
+
+function bindThaiTafsirPanels(container) {
+  container.addEventListener('toggle', event => {
+    const panel = event.target;
+    if (panel.open && panel.dataset.tafsirRef) renderThaiTafsirContent(panel);
+  }, true);
+}
+
+function fetchThaiTafsir(ref) {
+  if (!thaiTafsirRequests.has(ref)) {
+    const [surah, ayah] = ref.split(':');
+    const endpoint = `https://quranenc.com/api/v1/translation/aya/${quranTafsirEdition}/${surah}/${ayah}`;
+    const request = fetch(endpoint, {signal: AbortSignal.timeout(12000)}).then(async response => {
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error('QuranEnc unavailable');
+      const {result} = await response.json();
+      if (result == null) return null;
+      if (String(result.sura) !== surah || String(result.aya) !== ayah) {
+        throw new Error('QuranEnc ayah mismatch');
+      }
+      if (typeof result.translation !== 'string' || !result.translation.trim()) return null;
+      return result;
+    }).catch(error => {
+      thaiTafsirRequests.delete(ref);
+      throw error;
+    });
+    thaiTafsirRequests.set(ref, request);
+  }
+  return thaiTafsirRequests.get(ref);
+}
+
+async function renderThaiTafsirContent(panel) {
+  if (panel.dataset.tafsirState) return;
+  panel.dataset.tafsirState = 'loading';
+  const status = panel.querySelector('.tafsir-status');
+  status.textContent = 'กำลังโหลดตัฟซีรฉบับไทย…';
+  try {
+    const source = await fetchThaiTafsir(panel.dataset.tafsirRef);
+    panel.dataset.tafsirState = 'ready';
+    if (!source) {
+      status.textContent = 'ไม่พบข้อมูลตัฟซีรฉบับไทยสำหรับอายัตนี้';
+      return;
+    }
+    const content = panel.querySelector('.quran-tafsir-thai');
+    content.querySelector('.tafsir-text').textContent = source.translation;
+    const footnotes = content.querySelector('.tafsir-footnotes');
+    footnotes.textContent = source.footnotes ?? '';
+    footnotes.hidden = !footnotes.textContent;
+    content.hidden = false;
+    status.textContent = '';
+  } catch {
+    delete panel.dataset.tafsirState;
+    status.textContent = 'โหลดตัฟซีรไม่สำเร็จ กรุณาปิดแผงแล้วเปิดใหม่';
+  }
 }
