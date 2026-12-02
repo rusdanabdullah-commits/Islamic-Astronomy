@@ -52,7 +52,7 @@ const learningActivities = {
         section.querySelectorAll('[data-verse-pick]').forEach(button => {
           button.setAttribute('aria-pressed', String(Number(button.dataset.versePick) === index));
         });
-        section.querySelector('.learn-ayah').innerHTML = `<p class="learn-caption"><a href="${quranVerseLink(ref)}">อัลกุรอาน ${ref}</a></p><blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote><p>${quranText(thai)}</p>`;
+        section.querySelector('.learn-ayah').innerHTML = `<p class="learn-caption"><a href="${quranVerseLink(ref)}">อัลกุรอาน ${ref}</a></p><blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote><p>${quranText(thai)}</p><p><a class="reader-action" href="${thaiTafsirLink(ref)}">อ่านตัฟซีรอัลมุคตะศอร ฉบับไทย</a></p>`;
         const select = document.getElementById('verseTopic');
         select.value = String(topic);
         select.dispatchEvent(new Event('change'));

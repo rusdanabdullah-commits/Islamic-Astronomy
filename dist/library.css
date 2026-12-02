@@ -164,8 +164,6 @@
 }
 
 .quran-ayah h3 { margin-block: 0 .35rem; }
-.quran-tafsir { margin-top: .8rem; }
-.quran-tafsir-text { font: 1.2rem/1.95 "Noto Naskh Arabic", serif; }
-.quran-tafsir-text p { max-width: none; margin-block: .5rem; }
 #verseMore[hidden] { display: none; }
+.quran-tafsir-source > .reader-action { display: inline-block; }
 .quran-tafsir-source > span { display: block; }
