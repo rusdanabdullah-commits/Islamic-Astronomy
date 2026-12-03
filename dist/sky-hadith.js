@@ -142,6 +142,7 @@ function renderSkyQuranVerse(ref) {
 function renderSkyHadithFull(entry) {
   const [url, label] = entry.source;
   const translation = skyHadithThai[url];
+  const reference = skyHadithThaiReferences[url];
   return `<details class="reader-disclosure reader-section" data-sky-full>
     <summary><strong>อ่านหะดีษฉบับเต็ม</strong></summary>
     <div class="reader-entry">
@@ -153,6 +154,7 @@ function renderSkyHadithFull(entry) {
         <blockquote class="sky-thai-text" lang="th">${escapeHtmlStr(translation.text)}</blockquote>
         <p class="reader-meta"><a href="${translation.url}">${translation.credit}</a></p>`
       : '<p class="reader-meta">ยังไม่มีคำแปลไทยที่ตรวจสอบแหล่งเผยแพร่ได้สำหรับรายงานนี้</p>'}
+      ${reference ? `<p class="reader-meta">${reference.scope} · <a href="${reference.url}">${reference.credit}</a></p>` : ''}
     </div>
   </details>`;
 }
