@@ -47,14 +47,14 @@ const learningActivities = {
         ${topics.map(([label], i) => `<button type="button" data-verse-pick="${i}" aria-pressed="false">${label}</button>`).join('')}
       </div><div class="learn-answer learn-ayah" aria-live="polite"></div>`);
       const answer = section.querySelector('.learn-ayah');
-      bindThaiTafsirPanels(answer);
+      bindTafsirPanels(answer);
       const choose = index => {
         const [, key, topic] = topics[index];
         const [ref, , arabic, thai] = QURAN_SKY_VERSES.find(verse => verse[0] === key);
         section.querySelectorAll('[data-verse-pick]').forEach(button => {
           button.setAttribute('aria-pressed', String(Number(button.dataset.versePick) === index));
         });
-        answer.innerHTML = `<p class="learn-caption"><a href="${quranVerseLink(ref)}">อัลกุรอาน ${ref}</a></p><blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote><p>${quranText(thai)}</p>${renderThaiTafsirPanel(ref)}`;
+        answer.innerHTML = `<p class="learn-caption">อัลกุรอาน ${ref}</p><blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote><p>${quranText(thai)}</p>${renderTafsirPanel(ref)}`;
         const select = document.getElementById('verseTopic');
         select.value = String(topic);
         select.dispatchEvent(new Event('change'));

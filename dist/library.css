@@ -167,4 +167,8 @@
 #verseMore[hidden] { display: none; }
 .quran-tafsir-panel { margin-top: .85rem; }
 .quran-tafsir-panel .tafsir-status:empty { display: none; }
-.quran-tafsir-thai { white-space: pre-wrap; overflow-wrap: anywhere; }
+.quran-tafsir-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.quran-tafsir-text[lang="ar"] { font: 1.25rem/1.95 "Noto Naskh Arabic", serif; }
+.tafsir-edition-label { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; }
+.tafsir-edition { max-width: 100%; font: inherit; color: inherit; padding: .4rem; border: 1px solid var(--reader-line); border-radius: .35rem; background: #fff; }
+.quran-tafsir-panel [hidden] { display: none; }
