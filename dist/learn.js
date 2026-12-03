@@ -22,14 +22,16 @@ const learningActivities = {
           button.setAttribute('aria-pressed', String(Number(button.dataset.person) === index));
         });
         section.querySelector('.learn-answer').innerHTML =
-          `<p class="learn-caption">${person.era}</p><h4>${person.name}</h4><p>${person.importance[0]}</p>${scholarVisual(person.id)}`;
+          `<p class="learn-caption">${person.period} · ${person.era}</p><h4>${person.name}</h4><p>${person.bio}</p>${scholarVisual(person.id)}`;
       };
       section.querySelectorAll('[data-person]').forEach(button => {
         button.addEventListener('click', () => choose(Number(button.dataset.person)));
       });
       section.querySelector('[data-open-person]').addEventListener('click', () => {
-        const entry = section.parentElement.querySelectorAll('.scholar-index details')[selected];
-        revealLearningTarget(entry);
+        const person = ISLAMIC_SCHOLARS_DETAILED[selected];
+        const entry = section.parentElement.querySelector(`[data-scholar="${person.id}"]`);
+        entry.open = true;
+        revealLearningTarget(entry.querySelector('.scholar-full'));
       });
       choose(0);
     }

@@ -1160,6 +1160,9 @@
           <li>السماء في القرآن الكريم · เอกสารแปล บทที่ 4 ส่วนที่ 1</li>
           <li><a href="https://quran.com/">Quran.com · ข้อความโองการและคำแปล (ลิงก์เฉพาะโองการอยู่ในบทอ่าน)</a></li>
           <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/">MacTutor · ชีวประวัตินักคณิตศาสตร์และนักดาราศาสตร์ (ลิงก์เฉพาะบุคคลอยู่ในบทอ่าน)</a></li>
+          <li><a href="https://www.iranicaonline.org/articles/abd-al-rahman-b-omar-sufi/">Encyclopaedia Iranica · อัศ-ศูฟี</a> · <a href="https://www.loc.gov/resource/wdl.18412/">Library of Congress · สำเนาตำราดาวฤกษ์</a></li>
+          <li><a href="https://islamsci.mcgill.ca/RASI/BEA/Farghani_BEA.htm">Biographical Encyclopedia of Astronomers · อัล-ฟัรฆอนี</a> · <a href="https://islamsci.mcgill.ca/RASI/BEA/Ibn_Yunus_BEA.htm">อิบนุ ยูนุส</a> · <a href="https://ismi.mpiwg-berlin.mpg.de/index.php/node/402365">Max Planck Institute · อิบนุ อัช-ชาฏิร</a></li>
+          <li>หลักฐานจากหะดีษ · <a href="https://sunnah.com/bukhari:1043">อัลบุคอรี 1043</a> · <a href="https://sunnah.com/bukhari:1900">อัลบุคอรี 1900</a> · <a href="https://sunnah.com/muslim:1087">มุสลิม 1087</a></li>
           <li><a href="https://www.hsm.ox.ac.uk/prayer">History of Science Museum, Oxford · ดาราศาสตร์และการละหมาด</a></li>
           <li><a href="https://www.islam.museum/en/invention/sine-quadrant/">Museum With No Frontiers · รูบูอฺมูญัยยับ</a></li>
           <li><a href="https://www.islam.museum/en/object/astrolabe-umar-ibn-yusuf/">Museum With No Frontiers / The Met · แอสโทรเลบของอุมัร อิบนุ ยูซุฟ และเครดิตภาพ</a></li>
@@ -2740,174 +2743,53 @@
       });
     }
 
-    const ISLAMIC_SCHOLARS_DETAILED = [
-  {
-    "id": "khwarizmi",
-    "name": "อบู จาฟาร์ มูหัมหมัด อิบนู มูซา อัล-คาวาริศมี (Al-Khwarizmi)",
-    "era": "790 – 840 ค.ศ.",
-    "origin": "แบกแดด",
-    "latinName": "Algoritmi",
-    "role": "เขียนตำราพีชคณิตและตารางดาราศาสตร์",
-    "bio": "ตารางดาราศาสตร์ของเขาจัดข้อมูลสำหรับคำนวณตำแหน่งวัตถุท้องฟ้า",
-    "importance": [
-      "ตารางดาราศาสตร์ของเขาจัดข้อมูลสำหรับคำนวณตำแหน่งวัตถุท้องฟ้า"
-    ],
-    "works": [
-      "Zīj al-Sindhind"
-    ],
-    "source": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
-    "credit": "University of St Andrews · MacTutor"
-  },
-  {
-    "id": "battani",
-    "name": "อบู อับดุลลอฮ์ อัล-บาตานี (Abu Abdullah Al-Battani)",
-    "era": "858 – 929 ค.ศ.",
-    "origin": "รักเกาะฮ์",
-    "latinName": "Albategnius",
-    "role": "ศึกษาการเคลื่อนที่ของดวงอาทิตย์และดวงจันทร์",
-    "bio": "ใช้ข้อมูลสังเกตการณ์เพื่อปรับค่าที่ใช้ในตารางดาราศาสตร์",
-    "importance": [
-      "ใช้ข้อมูลสังเกตการณ์เพื่อปรับค่าที่ใช้ในตารางดาราศาสตร์"
-    ],
-    "works": [
-      "ตารางดาราศาสตร์ของอัล-บาตานี"
-    ],
-    "source": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Battani/",
-    "credit": "University of St Andrews · MacTutor"
-  },
-  {
-    "id": "farghani",
-    "name": "อัล-ฟัรฆอนี (Ahmad ibn Muhammad Al-Farghani)",
-    "era": "",
-    "origin": "ทำงานในยุคอับบาซียะฮ์",
-    "latinName": "Alfraganus",
-    "role": "สรุปความรู้ดาราศาสตร์เชิงคำนวณ",
-    "bio": "ตำราอธิบายวงกลมบนทรงกลมฟ้าและการเคลื่อนที่ที่ปรากฏ",
-    "importance": [
-      "ตำราอธิบายวงกลมบนทรงกลมฟ้าและการเคลื่อนที่ที่ปรากฏ"
-    ],
-    "works": [
-      "ตำราสรุปหลักดาราศาสตร์"
-    ],
-    "source": "#source-falak",
-    "credit": "อัลฟาลัก ดาราศาสตร์ปฏิบัติสำหรับมุสลิม · บทที่ 1"
-  },
-  {
-    "id": "buzjani",
-    "name": "อบู วาฟา อัล-บุซจานี (Abul Wafa Al-Buzjani)",
-    "era": "",
-    "origin": "แบกแดด",
-    "latinName": "Abul Wafa",
-    "role": "ศึกษาตรีโกณมิติและดาราศาสตร์",
-    "bio": "ใช้ตรีโกณมิติในงานคำนวณดาราศาสตร์",
-    "importance": [
-      "ใช้ตรีโกณมิติในงานคำนวณดาราศาสตร์"
-    ],
-    "works": [
-      "งานว่าด้วยตารางและการคำนวณตรีโกณมิติ"
-    ],
-    "source": "#source-falak",
-    "credit": "อัลฟาลัก ดาราศาสตร์ปฏิบัติสำหรับมุสลิม · บทที่ 1"
-  },
-  {
-    "id": "biruni",
-    "name": "อบู ไรฮาน อัล-ไบรูนี (Abu Raihan Al-Biruni)",
-    "era": "973 – 1048 ค.ศ.",
-    "origin": "ควาเรซม์",
-    "latinName": "Al-Biruni",
-    "role": "ศึกษาดาราศาสตร์และภูมิศาสตร์เชิงคำนวณ",
-    "bio": "ใช้เรขาคณิตเชื่อมค่าที่วัดได้จากการสังเกตกับการหาขนาดของโลก",
-    "importance": [
-      "ใช้เรขาคณิตเชื่อมค่าที่วัดได้จากการสังเกตกับการหาขนาดของโลก"
-    ],
-    "works": [
-      "al-Qānūn al-Masʿūdī"
-    ],
-    "source": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Biruni/",
-    "credit": "University of St Andrews · MacTutor"
-  },
-  {
-    "id": "zarqali",
-    "name": "อบู อิสฮัก อิบราฮีม อิบนู ยะฮ์ยา อัล-ซากาลี (Al-Zarqali)",
-    "era": "1028 – 1087 ค.ศ.",
-    "origin": "โตเลโด",
-    "latinName": "Arzachel",
-    "role": "นักดาราศาสตร์และผู้สร้างเครื่องมือ",
-    "bio": "ศึกษาการเคลื่อนที่ของดวงอาทิตย์และเกี่ยวข้องกับตารางดาราศาสตร์แห่งโตเลโด",
-    "importance": [
-      "ศึกษาการเคลื่อนที่ของดวงอาทิตย์และเกี่ยวข้องกับตารางดาราศาสตร์แห่งโตเลโด"
-    ],
-    "works": [
-      "แผ่นแอสโทรเลบแบบสากลของอัล-ซัรกอลี"
-    ],
-    "source": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Zarqali/",
-    "credit": "University of St Andrews · MacTutor"
-  },
-  {
-    "id": "tusi_shatir",
-    "name": "นะศีรุดดีน อัต-ตูซี (Al-Tusi) & อิบนู อัช-ซาเตร (Ibn ash-Shatir)",
-    "era": "",
-    "origin": "มาราฆะฮ์และดามัสกัส ตามลำดับ",
-    "latinName": "Al-Tusi และ Ibn al-Shatir",
-    "role": "พัฒนาแบบจำลองทางเรขาคณิตสำหรับการเคลื่อนที่บนท้องฟ้า",
-    "bio": "อัต-ตูซีเสนอการประกอบวงกลมสองวงให้เกิดการเคลื่อนที่ไปกลับตามเส้นตรง ส่วนอิบนุ อัช-ชาฏิรสร้างแบบจำลองการเคลื่อนที่ของดวงจันทร์",
-    "importance": [
-      "อัต-ตูซีเสนอการประกอบวงกลมสองวงให้เกิดการเคลื่อนที่ไปกลับตามเส้นตรง ส่วนอิบนุ อัช-ชาฏิรสร้างแบบจำลองการเคลื่อนที่ของดวงจันทร์"
-    ],
-    "works": [
-      "คู่ของอัต-ตูซีและแบบจำลองทางดาราศาสตร์ของอิบนุ อัช-ชาฏิร"
-    ],
-    "source": "#source-falak",
-    "credit": "อัลฟาลัก ดาราศาสตร์ปฏิบัติสำหรับมุสลิม · บทที่ 1"
-  },
-  {
-    "id": "ulughbeg",
-    "name": "อูลัก เบค (Ulugh Beg)",
-    "era": "1393 – 1449 ค.ศ.",
-    "origin": "ซามาร์คันด์",
-    "latinName": "Ulugh Beg",
-    "role": "สนับสนุนการสังเกตจากหอดูดาวซามาร์คันด์",
-    "bio": "บัญชีดาวเป็นส่วนหนึ่งของงานจัดทำตารางดาราศาสตร์",
-    "importance": [
-      "บัญชีดาวเป็นส่วนหนึ่งของงานจัดทำตารางดาราศาสตร์"
-    ],
-    "works": [
-      "Zīj-i Sultānī"
-    ],
-    "source": "https://mathshistory.st-andrews.ac.uk/Biographies/Ulugh_Beg/",
-    "credit": "University of St Andrews · MacTutor"
-  }
-];
-
     function renderHistoryModal(container) {
       container.innerHTML = `
         <section class="reader-prose reader-intro">
           <h3>ท้องฟ้าในประวัติศาสตร์ดาราศาสตร์อิสลาม</h3>
-          <p>ในประเพณีอิสลาม การหาทิศกิบลัตและการกำหนดเวลาละหมาดเป็นโจทย์ที่ใช้ความรู้เรื่องตำแหน่งและการเคลื่อนที่ที่ปรากฏบนท้องฟ้า เครื่องมืออย่างแอสโทรเลบช่วยเชื่อมการสังเกตกับการคำนวณ</p>
+          <p>ในประเพณีอิสลาม การหาทิศกิบลัตและการกำหนดเวลาละหมาดใช้ความรู้เรื่องตำแหน่งบนฟ้า บทอ่านนี้สำรวจทั้งงานสังเกตการณ์ เครื่องมือ และตารางคำนวณในแต่ละยุค</p>
           <a href="https://www.hsm.ox.ac.uk/prayer">History of Science Museum, Oxford · Astronomy and Prayer</a>
         </section>
         <section class="reader-section">
           <h3>นักดาราศาสตร์และนักคณิตศาสตร์</h3>
+          <p class="reader-meta">เลือกบุคคลเพื่อดูยุคและผลงานเด่น แล้วเปิดประวัติฉบับเต็ม รายการช่วงชีวิตที่ไม่แน่นอนระบุเป็นศตวรรษหรือปีโดยประมาณ</p>
           <div class="scholar-index">
             ${ISLAMIC_SCHOLARS_DETAILED.map(s => `
-              <details class="reader-disclosure">
-                <summary><span class="reader-meta">${s.era}</span><strong>${s.name}</strong></summary>
+              <details class="reader-disclosure" data-scholar="${s.id}">
+                <summary><strong>${s.name}</strong><span class="reader-meta">${s.period} · ${s.era}</span></summary>
                 <article class="reader-prose reader-entry">
                   ${scholarVisual(s.id)}
-                  <dl class="reader-facts">
-                    <div><dt>ถิ่นกำเนิดหรือแหล่งทำงาน</dt><dd>${s.origin}</dd></div>
-                    <div><dt>ชื่อที่ใช้ในตำรายุโรป</dt><dd>${s.latinName}</dd></div>
-                    <div><dt>บทบาท</dt><dd>${s.role}</dd></div>
-                  </dl>
-                  <h4>ผลงานด้านดาราศาสตร์และคณิตศาสตร์</h4>
-                  <ul>${s.importance.map(text => `<li>${text}</li>`).join('')}</ul>
-                  <h4>ตำราและผลงาน</h4>
-                  <ul>${s.works.map(text => `<li>${text}</li>`).join('')}</ul>
-                  <p>อ่านต่อ · <a href="${s.source}">${s.credit}</a></p>
+                  <p>${s.bio}</p>
+                  <details class="reader-disclosure scholar-full">
+                    <summary>อ่านประวัติและผลงานฉบับเต็ม</summary>
+                    <div class="reader-entry">
+                      <dl class="reader-facts">
+                        <div><dt>ยุคและบริบท</dt><dd>${s.period}</dd></div>
+                        <div><dt>ช่วงชีวิตหรือช่วงทำงาน</dt><dd>${s.era}</dd></div>
+                        <div><dt>ถิ่นกำเนิดหรือแหล่งทำงาน</dt><dd>${s.origin}</dd></div>
+                        <div><dt>ชื่อในแหล่งสากล</dt><dd>${s.latinName}</dd></div>
+                        <div><dt>บทบาท</dt><dd>${s.role}</dd></div>
+                      </dl>
+                      ${s.full.map(text => `<p>${text}</p>`).join('')}
+                      <h4>ตำราและผลงาน</h4>
+                      <ul>${s.works.map(text => `<li>${text}</li>`).join('')}</ul>
+                      <h4>แหล่งอ้างอิง</h4>
+                      <ul>${s.sources.map(([url, label]) => `<li><a href="${url}">${label}</a></li>`).join('')}</ul>
+                    </div>
+                  </details>
                 </article>
               </details>
             `).join('')}
           </div>
+        </section>
+        <section class="reader-prose reader-section">
+          <h3>ท้องฟ้าในยุคท่านนบีและเศาะฮาบะฮ์</h3>
+          <p>หลักฐานในส่วนนี้มาจากหะดีษเกี่ยวกับการสังเกตและศาสนปฏิบัติ เนื้อหาเป็นสรุปเหตุการณ์พร้อมเลขหะดีษสำหรับเปิดอ่านต้นทาง</p>
+          ${EARLY_ISLAMIC_SKY_ACCOUNTS.map(account => `
+            <details class="reader-disclosure">
+              <summary><strong>${account.title}</strong></summary>
+              <div class="reader-entry"><p>${account.description}</p><a href="${account.source[0]}">${account.source[1]}</a></div>
+            </details>`).join('')}
         </section>`;
     }
 
@@ -3721,6 +3603,7 @@
     });
   </script>
   <script src="experience.js"></script>
+  <script src="history-profiles.js"></script>
   <script src="learn.js"></script>
   <script src="stellarium.js"></script>
   <script src="instrument-practice.js"></script>

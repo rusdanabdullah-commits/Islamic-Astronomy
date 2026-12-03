@@ -5,15 +5,14 @@ const portraitSources = {
   buzjani: [['buzjani', 'ภาพประกอบอบู วาฟา อัล-บุซจานี', 'อัลฟาลัก · รูป 1.3 ข.']],
   biruni: [['biruni', 'ภาพอัล-ไบรูนีบนแสตมป์ซีเรีย', 'อัลฟาลัก · รูป 1.4 ก.']],
   zarqali: [['zarqali', 'สะพานอาซาร์เกียลในเมืองโทเลโด ตั้งชื่อเป็นเกียรติแก่อัล-ซากาลี', 'Jl FilpoC · CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Puente_de_Azarquiel._Toledo.jpg']],
-  tusi_shatir: [
-    ['tusi', 'ภาพอัต-ตูซีบนแสตมป์', 'อัลฟาลัก · รูป 1.5 ก.'],
-    ['shatir', 'แผนภาพแบบจำลองดวงจันทร์ของอิบนู อัช-ซาเตร', 'Wikimedia Commons · สาธารณสมบัติ', 'https://commons.wikimedia.org/wiki/File:Ibn-al-shatir2.gif']
-  ],
+  tusi: [['tusi', 'ภาพอัต-ตูซีบนแสตมป์', 'อัลฟาลัก · รูป 1.5 ก.']],
+  shatir: [['shatir', 'แผนภาพแบบจำลองดวงจันทร์ของอิบนุ อัช-ชาฏิร', 'Wikimedia Commons · สาธารณสมบัติ', 'https://commons.wikimedia.org/wiki/File:Ibn-al-shatir2.gif']],
   ulughbeg: [['ulughbeg', 'อูลัก เบคและหอดูดาวบนแสตมป์', 'อัลฟาลัก · รูป 1.6']]
 };
 
 function scholarVisual(id) {
-  return `<div class="scholar-visuals">${(portraitSources[id] || []).map(([file, caption, credit, url]) => `
+  if (!portraitSources[id]) return '';
+  return `<div class="scholar-visuals">${portraitSources[id].map(([file, caption, credit, url]) => `
     <figure><img src="portraits/${file}.webp" alt="${caption}" loading="lazy" decoding="async">
       <figcaption>${caption}<br>${url ? `<a href="${url}" target="_blank" rel="noopener">${credit}</a>` : credit}</figcaption>
     </figure>`).join('')}</div>`;
