@@ -172,3 +172,5 @@
 .tafsir-edition-label { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; }
 .tafsir-edition { max-width: 100%; font: inherit; color: inherit; padding: .4rem; border: 1px solid var(--reader-line); border-radius: .35rem; background: #fff; }
 .quran-tafsir-panel [hidden] { display: none; }
+
+.quran-surah-arabic { font-family: "Noto Naskh Arabic", serif; font-size: 1.15em; }

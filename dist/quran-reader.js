@@ -33,7 +33,7 @@ function renderQuranModal(container) {
         ${QURAN_SKY_TOPICS.map((topic, index) => `<option value="${index}">${topic}</option>`).join('')}
       </select>
       <label for="verseSearch">ค้นหาอายัต</label>
-      <input type="search" id="verseSearch" placeholder="เช่น 6:97 หรือ ดวงดาว">
+      <input type="search" id="verseSearch" placeholder="เช่น 6:97, Al-An’am หรือ ดวงดาว">
     </div>
     <p id="verseCount" class="reader-meta" role="status"></p>
     <div id="verseReader" class="reader-prose"></div>
@@ -63,10 +63,13 @@ function renderQuranModal(container) {
       return String(code >= 0x0e50 ? code - 0x0e50 : code - 0x0660);
     });
     const arabicQuery = normalizeQuranArabic(query);
+    const latinQuery = normalizeSurahName(query);
     matches = QURAN_SKY_VERSES.filter(([ref, tags, arabic, thai]) =>
       (topic.value === 'all' || tags.includes(Number(topic.value))) &&
       (!query || ref.includes(query) || thai.includes(query) ||
-        (arabicQuery && normalizeQuranArabic(arabic).includes(arabicQuery))));
+        (latinQuery && [surahNames(ref)[0], surahNames(ref)[2]].some(name => normalizeSurahName(name).includes(latinQuery))) ||
+        (arabicQuery && (normalizeQuranArabic(arabic).includes(arabicQuery) ||
+          normalizeQuranArabic(surahNames(ref)[1]).includes(arabicQuery)))));
     shown = 0;
     list.replaceChildren();
     if (!matches.length) list.textContent = 'ไม่พบอายัต ลองเปลี่ยนคำค้นหรือหัวข้อ';
@@ -85,9 +88,24 @@ function normalizeQuranArabic(value) {
     .replace(/[ٱأإآ]/g, 'ا');
 }
 
+function surahNames(ref) {
+  return QURAN_SURAH_NAMES[Number(ref.split(':')[0])];
+}
+
+function normalizeSurahName(value) {
+  return value.normalize('NFKD').toLowerCase().replace(/[^a-z]/g, '');
+}
+
+function quranAyahHeading(ref) {
+  const [latin, arabic] = surahNames(ref);
+  return `ซูเราะฮ์ <span lang="en">${quranText(latin)}</span>
+    <bdi class="quran-surah-arabic" lang="ar" dir="rtl">${quranText(arabic)}</bdi>
+    · อายัต <bdi dir="ltr">${ref}</bdi>`;
+}
+
 function renderQuranVerse([ref, tags, arabic, thai]) {
   return `<article class="reader-verse quran-ayah" id="ayah-${ref}" tabindex="-1">
-    <h3>อัลกุรอาน ${ref}</h3>
+    <h3>${quranAyahHeading(ref)}</h3>
     <p class="reader-meta">${tags.map(index => QURAN_SKY_TOPICS[index]).join(' · ')}</p>
     <blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote>
     <p>${quranText(thai)}</p>

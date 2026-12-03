@@ -54,7 +54,7 @@ const learningActivities = {
         section.querySelectorAll('[data-verse-pick]').forEach(button => {
           button.setAttribute('aria-pressed', String(Number(button.dataset.versePick) === index));
         });
-        answer.innerHTML = `<p class="learn-caption">อัลกุรอาน ${ref}</p><blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote><p>${quranText(thai)}</p>${renderTafsirPanel(ref)}`;
+        answer.innerHTML = `<p class="learn-caption">${quranAyahHeading(ref)}</p><blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote><p>${quranText(thai)}</p>${renderTafsirPanel(ref)}`;
         const select = document.getElementById('verseTopic');
         select.value = String(topic);
         select.dispatchEvent(new Event('change'));
