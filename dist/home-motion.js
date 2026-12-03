@@ -116,7 +116,7 @@ function sampleTitle(heading, font, compact) {
   const style = getComputedStyle(heading);
   const ink = style.color;
   const gold = style.getPropertyValue('--sand').trim();
-  function paint(progress) {
+  function paint(progress, direction) {
     ctx.clearRect(0, 0, width, height);
     for (let i = 0; i < particles.length; i++) {
       const particle = particles[i];
@@ -125,7 +125,8 @@ function sampleTitle(heading, font, compact) {
       const curve = Math.sin(arrival * Math.PI);
       const size = particle.size * (.63 + .37 * arrival);
       const x = interpolate(particle.startX, particle.x, arrival) + particle.bendX * curve;
-      const y = interpolate(particle.startY, particle.y, arrival) + particle.bendY * curve;
+      const verticalBias = direction * 8 * (1 - arrival);
+      const y = interpolate(particle.startY, particle.y, arrival) + particle.bendY * curve + verticalBias;
       ctx.globalAlpha = particle.opacity * clamp(time * 10 + .08);
       ctx.fillStyle = i % 8 === 0 && arrival < .85 ? gold : ink;
       ctx.fillRect(x - size / 2, y - size / 2, size, size);
@@ -135,121 +136,128 @@ function sampleTitle(heading, font, compact) {
   return {stage, paint, ink};
 }
 
-function springEntrance(node, delay) {
+function springEntrance(node, direction, delay) {
   return node.animate([
-    {opacity: .52, translate: '0 24px', scale: .98, easing: 'cubic-bezier(.16,1,.3,1)'},
-    {opacity: 1, translate: '0 -2px', scale: 1.006, offset: .74, easing: 'ease-out'},
+    {opacity: .65, translate: `0 ${direction * 24}px`, scale: .984, easing: 'cubic-bezier(.16,1,.3,1)'},
+    {opacity: 1, translate: `0 ${direction * -2}px`, scale: 1.006, offset: .74, easing: 'ease-out'},
     {opacity: 1, translate: '0 0', scale: 1},
   ], {duration: motion.entrance, delay, fill: 'backwards'});
 }
 
+const READY = 'ready';
+const ENTERING = 'entering';
+const ACTIVE = 'active';
+const EXITING = 'exiting';
+const RESET = 'reset';
+
 export function startHomeMotion() {
   const heading = document.getElementById('library-title');
-  if (!heading || !window.IntersectionObserver || !Element.prototype.animate) return;
-  const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const compactDevice = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
   const launch = document.querySelector('#library .learn-launch');
+  if (!heading || !launch || !window.IntersectionObserver || !Element.prototype.animate) return;
+
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compactDevice = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
   const subtitle = launch.querySelector('h3');
-  const cards = [...document.querySelectorAll('#library .category-panel')];
-  const content = [subtitle, ...cards,
-    ...document.querySelectorAll('#tools h2, #tools .tool-card, #observation h2, #observation article, #about h2')];
-  const priority = new Set([subtitle, ...cards]);
+  const libraryCards = [...document.querySelectorAll('#library .category-panel')];
+  const priority = new Set([subtitle, ...libraryCards]);
+  const content = [
+    heading, subtitle, ...libraryCards,
+    ...document.querySelectorAll('#tools h2, #tools .tool-card, #observation h2, #observation article, #about h2'),
+  ];
+  const items = new Map(content.map(node => [node, {phase: READY, visible: false}]));
   const waiting = new Set();
-  const revealed = new WeakSet();
-  const animations = new Map();
-  let phase = 'idle';
-  let dust;
-  let frame = 0;
-  let cleanupTimer = 0;
-  let headingObserver;
-  let revealObserver;
-  let lastScrollY = window.scrollY;
-  let lastScrollTime = performance.now();
-  let fastUntil = 0;
-  const isVisible = node => {
-    const rect = node.getBoundingClientRect();
-    return rect.bottom > 0 && rect.top < window.innerHeight;
-  };
+  let titleRun;
+  let cachedTitle;
+  let scrollY = window.scrollY;
+  let direction = 1;
+  let lastJump = -Infinity;
+
+  function settle(node, phase = ACTIVE) {
+    const item = items.get(node);
+    item.phase = phase;
+    item.animation?.cancel();
+    item.animation = undefined;
+    waiting.delete(node);
+    delete node.dataset.entranceQueued;
+  }
 
   function reveal(nodes, lead = 0) {
-    nodes.filter(node => !revealed.has(node) && isVisible(node)).forEach((node, index) => {
-      revealObserver.unobserve(node);
-      revealed.add(node);
-      if (node.matches(':focus-within')) return;
-      const delay = lead + Math.min(index, 3) * motion.stagger;
-      const animation = springEntrance(node, delay);
-      animations.set(node, animation);
-      animation.onfinish = animation.oncancel = () => animations.delete(node);
+    const ordered = direction > 0 ? nodes : [...nodes].reverse();
+    ordered.forEach((node, index) => {
+      const item = items.get(node);
+      if (!item.visible || node.matches(':focus-within') || document.hidden) {
+        settle(node);
+        return;
+      }
+      settle(node, ENTERING);
+      const animation = springEntrance(node, direction, lead + Math.min(index, 3) * motion.stagger);
+      item.animation = animation;
+      animation.onfinish = () => {
+        if (item.animation === animation) {
+          item.animation = undefined;
+          item.phase = ACTIVE;
+        }
+      };
     });
   }
 
-  function finish(playEntrance = true) {
-    phase = 'settled';
-    cancelAnimationFrame(frame);
-    clearTimeout(cleanupTimer);
-    headingObserver?.disconnect();
-    const painted = dust?.stage.isConnected;
-    dust?.stage.remove();
-    dust = undefined;
+  function clearTitle(playEntrance = false) {
+    if (!titleRun) return;
+    cancelAnimationFrame(titleRun.frame);
+    clearTimeout(titleRun.timer);
+    titleRun = undefined;
+    cachedTitle?.stage.remove();
     delete heading.dataset.particleActive;
-    heading.style.removeProperty('color');
-    if (playEntrance && painted && isVisible(heading)) {
-      heading.animate([{opacity: .86}, {opacity: 1}], {duration: motion.fast});
-    }
-    for (const node of waiting) delete node.dataset.entranceQueued;
+    heading.style.removeProperty('--particle-text');
+    const pending = [...waiting];
     if (playEntrance) {
-      const visible = [...priority].filter(node => waiting.has(node) || isVisible(node));
-      reveal(visible.filter(node => node === subtitle));
-      reveal(visible.filter(node => node !== subtitle), visible.includes(subtitle) ? motion.standard : 0);
+      reveal(pending.filter(node => node === subtitle));
+      reveal(pending.filter(node => node !== subtitle), pending.includes(subtitle) ? motion.standard : 0);
     } else {
-      for (const node of priority) {
-        if (waiting.has(node) || isVisible(node)) {
-          revealed.add(node);
-          revealObserver?.unobserve(node);
-        }
-      }
+      pending.forEach(node => settle(node));
     }
-    waiting.clear();
   }
 
-  async function start() {
-    if (phase !== 'idle') return;
-    phase = 'loading';
-    if (preference.matches || document.hidden || performance.now() < fastUntil ||
-        !window.Intl?.Segmenter || !document.fonts || heading.firstChild?.nodeType !== Node.TEXT_NODE) {
-      finish(false);
+  async function animateTitle() {
+    const item = items.get(heading);
+    item.phase = ENTERING;
+    if (!window.Intl?.Segmenter || !document.fonts || heading.firstChild?.nodeType !== Node.TEXT_NODE) {
+      item.phase = ACTIVE;
       return;
     }
-    const computed = getComputedStyle(heading);
-    const font = `${computed.fontStyle} ${computed.fontWeight} ${computed.fontSize} ${computed.fontFamily}`;
-    cleanupTimer = setTimeout(() => finish(false), 400);
-    try {
-      await document.fonts.load(font, heading.textContent);
-      if (phase !== 'loading') return;
-      if (!isVisible(heading)) {
-        finish(false);
+    const run = {direction};
+    titleRun = run;
+    const finish = (playEntrance = true) => {
+      if (titleRun !== run) return;
+      item.phase = ACTIVE;
+      clearTitle(playEntrance);
+    };
+
+    if (!cachedTitle) {
+      const style = getComputedStyle(heading);
+      const font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      run.timer = setTimeout(finish, 450);
+      try {
+        await document.fonts.load(font, heading.textContent);
+        if (titleRun !== run) return;
+        cachedTitle = sampleTitle(heading, font, compactDevice || window.innerWidth < 600);
+      } catch {
+        finish();
         return;
       }
-      dust = sampleTitle(heading, font, compactDevice || window.innerWidth < 600);
-    } catch {
-      finish(false);
-      return;
+      clearTimeout(run.timer);
     }
-    if (!dust) {
-      finish(false);
+    if (!cachedTitle || !item.visible || document.hidden) {
+      finish();
       return;
     }
 
-    clearTimeout(cleanupTimer);
-    phase = 'running';
-    heading.append(dust.stage);
-    dust.paint(0);
+    const {stage, paint, ink} = cachedTitle;
+    stage.style.opacity = '';
+    paint(0, run.direction);
+    heading.append(stage);
     heading.dataset.particleActive = '';
-    for (const node of priority) {
-      if (revealed.has(node) || !isVisible(node) || node.matches(':focus-within')) continue;
-      waiting.add(node);
-      node.dataset.entranceQueued = '';
-    }
+    waiting.forEach(node => { node.dataset.entranceQueued = ''; });
     const started = performance.now();
     let previous = started;
     let slowFrames = 0;
@@ -258,90 +266,123 @@ export function startHomeMotion() {
       slowFrames = now - previous > 48 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
       previous = now;
       if (elapsed >= motion.feature || slowFrames >= 5) {
-        finish(slowFrames < 5);
+        finish();
         return;
       }
       const progress = elapsed / motion.feature;
-      dust.paint(progress);
-      if (progress > .9) heading.style.color = `color-mix(in srgb, ${dust.ink} ${clamp((progress - .9) * 10) * 100}%, transparent)`;
-      frame = requestAnimationFrame(tick);
+      paint(progress, run.direction);
+      if (progress > .9) {
+        const opacity = clamp((progress - .9) * 10) * 100;
+        heading.style.setProperty('--particle-text', `color-mix(in srgb, ${ink} ${opacity}%, transparent)`);
+      }
+      run.frame = requestAnimationFrame(tick);
     }
-    cleanupTimer = setTimeout(finish, motion.feature + 240);
-    frame = requestAnimationFrame(tick);
+    run.timer = setTimeout(finish, motion.feature + 240);
+    run.frame = requestAnimationFrame(tick);
   }
 
-  function reset() {
-    headingObserver?.disconnect();
-    if (phase === 'loading' || phase === 'running') finish(false);
-    revealObserver?.disconnect();
-    for (const animation of animations.values()) animation.cancel();
-    delete launch.dataset.motionDepth;
+  function rearm(node) {
+    const item = items.get(node);
+    item.visible = false;
+    if (node === heading) clearTitle(false);
+    settle(node, RESET);
+    item.phase = READY;
   }
 
-  function observe() {
-    if (preference.matches || document.hidden) return;
+  const enterObserver = new IntersectionObserver(entries => {
+    const candidates = new Set();
+    for (const {target, isIntersecting, intersectionRatio} of entries) {
+      const item = items.get(target);
+      item.visible = isIntersecting;
+      // At a page boundary the user may have no scroll room to reach the wider exit margin.
+      if (target === heading && !isIntersecting &&
+          (window.scrollY <= 1 || window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1)) {
+        rearm(target);
+        continue;
+      }
+      if (!isIntersecting && item.phase === ENTERING) {
+        if (target === heading) {
+          item.phase = EXITING;
+          clearTitle(true);
+        } else if (waiting.has(target)) {
+          settle(target, EXITING);
+        }
+      }
+      if (item.phase === READY && intersectionRatio >= .24) candidates.add(target);
+    }
+    const skipped = performance.now() - lastJump < 180 || document.hidden;
+    if (candidates.delete(heading)) {
+      if (skipped) settle(heading);
+      else animateTitle();
+    }
+    const batch = [];
+    for (const node of content) {
+      if (!candidates.has(node)) continue;
+      if (skipped || node.matches(':focus-within')) settle(node);
+      else if (titleRun && priority.has(node)) {
+        items.get(node).phase = ENTERING;
+        waiting.add(node);
+        if (cachedTitle?.stage.isConnected) node.dataset.entranceQueued = '';
+      } else {
+        batch.push(node);
+      }
+    }
+    reveal(batch);
+  }, {threshold: [0, .24]});
+
+  // The wider exit boundary includes the spring's 24px travel and filters edge jitter.
+  const exitObserver = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) rearm(target);
+    }
+  }, {rootMargin: '26px 0px'});
+
+  function syncObservers(event) {
+    if (reduceMotion.matches || document.hidden) {
+      enterObserver.disconnect();
+      exitObserver.disconnect();
+      clearTitle(false);
+      for (const [node, item] of items) {
+        if (item.phase !== READY) settle(node);
+      }
+      delete launch.dataset.motionDepth;
+      return;
+    }
     if (!compactDevice) launch.dataset.motionDepth = '';
-    revealObserver = new IntersectionObserver(entries => {
-      const entered = [];
-      for (const {target, isIntersecting} of entries) {
-        if (!isIntersecting || revealed.has(target)) continue;
-        if ((phase === 'loading' || phase === 'running') && priority.has(target)) {
-          waiting.add(target);
-          if (phase === 'running') target.dataset.entranceQueued = '';
-        } else {
-          entered.push(target);
-        }
-      }
-      if (performance.now() < fastUntil) {
-        for (const node of entered) {
-          revealObserver.unobserve(node);
-          revealed.add(node);
-        }
-      }
-      else reveal(content.filter(node => entered.includes(node)));
-    }, {threshold: .12});
-    content.filter(node => !revealed.has(node)).forEach(node => revealObserver.observe(node));
-    if (phase === 'settled') return;
-    headingObserver = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio >= .24) start();
-      else if ((phase === 'loading' || phase === 'running') && !isVisible(heading)) finish(false);
-    }, {threshold: [0, .24]});
-    headingObserver.observe(heading);
+    for (const node of content) {
+      // Do not animate content already in view when resuming after a pause.
+      const rect = node.getBoundingClientRect();
+      if (rect.bottom <= -26 || rect.top >= innerHeight + 26) rearm(node);
+      else if (event && rect.bottom > 0 && rect.top < innerHeight) settle(node);
+      enterObserver.observe(node);
+      exitObserver.observe(node);
+    }
   }
 
   window.addEventListener('scroll', () => {
-    const now = performance.now();
-    const distance = Math.abs(window.scrollY - lastScrollY);
-    if (distance > window.innerHeight * .46 || (distance > 45 && distance / Math.max(16, now - lastScrollTime) > 3.7)) {
-      fastUntil = now + 220;
-      if (phase === 'running' || phase === 'loading') finish(false);
+    const delta = window.scrollY - scrollY;
+    if (delta) direction = Math.sign(delta);
+    if (Math.abs(delta) > window.innerHeight * .7) lastJump = performance.now();
+    scrollY = window.scrollY;
+    if (scrollY <= 1 && items.get(heading).phase !== READY &&
+        heading.getBoundingClientRect().top >= innerHeight) {
+      rearm(heading);
     }
-    lastScrollY = window.scrollY;
-    lastScrollTime = now;
   }, {passive: true});
   window.addEventListener('resize', () => {
-    if (phase === 'running' || phase === 'loading') finish(false);
+    if (titleRun) {
+      clearTitle(false);
+      settle(heading);
+    }
+    cachedTitle = undefined;
   }, {passive: true});
   document.addEventListener('focusin', ({target}) => {
-    for (const node of content) {
-      if (node.contains(target)) {
-        animations.get(node)?.cancel();
-        delete node.dataset.entranceQueued;
-        waiting.delete(node);
-        revealed.add(node);
-        revealObserver?.unobserve(node);
-      }
-    }
+    const node = content.find(candidate => candidate.contains(target));
+    if (node && (waiting.has(node) || items.get(node).animation)) settle(node);
   });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) reset();
-    else observe();
-  });
-  preference.addEventListener('change', () => {
-    reset();
-    observe();
-  });
-  observe();
+  document.addEventListener('visibilitychange', syncObservers);
+  reduceMotion.addEventListener('change', syncObservers);
+  syncObservers();
 }
 
 startHomeMotion();

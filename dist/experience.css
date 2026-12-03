@@ -20,19 +20,24 @@
   display: flex; gap: .8rem; justify-content: space-between; align-items: start;
   width: min(calc(100% - 32px), 346px); padding: 1rem; color: var(--ivory);
   background: #1d3740; border: 1px solid #abc7c280; border-radius: 12px;
-  box-shadow: 0 12px 38px #0f182642; animation: welcome-arrival 320ms cubic-bezier(.2,.75,.3,1) both;
+  box-shadow: 0 12px 38px #0f182642;
+  opacity: 0; visibility: hidden; transform: translateY(10px) scale(.985);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+}
+.welcome-nudge.is-open {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity 280ms ease-out, transform 460ms cubic-bezier(.2,1.18,.35,1), visibility 0s;
 }
 .welcome-nudge p { margin: .2rem 0 .45rem; line-height: 1.5; color: #e4eee7; font-size: .875rem; }
 .welcome-nudge a { color: #f4dead; display: inline-flex; min-height: 36px; align-items: center; text-underline-offset: 3px; }
 .welcome-nudge button { color: #fff; border: 0; background: transparent; width: 44px; height: 44px; font-size: 1.5rem; cursor: pointer; }
 body.dialog-open .welcome-nudge, html:has(.mobile-navigation[open]) .welcome-nudge { display: none; }
-@keyframes welcome-arrival { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 550px) {
   .star-edge-list { columns: 1; }
   .scholar-visuals figure { flex-basis: min(100%, 150px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .welcome-nudge { animation: none; }
+  .welcome-nudge, .welcome-nudge.is-open { transition: none; transform: none; }
 }
 
 .modal-overlay[data-section=stellarium] .modal-sheet {

@@ -1,12 +1,12 @@
 #library-title { position: relative; }
-#library-title[data-particle-active] { color: transparent; }
+#library-title[data-particle-active] { color: var(--particle-text, transparent); }
 
 .library-title-dust {
   position: absolute;
   pointer-events: none;
 }
 
-[data-entrance-queued]:not(:focus-within) { opacity: .52; }
+[data-entrance-queued]:not(:focus-within) { opacity: .65; }
 
 @keyframes nebula-depth {
   from { transform: translateY(-8px) scale(1.06); }
@@ -28,4 +28,29 @@
   #library-title[data-particle-active] { color: var(--ink); }
   .library-title-dust { display: none; }
   [data-entrance-queued]:not(:focus-within) { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .falak-button, .menu-button {
+    transition: background-color 200ms ease, border-color 200ms ease, translate 150ms ease;
+  }
+
+  :is(.falak-button, .menu-button, .hub-card):active { translate: 0 1px; }
+  .site-nav summary::after { transition: transform 150ms ease; }
+
+  .mobile-navigation[open] { animation: navigation-entrance 280ms cubic-bezier(.2,.75,.25,1) both; }
+  .quran-tafsir-panel[open] [data-tafsir-edition]:not([hidden]),
+  #mainModalOverlay[data-section="sky-hadith"] .reader-controls ~ .reader-section {
+    animation: reader-panel-entrance 220ms ease-out both;
+  }
+}
+
+@keyframes navigation-entrance {
+  from { opacity: .65; transform: translateX(-12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes reader-panel-entrance {
+  from { opacity: .72; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
 }
