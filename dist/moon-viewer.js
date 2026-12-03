@@ -131,17 +131,17 @@ async function mountMoon() {
       astronaut.pose(motion, dt, reduced, idleFor);
       render();
 
-      if (motion.pose.activity > .15 && elapsed < .1) {
+      if (motion.pose.activity > .15) {
         if (elapsed > .025) slowFrames++;
-        if (++frameSamples >= 24) {
-          if (slowFrames >= 12 && dpr > .75) {
+        if (++frameSamples >= 16) {
+          if (slowFrames >= 8 && dpr > .75) {
             dpr = Math.max(.75, dpr - .25);
             sizeCanvas();
           }
           frameSamples = slowFrames = 0;
         }
       }
-      if (!reduced) frame = requestAnimationFrame(tick);
+      if (!reduced && (!software || idleFor <= 8)) frame = requestAnimationFrame(tick);
     }
 
     function requestFrame() {
