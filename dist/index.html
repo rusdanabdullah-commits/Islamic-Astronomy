@@ -2659,11 +2659,20 @@
               <div><dt>ชื่อในแหล่งสากล</dt><dd>${person.latinName}</dd></div>
               <div><dt>บทบาท</dt><dd>${person.role}</dd></div>
             </dl>
-            ${person.full.map(text => `<p>${text}</p>`).join('')}
-            <h4>ตำราและผลงาน</h4>
-            <ul>${person.works.map(text => `<li>${text}</li>`).join('')}</ul>
-            <h4>แหล่งอ้างอิง</h4>
-            <ul>${person.sources.map(([url,label]) => `<li><a href="${url}">${label}</a></li>`).join('')}</ul>
+            <p>${person.bio}</p>
+            <details class="reader-disclosure reader-section" data-scholar-biography>
+              <summary><strong>อ่านประวัติเต็ม</strong></summary>
+              <div class="reader-entry">
+                ${person.chapters.map(([heading, text]) => `<section>
+                  <h4>${heading}</h4>
+                  <p>${text}</p>
+                </section>`).join('')}
+                <h4>ตำราและผลงาน</h4>
+                <ul>${person.works.map(text => `<li>${text}</li>`).join('')}</ul>
+                <h4>แหล่งอ้างอิง</h4>
+                <ul>${person.sources.map(([url,label]) => `<li><a href="${url}">${label}</a></li>`).join('')}</ul>
+              </div>
+            </details>
           </article>`;
         container.querySelector('[data-scholar-back]').addEventListener('click', () => showDirectory(person.id));
         container.scrollTop = 0;
@@ -3483,7 +3492,7 @@
     });
   </script>
   <script src="experience.js"></script>
-  <script src="history-profiles.js?v=directory"></script>
+  <script src="history-profiles.js?v=full-biographies"></script>
   <script src="sky-hadith-arabic.js?v=1"></script>
   <script src="sky-hadith-thai.js?v=3"></script>
   <script src="sky-hadith.js?v=read-in-place"></script>
