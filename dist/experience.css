@@ -26,15 +26,13 @@
 .welcome-nudge a { color: #f4dead; display: inline-flex; min-height: 36px; align-items: center; text-underline-offset: 3px; }
 .welcome-nudge button { color: #fff; border: 0; background: transparent; width: 44px; height: 44px; font-size: 1.5rem; cursor: pointer; }
 body.dialog-open .welcome-nudge, html:has(.mobile-navigation[open]) .welcome-nudge { display: none; }
-.home-in-view { animation: home-view 460ms cubic-bezier(.2,.72,.24,1) both; }
 @keyframes welcome-arrival { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes home-view { from { opacity: .68; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 550px) {
   .star-edge-list { columns: 1; }
   .scholar-visuals figure { flex-basis: min(100%, 150px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-in-view, .welcome-nudge { animation: none; }
+  .welcome-nudge { animation: none; }
 }
 
 .modal-overlay[data-section=stellarium] .modal-sheet {

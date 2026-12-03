@@ -341,16 +341,6 @@ function drawConstellationChart(canvas, data, points, edges, names, active, neig
 
 function startHomepageExperience() {
   const motionReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!motionReduced && 'IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('home-in-view');
-        reveal.unobserve(entry.target);
-      });
-    }, {threshold: .14});
-    document.querySelectorAll('#library .learn-launch, #library .category-panel, #tools .tool-card, #observation article').forEach(node => reveal.observe(node));
-  }
   if (location.hash && location.hash !== '#home') return;
   const welcome = document.getElementById('welcome-nudge');
   try {
