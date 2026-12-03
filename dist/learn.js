@@ -1,41 +1,4 @@
 const learningActivities = {
-  history: {
-    title: 'ถ้ายังไม่มี GPS เราจะหาทิศจากท้องฟ้าได้อย่างไร?',
-    intro: 'ลองเริ่มจากผลงานของคนหนึ่งคน แล้วเปิดประวัติฉบับเต็มเมื่ออยากรู้ต่อ',
-    render(section) {
-      section.insertAdjacentHTML('beforeend', `<div class="learn-timeline">
-        <div class="learn-choices" aria-label="เลือกนักดาราศาสตร์">
-          ${ISLAMIC_SCHOLARS_DETAILED.map((person, index) => `<button type="button" data-person="${index}" aria-pressed="false">${person.name.match(/\(([^()]*)\)$/)?.[1] || person.name}</button>`).join('')}
-        </div>
-        <div class="learn-answer" aria-live="polite"></div>
-        <button type="button" class="learn-secondary" data-open-person>อ่านประวัติและผลงาน</button>
-      </div>`);
-      section.insertAdjacentHTML('beforeend', `<figure class="learn-artifact">
-        <img src="learn-astrolabe.webp" alt="แอสโทรเลบทองเหลือง มีวงแหวนและเส้นสลักสำหรับอ่านตำแหน่งวัตถุท้องฟ้า">
-        <figcaption><a href="https://www.islam.museum/en/object/astrolabe-umar-ibn-yusuf/">แอสโทรเลบของอุมัร อิบนุ ยูซุฟ · ภาพ The Met, CC0</a></figcaption>
-      </figure>`);
-      let selected = 0;
-      const choose = index => {
-        selected = index;
-        const person = ISLAMIC_SCHOLARS_DETAILED[index];
-        section.querySelectorAll('[data-person]').forEach(button => {
-          button.setAttribute('aria-pressed', String(Number(button.dataset.person) === index));
-        });
-        section.querySelector('.learn-answer').innerHTML =
-          `<p class="learn-caption">${person.period} · ${person.era}</p><h4>${person.name}</h4><p>${person.bio}</p>${scholarVisual(person.id)}`;
-      };
-      section.querySelectorAll('[data-person]').forEach(button => {
-        button.addEventListener('click', () => choose(Number(button.dataset.person)));
-      });
-      section.querySelector('[data-open-person]').addEventListener('click', () => {
-        const person = ISLAMIC_SCHOLARS_DETAILED[selected];
-        const entry = section.parentElement.querySelector(`[data-scholar="${person.id}"]`);
-        entry.open = true;
-        revealLearningTarget(entry.querySelector('.scholar-full'));
-      });
-      choose(0);
-    }
-  },
   quran: {
     title: 'คืนนี้อยากเริ่มจากจันทร์เสี้ยวหรือวงโคจร?',
     intro: 'เลือกภาพที่นึกถึง แล้วเปิดอ่านโองการภาษาอาหรับพร้อมสรุปใจความภาษาไทย',

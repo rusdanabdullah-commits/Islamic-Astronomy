@@ -86,10 +86,6 @@
 }
 .reader-disclosure[open] > summary::after { transform: rotate(225deg); }
 .reader-disclosure summary:hover { color: #31674d; }
-.scholar-index summary { flex-wrap: wrap; }
-.scholar-index > details > summary .reader-meta { flex: 0 1 100%; }
-.scholar-index > details > summary::after { order: -1; margin-inline-start: 0; }
-.scholar-full > summary { font-weight: 650; }
 .reader-facts { margin-block: 0 1.2em; }
 .reader-facts div { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: .3em 1em; border-bottom: 1px solid var(--reader-line); padding-block: .48em; }
 .reader-facts dt { color: var(--reader-muted); font-size: .875rem; }
@@ -163,3 +159,8 @@
 @media (prefers-reduced-motion: reduce) {
   .library-overlay .modal-sheet { transform: none; transition: none; }
 }
+
+.scholar-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .65rem; }
+.scholar-choice { text-align: start; display: grid; gap: .3rem; padding: .85rem; background: #fff; color: var(--reader-ink); border: 1px solid var(--reader-line); border-radius: .55rem; cursor: pointer; font: inherit; }
+.scholar-choice:is(:hover, :focus-visible) { border-color: #31674d; }
+[data-sky-hadith-topic][hidden] { display: none; }

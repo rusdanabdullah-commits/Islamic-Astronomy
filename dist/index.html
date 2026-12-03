@@ -924,7 +924,7 @@
   </style>
 <link rel="stylesheet" href="falak.css">
   <link rel="stylesheet" href="editorial.css">
-  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="library.css?v=history-directory">
   <link rel="stylesheet" href="learn.css">
   <link rel="stylesheet" href="experience.css">
   <link rel="stylesheet" href="instruments.css">
@@ -946,7 +946,7 @@
             <section><h2><a href="#astronomy">ดาราศาสตร์</a></h2><p>ทำความรู้จักดาวและระบบพิกัดฟ้า</p>
               <a href="#stars88">กลุ่มดาวทั้ง 88 กลุ่ม</a><a href="#sphere">ทรงกลมท้องฟ้าและระบบพิกัด</a></section>
             <section><h2><a href="#heritage">ดาราศาสตร์อิสลาม</a></h2><p>ประวัติศาสตร์และมรดกทางความคิด</p>
-              <a href="#history">ประวัติศาสตร์และนักดาราศาสตร์</a><a href="#stars88">ชื่อดาวฤกษ์ภาษาอาหรับ</a><a href="#quran" lang="ar" dir="rtl">السماء في القرآن الكريم</a></section>
+              <a href="#history">ประวัติศาสตร์และนักดาราศาสตร์</a><a href="#sky-hadith">หะดีษอัลฟาลักและเมาะญีซาต</a><a href="#stars88">ชื่อดาวฤกษ์ภาษาอาหรับ</a><a href="#quran" lang="ar" dir="rtl">السماء في القرآن الكريم</a></section>
             <section><h2><a href="#universe">จักรวาลวิทยา</a></h2><p>แบบจำลองเอกภพและคำถามทางปรัชญา</p>
               <a href="#cosmology">การกำเนิดจักรวาล</a><a href="#apologetics">มุมมองต่อจักรวาลและความเชื่อ</a></section>
             <section><h2><a href="#observation">การศึกษาท้องฟ้า</a></h2><p>จันทร์เสี้ยวและตำแหน่งวัตถุท้องฟ้า</p>
@@ -1033,6 +1033,12 @@
             <p>อ่านเรื่องนักดาราศาสตร์ นักคณิตศาสตร์ และผลงานของแต่ละคน</p>
           </div>
         </button>
+        <button class="hub-card" type="button" onclick="openModal('sky-hadith')">
+          <div>
+            <h3>หะดีษอัลฟาลักและเมาะญีซาต</h3>
+            <p>อ่านหลักฐานเรื่องฟากฟ้า ฮิลาล อุปราคา และเหตุการณ์ของบรรดานบี</p>
+          </div>
+        </button>
         <button class="hub-card" type="button" onclick="openModal('stars88')">
           <div>
             <h3>ชื่อดวงดาวภาษาอาหรับ (ครบ 88 กลุ่มดาว)</h3>
@@ -1107,7 +1113,7 @@
           <article id="astronomy" class="category-panel"><h3>ดาราศาสตร์</h3><p>ตั้งแต่ชื่อดาวไปจนถึงระบบพิกัดที่ใช้ระบุตำแหน่งบนท้องฟ้า</p>
             <a href="#stars88">กลุ่มดาวทั้ง 88 กลุ่ม</a><a href="#sphere">ทรงกลมท้องฟ้า</a></article>
           <article id="heritage" class="category-panel"><h3>ดาราศาสตร์อิสลาม</h3><p>ผลงานของนักดาราศาสตร์มุสลิม ชื่อดาวภาษาอาหรับ และฟากฟ้าในอัลกุรอาน</p>
-            <a href="#history">ประวัติศาสตร์และบุคคลสำคัญ</a><a href="#instruments">ทดลองเครื่องมือโบราณ</a><a href="#stars88">ชื่อดาวภาษาอาหรับ</a><a href="#quran">อัสมาอฺฟิลกุรอาน <bdi lang="ar" dir="rtl">السماء في القرآن</bdi></a></article>
+            <a href="#history">ประวัติศาสตร์และบุคคลสำคัญ</a><a href="#sky-hadith">หะดีษอัลฟาลักและเมาะญีซาต</a><a href="#instruments">ทดลองเครื่องมือโบราณ</a><a href="#stars88">ชื่อดาวภาษาอาหรับ</a><a href="#quran">อัสมาอฺฟิลกุรอาน <bdi lang="ar" dir="rtl">السماء في القرآن</bdi></a></article>
           <article id="universe" class="category-panel"><h3>จักรวาลวิทยา</h3><p>การกำเนิดและวิวัฒนาการของเอกภพ เชื่อมโยงกับคำถามทางวิทยาศาสตร์ ปรัชญา และศาสนา</p>
             <a href="#cosmology">การกำเนิดจักรวาล</a><a href="#apologetics">มุมมองต่อจักรวาลและความเชื่อ</a></article>
           <article class="category-panel"><h3>การศึกษาท้องฟ้า</h3><p>อ่านค่าการคาดการณ์จันทร์เสี้ยวและสำรวจตำแหน่งวัตถุท้องฟ้า</p>
@@ -1162,7 +1168,7 @@
           <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/">MacTutor · ชีวประวัตินักคณิตศาสตร์และนักดาราศาสตร์ (ลิงก์เฉพาะบุคคลอยู่ในบทอ่าน)</a></li>
           <li><a href="https://www.iranicaonline.org/articles/abd-al-rahman-b-omar-sufi/">Encyclopaedia Iranica · อัศ-ศูฟี</a> · <a href="https://www.loc.gov/resource/wdl.18412/">Library of Congress · สำเนาตำราดาวฤกษ์</a></li>
           <li><a href="https://islamsci.mcgill.ca/RASI/BEA/Farghani_BEA.htm">Biographical Encyclopedia of Astronomers · อัล-ฟัรฆอนี</a> · <a href="https://islamsci.mcgill.ca/RASI/BEA/Ibn_Yunus_BEA.htm">อิบนุ ยูนุส</a> · <a href="https://ismi.mpiwg-berlin.mpg.de/index.php/node/402365">Max Planck Institute · อิบนุ อัช-ชาฏิร</a></li>
-          <li>หลักฐานจากหะดีษ · <a href="https://sunnah.com/bukhari:1043">อัลบุคอรี 1043</a> · <a href="https://sunnah.com/bukhari:1900">อัลบุคอรี 1900</a> · <a href="https://sunnah.com/muslim:1087">มุสลิม 1087</a></li>
+          <li>หลักฐานจากหะดีษ · <a href="https://sunnah.com/bukhari:1043">อัลบุคอรี 1043</a> · <a href="https://sunnah.com/bukhari:1900">อัลบุคอรี 1900</a> · <a href="https://sunnah.com/muslim:1087">มุสลิม 1087</a> · <a href="https://hadeethenc.com/en/browse/hadith/10998">HadeethEnc · รายงานเรื่องนบียูชะอ์และระดับหะดีษ</a></li>
           <li><a href="https://www.hsm.ox.ac.uk/prayer">History of Science Museum, Oxford · ดาราศาสตร์และการละหมาด</a></li>
           <li><a href="https://www.islam.museum/en/invention/sine-quadrant/">Museum With No Frontiers · รูบูอฺมูญัยยับ</a></li>
           <li><a href="https://www.islam.museum/en/object/astrolabe-umar-ibn-yusuf/">Museum With No Frontiers / The Met · แอสโทรเลบของอุมัร อิบนุ ยูซุฟ และเครดิตภาพ</a></li>
@@ -1255,9 +1261,14 @@
     }
 
     let activeSimAnim = null;
-    const sections = new Set(['cosmology', 'quran', 'history', 'stars88', 'sphere', 'stellarium', 'instruments', 'hilal', 'qibla', 'prayer', 'hijri', 'apologetics', 'contact']);
+    const sections = new Set(['cosmology', 'quran', 'history', 'sky-hadith', 'stars88', 'sphere', 'stellarium', 'instruments', 'hilal', 'qibla', 'prayer', 'hijri', 'apologetics', 'contact']);
     let previousFocus;
     function goBackFromMenu() {
+      const scholarBack = location.hash === '#history' && document.querySelector('#modalBodyContent [data-scholar-back]');
+      if (scholarBack) {
+        scholarBack.click();
+        return;
+      }
       if (history.state?.alfalakMenuEntry) {
         history.back();
         return;
@@ -2336,7 +2347,7 @@
       }
 
       const overlay = document.getElementById('mainModalOverlay');
-      const reading = ['history', 'quran', 'stars88', 'apologetics', 'cosmology', 'sphere', 'instruments', 'contact'].includes(sectionKey);
+      const reading = ['history', 'quran', 'sky-hadith', 'stars88', 'apologetics', 'cosmology', 'sphere', 'instruments', 'contact'].includes(sectionKey);
       overlay.classList.toggle('library-overlay', reading);
       overlay.dataset.section = sectionKey;
       const badge = document.getElementById('modalBadge');
@@ -2355,6 +2366,10 @@
         badge.textContent = "ISLAMIC ASTRONOMY HISTORY";
         title.textContent = "ประวัติศาสตร์ดาราศาสตร์อิสลาม";
         renderHistoryModal(body);
+      } else if (sectionKey === 'sky-hadith') {
+        badge.textContent = 'AL-FALAK';
+        title.textContent = 'หะดีษอัลฟาลักและเมาะญีซาต';
+        renderSkyHadithModal(body);
       } else if (sectionKey === 'stars88') {
         badge.textContent = "88 CONSTELLATIONS & ARABIC STARS";
         title.textContent = "กลุ่มดาวทั้ง 88 กลุ่มและชื่อดาวฤกษ์ภาษาอาหรับ";
@@ -2744,53 +2759,52 @@
     }
 
     function renderHistoryModal(container) {
-      container.innerHTML = `
-        <section class="reader-prose reader-intro">
-          <h3>ท้องฟ้าในประวัติศาสตร์ดาราศาสตร์อิสลาม</h3>
-          <p>ในประเพณีอิสลาม การหาทิศกิบลัตและการกำหนดเวลาละหมาดใช้ความรู้เรื่องตำแหน่งบนฟ้า บทอ่านนี้สำรวจทั้งงานสังเกตการณ์ เครื่องมือ และตารางคำนวณในแต่ละยุค</p>
-          <a href="https://www.hsm.ox.ac.uk/prayer">History of Science Museum, Oxford · Astronomy and Prayer</a>
-        </section>
-        <section class="reader-section">
-          <h3>นักดาราศาสตร์และนักคณิตศาสตร์</h3>
-          <p class="reader-meta">เลือกบุคคลเพื่อดูยุคและผลงานเด่น แล้วเปิดประวัติฉบับเต็ม รายการช่วงชีวิตที่ไม่แน่นอนระบุเป็นศตวรรษหรือปีโดยประมาณ</p>
-          <div class="scholar-index">
-            ${ISLAMIC_SCHOLARS_DETAILED.map(s => `
-              <details class="reader-disclosure" data-scholar="${s.id}">
-                <summary><strong>${s.name}</strong><span class="reader-meta">${s.period} · ${s.era}</span></summary>
-                <article class="reader-prose reader-entry">
-                  ${scholarVisual(s.id)}
-                  <p>${s.bio}</p>
-                  <details class="reader-disclosure scholar-full">
-                    <summary>อ่านประวัติและผลงานฉบับเต็ม</summary>
-                    <div class="reader-entry">
-                      <dl class="reader-facts">
-                        <div><dt>ยุคและบริบท</dt><dd>${s.period}</dd></div>
-                        <div><dt>ช่วงชีวิตหรือช่วงทำงาน</dt><dd>${s.era}</dd></div>
-                        <div><dt>ถิ่นกำเนิดหรือแหล่งทำงาน</dt><dd>${s.origin}</dd></div>
-                        <div><dt>ชื่อในแหล่งสากล</dt><dd>${s.latinName}</dd></div>
-                        <div><dt>บทบาท</dt><dd>${s.role}</dd></div>
-                      </dl>
-                      ${s.full.map(text => `<p>${text}</p>`).join('')}
-                      <h4>ตำราและผลงาน</h4>
-                      <ul>${s.works.map(text => `<li>${text}</li>`).join('')}</ul>
-                      <h4>แหล่งอ้างอิง</h4>
-                      <ul>${s.sources.map(([url, label]) => `<li><a href="${url}">${label}</a></li>`).join('')}</ul>
-                    </div>
-                  </details>
-                </article>
-              </details>
-            `).join('')}
-          </div>
-        </section>
-        <section class="reader-prose reader-section">
-          <h3>ท้องฟ้าในยุคท่านนบีและเศาะฮาบะฮ์</h3>
-          <p>หลักฐานในส่วนนี้มาจากหะดีษเกี่ยวกับการสังเกตและศาสนปฏิบัติ เนื้อหาเป็นสรุปเหตุการณ์พร้อมเลขหะดีษสำหรับเปิดอ่านต้นทาง</p>
-          ${EARLY_ISLAMIC_SKY_ACCOUNTS.map(account => `
-            <details class="reader-disclosure">
-              <summary><strong>${account.title}</strong></summary>
-              <div class="reader-entry"><p>${account.description}</p><a href="${account.source[0]}">${account.source[1]}</a></div>
-            </details>`).join('')}
-        </section>`;
+      function showDirectory(focusId) {
+        container.innerHTML = `
+          <section class="reader-prose reader-intro">
+            <h3>เลือกบุคคลที่อยากอ่าน</h3>
+            <p>นักดาราศาสตร์และนักคณิตศาสตร์ในโลกอิสลาม</p>
+          </section>
+          <div class="scholar-directory">
+            ${ISLAMIC_SCHOLARS_DETAILED.map(person => `
+              <button type="button" class="scholar-choice" data-scholar-id="${person.id}">
+                <strong>${person.name}</strong>
+                <span class="reader-meta">${person.period} · ${person.era}</span>
+              </button>`).join('')}
+          </div>`;
+        for (const button of container.querySelectorAll('[data-scholar-id]')) {
+          button.addEventListener('click', () => {
+            const person = ISLAMIC_SCHOLARS_DETAILED.find(item => item.id === button.dataset.scholarId);
+            showProfile(person);
+          });
+        }
+        if (focusId) container.querySelector(`[data-scholar-id="${focusId}"]`)?.focus();
+      }
+
+      function showProfile(person) {
+        container.innerHTML = `
+          <button type="button" class="reader-action" data-scholar-back>กลับไปที่รายชื่อ</button>
+          <article class="reader-prose reader-section" data-scholar="${person.id}">
+            <h3 tabindex="-1">${person.name}</h3>
+            <p class="reader-meta">${person.period} · ${person.era}</p>
+            ${scholarVisual(person.id)}
+            <dl class="reader-facts">
+              <div><dt>ถิ่นกำเนิดหรือแหล่งทำงาน</dt><dd>${person.origin}</dd></div>
+              <div><dt>ชื่อในแหล่งสากล</dt><dd>${person.latinName}</dd></div>
+              <div><dt>บทบาท</dt><dd>${person.role}</dd></div>
+            </dl>
+            ${person.full.map(text => `<p>${text}</p>`).join('')}
+            <h4>ตำราและผลงาน</h4>
+            <ul>${person.works.map(text => `<li>${text}</li>`).join('')}</ul>
+            <h4>แหล่งอ้างอิง</h4>
+            <ul>${person.sources.map(([url,label]) => `<li><a href="${url}">${label}</a></li>`).join('')}</ul>
+          </article>`;
+        container.querySelector('[data-scholar-back]').addEventListener('click', () => showDirectory(person.id));
+        container.scrollTop = 0;
+        container.querySelector('article h3').focus({preventScroll:true});
+      }
+
+      showDirectory();
     }
 
     function renderStars88Modal(container) {
@@ -3603,8 +3617,9 @@
     });
   </script>
   <script src="experience.js"></script>
-  <script src="history-profiles.js"></script>
-  <script src="learn.js"></script>
+  <script src="history-profiles.js?v=directory"></script>
+  <script src="sky-hadith.js"></script>
+  <script src="learn.js?v=history-directory"></script>
   <script src="stellarium.js"></script>
   <script src="instrument-practice.js"></script>
   <script src="instruments.js"></script>
