@@ -164,3 +164,10 @@
 .scholar-choice { text-align: start; display: grid; gap: .3rem; padding: .85rem; background: #fff; color: var(--reader-ink); border: 1px solid var(--reader-line); border-radius: .55rem; cursor: pointer; font: inherit; }
 .scholar-choice:is(:hover, :focus-visible) { border-color: #31674d; }
 [data-sky-hadith-topic][hidden] { display: none; }
+.sky-arabic-source { margin: 0; padding-block: .7rem; }
+.sky-arabic-source + .sky-arabic-source { border-block-start: 1px solid var(--reader-line); }
+.sky-arabic-source blockquote {
+  font-family: 'Noto Naskh Arabic', serif;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
