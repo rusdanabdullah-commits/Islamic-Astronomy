@@ -295,8 +295,8 @@ html:has(.hub-backdrop.is-open) { overflow: hidden; }
   border-radius: 50%;
 }
 .moon-stage img { height: 100%; object-fit: cover; clip-path: circle(47%); }
-.moon-stage[data-ready] { cursor: grab; touch-action: none; }
-.moon-stage[data-ready]:active { cursor: grabbing; }
+.moon-stage[data-ready] { cursor: grab; touch-action: pan-y; }
+.moon-stage[data-dragging] { cursor: grabbing; }
 .moon-stage[data-ready] img { visibility: hidden; }
 .moon-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .moon-controls:not([hidden]) {

@@ -1,88 +1,269 @@
 import * as THREE from './vendor/three.module.min.js';
+import { createMoonMotion } from './moon-motion.js';
+import { createAstronaut } from './moon-astronaut.js';
 
 const stage = document.querySelector('.moon-stage');
 const controls = document.querySelector('.moon-controls');
 
 async function mountMoon() {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width: 799px), (pointer: coarse)').matches;
+  const {clamp} = THREE.MathUtils;
+  const scene = new THREE.Scene();
+  const cleanup = new AbortController();
+  const {signal} = cleanup;
+  const resources = new Set();
   let renderer;
+  let resizeObserver;
+  let intersectionObserver;
+  let frame = 0;
+
+  function dispose() {
+    if (signal.aborted) return;
+    cleanup.abort();
+    cancelAnimationFrame(frame);
+    resizeObserver?.disconnect();
+    intersectionObserver?.disconnect();
+    scene.traverse(object => {
+      if (object.geometry) resources.add(object.geometry);
+      if (object.material) resources.add(object.material);
+    });
+    resources.forEach(resource => resource.dispose());
+    renderer?.dispose();
+    renderer?.domElement.remove();
+    delete stage.dataset.ready;
+    delete stage.dataset.dragging;
+    stage.removeAttribute('tabindex');
+    controls.hidden = true;
+  }
+
   try {
-    renderer = new THREE.WebGLRenderer({alpha: true, antialias: true});
+    window.addEventListener('pagehide', event => { if (!event.persisted) dispose(); }, {signal});
+    renderer = new THREE.WebGLRenderer({alpha: true, antialias: !compact, powerPreference: 'default'});
+    const canvas = renderer.domElement;
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.addEventListener('webglcontextlost', event => {
+      event.preventDefault();
+      dispose();
+    }, {signal});
+
+    const lowQuality = compact || renderer.capabilities.maxTextureSize < 4096 || navigator.deviceMemory <= 4;
+    const gl = renderer.getContext();
+    const gpuInfo = gl.getExtension('WEBGL_debug_renderer_info');
+    const software = gpuInfo && /swiftshader|llvmpipe|software/i.test(gl.getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL));
     const loader = new THREE.TextureLoader();
+    const load = async filename => {
+      const texture = await loader.loadAsync(new URL(filename, import.meta.url).href);
+      if (signal.aborted) texture.dispose();
+      else resources.add(texture);
+      return texture;
+    };
     const [color, elevation] = await Promise.all([
-      loader.loadAsync('moon-lroc.webp'),
-      loader.loadAsync('moon-lola.jpg')
+      load(lowQuality ? './moon-lroc-2k.webp' : './moon-lroc.webp'),
+      load('./moon-lola.jpg')
     ]);
+    if (signal.aborted) return;
     color.colorSpace = THREE.SRGBColorSpace;
     color.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, 1, .1, 20);
-    const moon = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96),
-      new THREE.MeshStandardMaterial({map: color, bumpMap: elevation, bumpScale: .035, roughness: 1}));
-    const sun = new THREE.DirectionalLight(0xfff4e5, 2.5);
-    sun.position.set(-2, 1, 3);
-    scene.add(moon, sun, new THREE.AmbientLight(0xc9defe, .38));
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    renderer.domElement.setAttribute('aria-hidden', 'true');
-    stage.append(renderer.domElement);
-    const home = -Math.PI / 2;
-    const render = () => renderer.render(scene, camera);
-    const zoom = amount => {
-      camera.position.z = THREE.MathUtils.clamp(camera.position.z + amount, 3.9, 6.3);
+
+    const camera = new THREE.PerspectiveCamera(31, 1, .1, 20);
+    const home = new THREE.Group();
+    home.position.y = -.125;
+    scene.add(home);
+    const sphere = software ? [64, 40] : lowQuality ? [96, 64] : [128, 88];
+    const moon = new THREE.Mesh(new THREE.SphereGeometry(1, ...sphere),
+      new THREE.MeshStandardMaterial({map: color, bumpMap: elevation, bumpScale: .029, roughness: 1}));
+    home.add(moon);
+
+    const motion = createMoonMotion();
+    const astronaut = createAstronaut(1.004);
+    astronaut.surface.scale.setScalar(.82);
+    home.add(astronaut.surface);
+
+    const penumbra = new THREE.Mesh(new THREE.PlaneGeometry(.21, .15),
+      new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        vertexShader: 'varying vec2 point; void main(){point=uv*2.0-1.0; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+        fragmentShader: 'varying vec2 point; void main(){gl_FragColor=vec4(0.012,0.014,0.020,0.55*(1.0-smoothstep(0.03,0.99,length(point))));}'
+      }));
+    penumbra.rotation.x = -Math.PI / 2;
+    penumbra.position.set(.017, -.001, 0);
+    astronaut.surface.add(penumbra);
+
+    const sun = new THREE.DirectionalLight(0xfff4e5, 2.65);
+    sun.position.set(-3.2, 1.85, 2.8);
+    scene.add(sun, new THREE.AmbientLight(0xc9dbf5, .30));
+    camera.position.z = 4.62;
+    let dpr = Math.min(devicePixelRatio || 1, software ? .75 : lowQuality ? 1.25 : 1.8);
+    let width = 0;
+    let height = 0;
+    let visible = false;
+    let prior = 0;
+    let idleFor = 60;
+    let frameSamples = 0;
+    let slowFrames = 0;
+    let drag;
+
+    function render() {
+      if (width && height && !signal.aborted) renderer.render(scene, camera);
+    }
+
+    function sizeCanvas() {
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(width, height, false);
+    }
+
+    function tick(now) {
+      frame = 0;
+      if (!visible || document.hidden || signal.aborted) return;
+      if (!reducedMotion.matches && idleFor > 8 && prior && now - prior < 40) {
+        frame = requestAnimationFrame(tick);
+        return;
+      }
+      const elapsed = prior ? (now - prior) / 1000 : 1 / 60;
+      prior = now;
+      const dt = Math.min(elapsed, .05);
+      const reduced = reducedMotion.matches;
+      motion.step(dt, reduced);
+      if (!drag?.active) idleFor += dt;
+      moon.quaternion.copy(motion.orientation);
+      astronaut.pose(motion, dt, reduced, idleFor);
       render();
-    };
-    const reset = () => {
-      moon.rotation.set(0, home, 0);
-      camera.position.z = 4.5;
-      render();
-    };
-    const resize = () => {
-      const {width, height} = stage.getBoundingClientRect();
+
+      if (motion.pose.activity > .15 && elapsed < .1) {
+        if (elapsed > .025) slowFrames++;
+        if (++frameSamples >= 24) {
+          if (slowFrames >= 12 && dpr > .75) {
+            dpr = Math.max(.75, dpr - .25);
+            sizeCanvas();
+          }
+          frameSamples = slowFrames = 0;
+        }
+      }
+      if (!reduced) frame = requestAnimationFrame(tick);
+    }
+
+    function requestFrame() {
+      if (!visible || document.hidden || signal.aborted) {
+        cancelAnimationFrame(frame);
+        frame = prior = 0;
+      } else if (!frame) {
+        prior = 0;
+        frame = requestAnimationFrame(tick);
+      }
+    }
+
+    function resize() {
+      ({width, height} = stage.getBoundingClientRect());
       if (!width || !height) return;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      renderer.setSize(width, height, false);
-      render();
-    };
-    const rotate = (dx, dy) => {
-      const delta = new THREE.Quaternion().setFromEuler(new THREE.Euler(dy, dx, 0));
-      moon.quaternion.premultiply(delta);
-      render();
-    };
-    let drag;
+      sizeCanvas();
+      requestFrame();
+    }
+
+    function finish(event) {
+      if (!drag || (event && drag.id !== event.pointerId)) return;
+      const flick = event?.type === 'pointerup' && !reducedMotion.matches &&
+        drag.sample && event.timeStamp - drag.sample.time < 85;
+      motion.end(flick ? drag.sample.x : 0, flick ? drag.sample.y : 0);
+      delete stage.dataset.dragging;
+      drag = undefined;
+    }
+
     stage.addEventListener('pointerdown', event => {
       if (!event.isPrimary || event.button !== 0) return;
-      drag = {id: event.pointerId, x: event.clientX, y: event.clientY};
-      stage.setPointerCapture(event.pointerId);
-    });
+      const touch = event.pointerType === 'touch';
+      drag = {id: event.pointerId, x: event.clientX, y: event.clientY, active: !touch};
+      if (!touch) {
+        stage.setPointerCapture(event.pointerId);
+        stage.dataset.dragging = 'true';
+        motion.begin();
+      }
+      idleFor = 0;
+    }, {signal});
+
     stage.addEventListener('pointermove', event => {
       if (drag?.id !== event.pointerId) return;
-      rotate((event.clientX - drag.x) * .01, (event.clientY - drag.y) * .01);
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.active) {
+        if (Math.abs(dy) > 9 && Math.abs(dy) >= Math.abs(dx)) {
+          finish(event);
+          return;
+        }
+        if (Math.abs(dx) < 8) return;
+        drag.active = true;
+        stage.setPointerCapture(event.pointerId);
+        stage.dataset.dragging = 'true';
+        motion.begin();
+      }
+      const scale = 4.4 / Math.max(240, width);
+      motion.drag(dx * scale, dy * scale, reducedMotion.matches);
+      const sampleTime = Math.max(.012, (event.timeStamp - (drag.sample?.time ?? event.timeStamp - 16)) / 1000);
+      drag.sample = {time: event.timeStamp, x: dx * scale / sampleTime * .4, y: dy * scale / sampleTime * .4};
       drag.x = event.clientX;
       drag.y = event.clientY;
-    });
-    stage.addEventListener('lostpointercapture', () => { drag = undefined; });
+      idleFor = 0;
+      requestFrame();
+    }, {signal});
+    for (const event of ['pointercancel', 'lostpointercapture', 'pointerup']) {
+      stage.addEventListener(event, finish, {signal});
+    }
+    window.addEventListener('blur', () => finish(), {signal});
+
     stage.addEventListener('keydown', event => {
-      const directions = {ArrowLeft: [-.15, 0], ArrowRight: [.15, 0], ArrowUp: [0, -.15], ArrowDown: [0, .15]};
+      const directions = {ArrowLeft: [-.44, 0], ArrowRight: [.44, 0], ArrowUp: [0, -.36], ArrowDown: [0, .36]};
       const direction = directions[event.key];
       if (!direction) return;
       event.preventDefault();
-      rotate(...direction);
-    });
+      // Keyboard nudges use the same arc axes, with an immediate, predictable increment.
+      motion.drag(direction[0] / 2, direction[1] / 2, true);
+      idleFor = 0;
+      requestFrame();
+    }, {signal});
+
     controls.addEventListener('click', event => {
       const action = event.target.closest('button')?.dataset.moonAction;
-      if (action === 'reset') reset();
-      if (action === 'in') zoom(-.45);
-      if (action === 'out') zoom(.45);
-    });
-    reset();
-    resize();
-    new ResizeObserver(resize).observe(stage);
-    stage.dataset.ready = 'true';
+      if (!action) return;
+      if (action === 'reset') {
+        motion.reset();
+        camera.position.z = 4.62;
+        idleFor = 60;
+      } else {
+        camera.position.z = clamp(camera.position.z + (action === 'in' ? -.24 : .24), 4.4, 6.2);
+      }
+      requestFrame();
+    }, {signal});
+    document.addEventListener('visibilitychange', requestFrame, {signal});
+    reducedMotion.addEventListener('change', requestFrame, {signal});
+
+    stage.append(canvas);
     stage.tabIndex = 0;
+    astronaut.pose(motion, 0, reducedMotion.matches, idleFor);
+    moon.quaternion.copy(motion.orientation);
+    resize();
+    render();
+    stage.dataset.ready = 'true';
     controls.hidden = false;
+    resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(stage);
+    intersectionObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      requestFrame();
+    });
+    intersectionObserver.observe(stage);
   } catch {
-    renderer?.dispose();
-    renderer?.domElement.remove();
+    dispose();
   }
 }
-if (stage && controls) mountMoon();
+
+if (stage && controls) {
+  const entrance = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    entrance.disconnect();
+    mountMoon();
+  }, {rootMargin: '120px'});
+  entrance.observe(stage);
+}
