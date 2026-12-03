@@ -927,6 +927,7 @@
   <link rel="stylesheet" href="library.css?v=integrated-readers">
   <link rel="stylesheet" href="learn.css">
   <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="home-motion.css">
   <link rel="stylesheet" href="instruments.css">
 </head>
 <body>
@@ -976,7 +977,7 @@
     <div class="mobile-nav-heading"><h2 id="mobile-nav-title">เมนู Al-Falak</h2><button type="button" id="close-navigation" autofocus>ปิดเมนู</button></div>
     <nav class="site-nav" aria-label="เมนูมือถือ"></nav>
   </dialog>
-  <aside id="welcome-nudge" class="welcome-nudge" aria-label="ชวนสำรวจท้องฟ้า" hidden>
+  <aside id="welcome-nudge" class="welcome-nudge" aria-label="ชวนสำรวจท้องฟ้า" hidden inert>
     <div><strong>คืนนี้อยากสำรวจอะไร?</strong><p>เริ่มจากกิจกรรมสั้น ๆ ในคลังความรู้</p><a href="#library">เปิดคลังความรู้</a></div>
     <button type="button" aria-label="ปิดข้อความต้อนรับ">×</button>
   </aside>
@@ -1012,7 +1013,7 @@
   <!-- ====================================================================
        START HUB OVERLAY (Opens when clicking "Start")
        ==================================================================== -->
-  <div class="hub-backdrop" id="startHubBackdrop" onclick="if(event.target===this) closeStartHub()">
+  <div class="hub-backdrop" id="startHubBackdrop" inert onclick="if(event.target===this) closeStartHub()">
     <div class="hub-window">
       <div class="hub-header">
         <h2>หมวดหมู่การเรียนรู้และระบบคำนวณดาราศาสตร์อิสลาม</h2>
@@ -1224,7 +1225,7 @@
     </div>
   </div>
   </footer>
-  <div class="modal-overlay" id="mainModalOverlay" onclick="if(event.target===this) closeModal()">
+  <div class="modal-overlay" id="mainModalOverlay" inert onclick="if(event.target===this) closeModal()">
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
       <div class="modal-topbar">
         <div class="modal-title-group">
@@ -1253,6 +1254,7 @@
       }
       closeModal(false);
       const hub = document.getElementById('startHubBackdrop');
+      hub.inert = false;
       hub.classList.add('is-open');
       hub.querySelector('button').focus({preventScroll: true});
     }
@@ -1262,7 +1264,9 @@
         goBackFromMenu();
         return;
       }
-      document.getElementById('startHubBackdrop').classList.remove('is-open');
+      const hub = document.getElementById('startHubBackdrop');
+      hub.inert = true;
+      hub.classList.remove('is-open');
     }
 
     let activeSimAnim = null;
@@ -1302,7 +1306,9 @@
         else document.getElementById('main-content').focus({preventScroll: true});
         previousFocus = null;
       }
-      document.getElementById('mainModalOverlay').classList.remove('is-open');
+      const overlay = document.getElementById('mainModalOverlay');
+      overlay.inert = true;
+      overlay.classList.remove('is-open');
       if (activeSimAnim) {
         cancelAnimationFrame(activeSimAnim);
         activeSimAnim = null;
@@ -2422,6 +2428,7 @@
       }
 
       if (typeof renderLearningActivity === 'function') renderLearningActivity(body, sectionKey);
+      overlay.inert = false;
       overlay.classList.add('is-open');
       body.scrollTop = 0;
       overlay.querySelector('.modal-sheet').focus({preventScroll: true});
@@ -3492,6 +3499,7 @@
     });
   </script>
   <script src="experience.js"></script>
+  <script type="module" src="home-motion.js"></script>
   <script src="history-profiles.js?v=full-biographies"></script>
   <script src="sky-hadith-arabic.js?v=1"></script>
   <script src="sky-hadith-thai.js?v=3"></script>
