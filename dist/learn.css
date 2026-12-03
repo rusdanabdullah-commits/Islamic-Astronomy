@@ -127,3 +127,5 @@
   #library .learn-launch { grid-template-columns: minmax(0, 1fr); }
   #library .learn-launch figure { height: clamp(13rem, 55vw, 21rem); min-height: 0; }
 }
+
+.learn-ayah:empty { display: none; }

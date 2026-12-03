@@ -84,10 +84,8 @@
   transform: rotate(45deg) translateY(-3px);
   flex: none;
 }
-.reader-disclosure[open] summary::after { transform: rotate(225deg); }
+.reader-disclosure[open] > summary::after { transform: rotate(225deg); }
 .reader-disclosure summary:hover { color: #31674d; }
-.scholar-index summary { flex-wrap: wrap; }
-.scholar-index summary .reader-meta { flex: 0 0 15rem; }
 .reader-facts { margin-block: 0 1.2em; }
 .reader-facts div { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: .3em 1em; border-bottom: 1px solid var(--reader-line); padding-block: .48em; }
 .reader-facts dt { color: var(--reader-muted); font-size: .875rem; }
@@ -154,11 +152,35 @@
 @media (max-width: 670px) {
   .reader-discussion { grid-template-columns: 1fr; }
   .reader-disclosure summary { align-items: baseline; }
-  .scholar-index summary .reader-meta { flex-basis: auto; }
-  .scholar-index summary > strong { order: 2; flex-basis: 100%; }
+
   .reader-entry { margin-inline: 0; padding-inline-start: 12px; }
   .reader-facts div { grid-template-columns: 1fr; gap: .2em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .library-overlay .modal-sheet { transform: none; transition: none; }
 }
+
+.scholar-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .65rem; }
+.scholar-choice { text-align: start; display: grid; gap: .3rem; padding: .85rem; background: #fff; color: var(--reader-ink); border: 1px solid var(--reader-line); border-radius: .55rem; cursor: pointer; font: inherit; }
+.scholar-choice:is(:hover, :focus-visible) { border-color: #31674d; }
+.sky-arabic-source { margin: 0; padding-block: .7rem; }
+.sky-arabic-source blockquote {
+  font-family: 'Noto Naskh Arabic', serif;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.sky-quran-verse + .sky-quran-verse { border-block-start: 1px solid var(--reader-line); margin-block-start: 1.25em; }
+.sky-quran-verse h5 { font: 700 1rem var(--font-body); margin-block: .5em; }
+.sky-thai-text { margin: .5em 0; line-height: 1.85; white-space: pre-wrap; }
+
+.quran-ayah h3 { margin-block: 0 .35rem; }
+#verseMore[hidden] { display: none; }
+.quran-tafsir-panel { margin-top: .85rem; }
+.quran-tafsir-panel .tafsir-status:empty { display: none; }
+.quran-tafsir-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.quran-tafsir-text[lang="ar"] { font: 1.25rem/1.95 "Noto Naskh Arabic", serif; }
+.tafsir-edition-label { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; }
+.tafsir-edition { max-width: 100%; font: inherit; color: inherit; padding: .4rem; border: 1px solid var(--reader-line); border-radius: .35rem; background: #fff; }
+.quran-tafsir-panel [hidden] { display: none; }
+
+.quran-surah-arabic { font-family: "Noto Naskh Arabic", serif; font-size: 1.15em; }

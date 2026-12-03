@@ -924,7 +924,7 @@
   </style>
 <link rel="stylesheet" href="falak.css">
   <link rel="stylesheet" href="editorial.css">
-  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="library.css?v=integrated-readers">
   <link rel="stylesheet" href="learn.css">
   <link rel="stylesheet" href="experience.css">
   <link rel="stylesheet" href="instruments.css">
@@ -946,7 +946,7 @@
             <section><h2><a href="#astronomy">ดาราศาสตร์</a></h2><p>ทำความรู้จักดาวและระบบพิกัดฟ้า</p>
               <a href="#stars88">กลุ่มดาวทั้ง 88 กลุ่ม</a><a href="#sphere">ทรงกลมท้องฟ้าและระบบพิกัด</a></section>
             <section><h2><a href="#heritage">ดาราศาสตร์อิสลาม</a></h2><p>ประวัติศาสตร์และมรดกทางความคิด</p>
-              <a href="#history">ประวัติศาสตร์และนักดาราศาสตร์</a><a href="#stars88">ชื่อดาวฤกษ์ภาษาอาหรับ</a><a href="#quran" lang="ar" dir="rtl">السماء في القرآن الكريم</a></section>
+              <a href="#history">ประวัติศาสตร์และนักดาราศาสตร์</a><a href="#sky-hadith">หะดีษอัลฟาลักและเมาะญีซาต</a><a href="#stars88">ชื่อดาวฤกษ์ภาษาอาหรับ</a><a href="#quran" lang="ar" dir="rtl">السماء في القرآن الكريم</a></section>
             <section><h2><a href="#universe">จักรวาลวิทยา</a></h2><p>แบบจำลองเอกภพและคำถามทางปรัชญา</p>
               <a href="#cosmology">การกำเนิดจักรวาล</a><a href="#apologetics">มุมมองต่อจักรวาลและความเชื่อ</a></section>
             <section><h2><a href="#observation">การศึกษาท้องฟ้า</a></h2><p>จันทร์เสี้ยวและตำแหน่งวัตถุท้องฟ้า</p>
@@ -1033,6 +1033,12 @@
             <p>อ่านเรื่องนักดาราศาสตร์ นักคณิตศาสตร์ และผลงานของแต่ละคน</p>
           </div>
         </button>
+        <button class="hub-card" type="button" onclick="openModal('sky-hadith')">
+          <div>
+            <h3>หะดีษอัลฟาลักและเมาะญีซาต</h3>
+            <p>อ่านหลักฐานเรื่องฟากฟ้า ฮิลาล อุปราคา และเหตุการณ์ของบรรดานบี</p>
+          </div>
+        </button>
         <button class="hub-card" type="button" onclick="openModal('stars88')">
           <div>
             <h3>ชื่อดวงดาวภาษาอาหรับ (ครบ 88 กลุ่มดาว)</h3>
@@ -1107,7 +1113,7 @@
           <article id="astronomy" class="category-panel"><h3>ดาราศาสตร์</h3><p>ตั้งแต่ชื่อดาวไปจนถึงระบบพิกัดที่ใช้ระบุตำแหน่งบนท้องฟ้า</p>
             <a href="#stars88">กลุ่มดาวทั้ง 88 กลุ่ม</a><a href="#sphere">ทรงกลมท้องฟ้า</a></article>
           <article id="heritage" class="category-panel"><h3>ดาราศาสตร์อิสลาม</h3><p>ผลงานของนักดาราศาสตร์มุสลิม ชื่อดาวภาษาอาหรับ และฟากฟ้าในอัลกุรอาน</p>
-            <a href="#history">ประวัติศาสตร์และบุคคลสำคัญ</a><a href="#instruments">ทดลองเครื่องมือโบราณ</a><a href="#stars88">ชื่อดาวภาษาอาหรับ</a><a href="#quran">อัสมาอฺฟิลกุรอาน <bdi lang="ar" dir="rtl">السماء في القرآن</bdi></a></article>
+            <a href="#history">ประวัติศาสตร์และบุคคลสำคัญ</a><a href="#sky-hadith">หะดีษอัลฟาลักและเมาะญีซาต</a><a href="#instruments">ทดลองเครื่องมือโบราณ</a><a href="#stars88">ชื่อดาวภาษาอาหรับ</a><a href="#quran">อัสมาอฺฟิลกุรอาน <bdi lang="ar" dir="rtl">السماء في القرآن</bdi></a></article>
           <article id="universe" class="category-panel"><h3>จักรวาลวิทยา</h3><p>การกำเนิดและวิวัฒนาการของเอกภพ เชื่อมโยงกับคำถามทางวิทยาศาสตร์ ปรัชญา และศาสนา</p>
             <a href="#cosmology">การกำเนิดจักรวาล</a><a href="#apologetics">มุมมองต่อจักรวาลและความเชื่อ</a></article>
           <article class="category-panel"><h3>การศึกษาท้องฟ้า</h3><p>อ่านค่าการคาดการณ์จันทร์เสี้ยวและสำรวจตำแหน่งวัตถุท้องฟ้า</p>
@@ -1158,8 +1164,16 @@
           <li id="source-falak">อัลฟาลัก ดาราศาสตร์ปฏิบัติสำหรับมุสลิม · นิแวเต๊ะ หะยีวามิง · ISBN 974-90879-6-8 · บทที่ 1 และภาพ 1.1–1.6</li>
           <li>ดาราศาสตร์อิสลาม · ผศ.ดร.นารีมัส เจะและ · ฉบับปรับปรุง สิงหาคม 2568 (เอกสารประกอบจากผู้จัดทำเว็บไซต์)</li>
           <li>السماء في القرآن الكريم · เอกสารแปล บทที่ 4 ส่วนที่ 1</li>
-          <li><a href="https://quran.com/">Quran.com · ข้อความโองการและคำแปล (ลิงก์เฉพาะโองการอยู่ในบทอ่าน)</a></li>
+          <li><a href="https://quran.com/">Quran.com · ข้อความอุษมานี คำแปลไทยจากศูนย์กษัตริย์ฟะฮัด และลิงก์รายอายัต</a></li>
+          <li><a href="https://corpus.quran.com/">Quranic Arabic Corpus · คำหลักที่ใช้คัดอายัต</a></li>
+          <li><a href="https://quranenc.com/th/browse/thai_mokhtasar">QuranEnc · อัลมุคตะศอร ฉบับภาษาไทย</a> · <a href="https://www.tafsir.sa/publication/5294/al-mkhtsr-fy-at-tfsyr">Tafsir Center for Quranic Studies · ผู้จัดทำต้นฉบับ</a></li>
+          <li><a href="https://quran.com/21:30/tafsirs/ar-tafsir-ibn-kathir">Quran.com · ตัฟซีรอิบนุกะษีรฉบับภาษาอาหรับ</a></li>
           <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/">MacTutor · ชีวประวัตินักคณิตศาสตร์และนักดาราศาสตร์ (ลิงก์เฉพาะบุคคลอยู่ในบทอ่าน)</a></li>
+          <li><a href="https://www.iranicaonline.org/articles/abd-al-rahman-b-omar-sufi/">Encyclopaedia Iranica · อัศ-ศูฟี</a> · <a href="https://www.loc.gov/resource/wdl.18412/">Library of Congress · สำเนาตำราดาวฤกษ์</a></li>
+          <li><a href="https://islamsci.mcgill.ca/RASI/BEA/Farghani_BEA.htm">Biographical Encyclopedia of Astronomers · อัล-ฟัรฆอนี</a> · <a href="https://islamsci.mcgill.ca/RASI/BEA/Ibn_Yunus_BEA.htm">อิบนุ ยูนุส</a> · <a href="https://ismi.mpiwg-berlin.mpg.de/index.php/node/402365">Max Planck Institute · อิบนุ อัช-ชาฏิร</a></li>
+          <li>ตัวบทหะดีษภาษาอาหรับ · <a href="https://sunnah.com/bukhari">เศาะฮีห์อัลบุคอรี</a> · <a href="https://sunnah.com/muslim">เศาะฮีห์มุสลิม</a> · <a href="https://sunnah.com/abudawud">สุนันอบีดาวูด</a> · <a href="https://hadeethenc.com/ar/browse/hadith/10998">HadeethEnc · รายงานเรื่องนบียูชะอ์และระดับหะดีษ</a></li>
+          <li>คำแปลหะดีษภาษาไทย · <a href="https://genfa.co/encyhadits-sahihbukhari/">GenFa · สารานุกรมเศาะฮีหฺ อัลบุคอรีย์</a> · <a href="https://hadeethenc.com/th/home">HadeethEnc.com ฉบับ v1.34.0</a> · <a href="https://islamhouse.com/th/books/58286">อีดอัฎฮาตามวันอะเราะฟะฮฺ · ดร.อิสมาอีล ลุตฟี จะปะกียา · IslamHouse.com</a> · <a href="https://www.masjidthai.com/masjid/mdocs/82D2103035.pdf#page=58">ริยาฎุศศอลิฮีน · ศูนย์อบรมจริยธรรมอิสลามมัสยิดบ้านนา</a></li>
+          <li>ก้อหรี บุตรหลำ · การศึกษาวิเคราะห์คุณลักษณะของผู้ศรัทธาในสูเราะฮฺ อัลมุอฺมินูน อายะฮฺที่ 1-11 · มหาวิทยาลัยสงขลานครินทร์ (2550) หน้า 288</li>
           <li><a href="https://www.hsm.ox.ac.uk/prayer">History of Science Museum, Oxford · ดาราศาสตร์และการละหมาด</a></li>
           <li><a href="https://www.islam.museum/en/invention/sine-quadrant/">Museum With No Frontiers · รูบูอฺมูญัยยับ</a></li>
           <li><a href="https://www.islam.museum/en/object/astrolabe-umar-ibn-yusuf/">Museum With No Frontiers / The Met · แอสโทรเลบของอุมัร อิบนุ ยูซุฟ และเครดิตภาพ</a></li>
@@ -1252,9 +1266,18 @@
     }
 
     let activeSimAnim = null;
-    const sections = new Set(['cosmology', 'quran', 'history', 'stars88', 'sphere', 'stellarium', 'instruments', 'hilal', 'qibla', 'prayer', 'hijri', 'apologetics', 'contact']);
+    const sections = new Set(['cosmology', 'quran', 'history', 'sky-hadith', 'stars88', 'sphere', 'stellarium', 'instruments', 'hilal', 'qibla', 'prayer', 'hijri', 'apologetics', 'contact']);
     let previousFocus;
     function goBackFromMenu() {
+      const readerBack = {
+        '#history': '[data-scholar-back]',
+        '#sky-hadith': '[data-sky-back]'
+      }[location.hash];
+      const backButton = readerBack && document.getElementById('modalBodyContent').querySelector(readerBack);
+      if (backButton) {
+        backButton.click();
+        return;
+      }
       if (history.state?.alfalakMenuEntry) {
         history.back();
         return;
@@ -2333,7 +2356,7 @@
       }
 
       const overlay = document.getElementById('mainModalOverlay');
-      const reading = ['history', 'quran', 'stars88', 'apologetics', 'cosmology', 'sphere', 'instruments', 'contact'].includes(sectionKey);
+      const reading = ['history', 'quran', 'sky-hadith', 'stars88', 'apologetics', 'cosmology', 'sphere', 'instruments', 'contact'].includes(sectionKey);
       overlay.classList.toggle('library-overlay', reading);
       overlay.dataset.section = sectionKey;
       const badge = document.getElementById('modalBadge');
@@ -2352,6 +2375,10 @@
         badge.textContent = "ISLAMIC ASTRONOMY HISTORY";
         title.textContent = "ประวัติศาสตร์ดาราศาสตร์อิสลาม";
         renderHistoryModal(body);
+      } else if (sectionKey === 'sky-hadith') {
+        badge.textContent = 'AL-FALAK';
+        title.textContent = 'หะดีษอัลฟาลักและเมาะญีซาต';
+        renderSkyHadithModal(body);
       } else if (sectionKey === 'stars88') {
         badge.textContent = "88 CONSTELLATIONS & ARABIC STARS";
         title.textContent = "กลุ่มดาวทั้ง 88 กลุ่มและชื่อดาวฤกษ์ภาษาอาหรับ";
@@ -2597,318 +2624,53 @@
       loop();
     }
 
-    const QURAN_ASTRONOMY_VERSES = [
-  {
-    "cat": "ชั้นฟ้าและแผ่นดิน",
-    "ar": "أَوَلَمْ يَرَ الَّذِينَ كَفَرُوا أَنَّ السَّمَاوَاتِ وَالْأَرْضَ كَانَتَا رَتْقًا فَفَتَقْنَاهُمَا ۖ وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ ۖ أَفَلَا يُؤْمِنُونَ",
-    "th": "กล่าวถึงชั้นฟ้าและแผ่นดินที่เคยติดกันและถูกแยกออก และการที่สิ่งมีชีวิตมาจากน้ำ",
-    "ref": "21:30",
-    "source": "https://quran.com/21/30"
-  },
-  {
-    "cat": "ชั้นฟ้าและแผ่นดิน",
-    "ar": "وَالسَّمَاءَ بَنَيْنَاهَا بِأَيْدٍ وَإِنَّا لَمُوسِعُونَ",
-    "th": "กล่าวถึงการสร้างชั้นฟ้าด้วยพลัง คำแปลของวลีท้ายโองการอ่านเทียบได้จากแหล่งต้นทาง",
-    "ref": "51:47",
-    "source": "https://quran.com/51/47"
-  },
-  {
-    "cat": "ชั้นฟ้าและแผ่นดิน",
-    "ar": "ثُمَّ اسْتَوَىٰ إِلَى السَّمَاءِ وَهِيَ دُخَانٌ فَقَالَ لَهَا وَلِلْأَرْضِ ائْتِيَا طَوْعًا أَوْ كَرْهًا قَالَتَا أَتَيْنَا طَائِعِينَ",
-    "th": "กล่าวถึงชั้นฟ้าในสภาพที่เรียกว่าควัน และถ้อยคำที่กล่าวแก่ชั้นฟ้ากับแผ่นดิน",
-    "ref": "41:11",
-    "source": "https://quran.com/41/11"
-  },
-  {
-    "cat": "ดวงอาทิตย์ ดวงจันทร์ และวงโคจร",
-    "ar": "الشَّمْسُ وَالْقَمَرُ بِحُسْبَانٍ",
-    "th": "กล่าวถึงดวงอาทิตย์และดวงจันทร์ที่เป็นไปตามการคำนวณ",
-    "ref": "55:5",
-    "source": "https://quran.com/55/5"
-  },
-  {
-    "cat": "ดวงอาทิตย์ ดวงจันทร์ และวงโคจร",
-    "ar": "هُوَ الَّذِي جَعَلَ الشَّمْسَ ضِيَاءً وَالْقَمَرَ نُورًا وَقَدَّرَهُ مَنَازِلَ لِتَعْلَمُوا عَدَدَ السِّنِينَ وَالْحِسَابَ ۚ مَا خَلَقَ اللَّهُ ذَٰلِكَ إِلَّا بِالْحَقِّ ۚ يُفَصِّلُ الْآيَاتِ لِقَوْمٍ يَعْلَمُونَ",
-    "th": "กล่าวถึงแสงของดวงอาทิตย์ ดวงจันทร์ และการใช้ตำแหน่งของดวงจันทร์เพื่อนับปีและคำนวณ",
-    "ref": "10:5",
-    "source": "https://quran.com/10/5"
-  },
-  {
-    "cat": "ดวงอาทิตย์ ดวงจันทร์ และวงโคจร",
-    "ar": "وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَّهَا ۚ ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ ۝ وَالْقَمَرَ قَدَّرْنَاهُ مَنَازِلَ حَتَّىٰ عَادَ كَالْعُرْجُونِ الْقَدِيمِ ۝ لَا الشَّمْسُ يَنبَغِي لَهَا أَن تُدْرِكَ الْقَمَرَ وَلَا اللَّيْلُ سَابِقُ النَّهَارِ ۚ وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ",
-    "th": "กล่าวถึงวิถีของดวงอาทิตย์ ตำแหน่งของดวงจันทร์ และการเวียนว่ายในวงโคจร",
-    "ref": "36:38–40",
-    "source": "https://quran.com/36/38-40"
-  },
-  {
-    "cat": "จันทร์เสี้ยว (ฮิลาล) และการนับเวลา",
-    "ar": "يَسْأَلُونَكَ عَنِ الْأَهِلَّةِ ۖ قُلْ هِيَ مَوَاقِيتُ لِلنَّاسِ وَالْحَجِّ",
-    "th": "ตอนต้นของโองการกล่าวถึงจันทร์เสี้ยวในฐานะเครื่องหมายบอกเวลาสำหรับผู้คนและพิธีฮัจญ์",
-    "ref": "2:189",
-    "source": "https://quran.com/2/189"
-  },
-  {
-    "cat": "กลางวันและกลางคืน",
-    "ar": "خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ بِالْحَقِّ ۖ يُكَوِّرُ اللَّيْلَ عَلَى النَّهَارِ وَيُكَوِّرُ النَّهَارَ عَلَى اللَّيْلِ ۖ وَسَخَّرَ الشَّمْسَ وَالْقَمَرَ ۖ كُلٌّ يَجْرِي لِأَجَلٍ مُّسَمًّى",
-    "th": "กล่าวถึงการคาบเกี่ยวของกลางวันกับกลางคืนและการโคจรของดวงอาทิตย์กับดวงจันทร์",
-    "ref": "39:5",
-    "source": "https://quran.com/39/5"
-  },
-  {
-    "cat": "กลางวันและกลางคืน",
-    "ar": "أَلَمْ تَرَ أَنَّ اللَّهَ يُولِجُ اللَّيْلَ فِي النَّهَارِ وَيُولِجُ النَّهَارَ فِي اللَّيْلِ وَسَخَّرَ الشَّمْسَ وَالْقَمَرَ كُلٌّ يَجْرِي إِلَىٰ أَجَلٍ مُّسَمًّى",
-    "th": "กล่าวถึงการเปลี่ยนผ่านระหว่างกลางวันกับกลางคืน รวมถึงดวงอาทิตย์และดวงจันทร์",
-    "ref": "31:29",
-    "source": "https://quran.com/31/29"
-  },
-  {
-    "cat": "ชั้นฟ้าและแผ่นดิน",
-    "ar": "اللَّهُ الَّذِي رَفَعَ السَّمَوَاتِ بِغَيْرِ عَمَدٍ تَرَوْنَهَا ۖ ثُمَّ اسْتَوَىٰ عَلَى الْعَرْشِ ۖ وَسَخَّرَ الشَّمْسَ وَالْقَمَرَ ۖ كُلٌّ يَجْرِي لِأَجَلٍ مُّسَمًّى",
-    "th": "กล่าวถึงชั้นฟ้าที่ถูกยกขึ้นและวิถีของดวงอาทิตย์กับดวงจันทร์",
-    "ref": "13:2",
-    "source": "https://quran.com/13/2"
-  },
-  {
-    "cat": "ชั้นฟ้าและแผ่นดิน",
-    "ar": "وَيُمْسِكُ السَّمَاءَ أَن تَقَعَ عَلَى الْأَرْضِ إِلَّا بِإِذْنِهِ ۚ إِنَّ اللَّهَ بِالنَّاسِ لَرَءُوفٌ رَّحِيمٌ",
-    "th": "ตอนที่ยกมากล่าวถึงการยึดชั้นฟ้าไว้ และความเมตตาต่อมนุษย์",
-    "ref": "22:65",
-    "source": "https://quran.com/22/65"
-  },
-  {
-    "cat": "ชั้นฟ้าและแผ่นดิน",
-    "ar": "إِنَّ اللَّهَ يُمْسِكُ السَّمَاوَاتِ وَالْأَرْضَ أَن تَزُولَا ۚ وَلَئِن زَالَتَا إِنْ أَمْسَكَهُمَا منْ أَحَدٍ مِّن بَعْدِهِ ۚ إِنَّهُ كَانَ حَلِيمًا غَفُورًا",
-    "th": "กล่าวถึงการดำรงอยู่ของชั้นฟ้าและแผ่นดิน",
-    "ref": "35:41",
-    "source": "https://quran.com/35/41"
-  },
-  {
-    "cat": "การใคร่ครวญ",
-    "ar": "إِنَّ فِي خَلْقِ السَّمَوَاتِ وَالْأَرْضِ وَاخْتِلَافِ اللَّيْلِ وَالنَّهَارِ لَآيَاتٍ لِّأُولِي الْأَلْبَابِ ۝ الَّذِينَ يَذْكُرُونَ اللَّهَ قِيَامًا وَقُعُودًا وَعَلَىٰ جُنُوبِهِمْ وَيَتَفَكَّرُونَ فِي خَلْقِ السَّمَوَاتِ وَالْأَرْضِ رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ",
-    "th": "ชวนใคร่ครวญถึงการสร้างชั้นฟ้าและแผ่นดิน และการสลับกันของกลางคืนกับกลางวัน",
-    "ref": "3:190–191",
-    "source": "https://quran.com/3/190-191"
-  },
-  {
-    "cat": "วาระสุดท้ายและการสร้างใหม่",
-    "ar": "يَوْمَ نَطْوِي السَّمَاءَ كَطَيِّ السِّجِلِّ لِلْكُتُبِ ۚ كَمَا بَدَأْنَا أَوَّلَ خَلْقٍ نُّعِيدُهُ ۚ وَعْدًا عَلَيْنَا ۚ إِنَّا كُنَّا فَاعِلِينَ",
-    "th": "กล่าวถึงวันที่ท้องฟ้าจะถูกม้วนและการเริ่มสร้างอีกครั้ง",
-    "ref": "21:104",
-    "source": "https://quran.com/21/104"
-  },
-  {
-    "cat": "วาระสุดท้ายและการสร้างใหม่",
-    "ar": "يَوْمَ تُبَدَّلُ الْأَرْضُ غَيْرَ الْأَرْضِ وَالسَّمَاوَاتُ ۖ وَبَرَزُوا لِلَّهِ الْوَاحِدِ الْقَهَّارِ",
-    "th": "กล่าวถึงวันที่แผ่นดินและชั้นฟ้าจะเปลี่ยนไป",
-    "ref": "14:48",
-    "source": "https://quran.com/14/48"
-  }
-];
-
-    function renderQuranModal(container) {
-      const topics = [...new Set(QURAN_ASTRONOMY_VERSES.map(verse => verse.cat))];
-      container.innerHTML = `
-        <section class="reader-prose reader-intro">
-          <p class="reader-arabic" lang="ar" dir="rtl">السماء في القرآن الكريم</p>
-          <p>เลือกอ่านตอนที่กล่าวถึงฟากฟ้า การนับเวลา และการใคร่ครวญ ข้อความภาษาไทยเป็นสรุปใจความของตอนที่ยกมา เปิดลิงก์เลขโองการเพื่ออ่านข้อความฉบับเต็มและเทียบคำแปล</p>
-          <p class="reader-meta">ประเด็นคัดอ่านอ้างอิงเอกสารแปล <span lang="ar" dir="rtl">السماء في القرآن الكريم</span> บทที่ 4 ส่วนที่ 1 และข้อความโองการบน Quran.com</p>
-        </section>
-        <div class="reader-controls"><label for="verseTopic">เลือกหัวข้อ</label>
-          <select id="verseTopic" onchange="showVerseTopic()">
-            <option value="all">ทุกหัวข้อ</option>
-            ${topics.map(topic => `<option>${topic}</option>`).join('')}
-          </select>
-        </div>
-        <div id="verseReader" class="reader-prose">
-          ${topics.map(topic => `
-            <section class="reader-section verse-group" data-verse-topic="${topic}">
-              <h3>${topic}</h3>
-              ${QURAN_ASTRONOMY_VERSES.filter(verse => verse.cat === topic).map(verse => `
-                <figure class="reader-verse">
-                  <figcaption><a href="${verse.source}">อัลกุรอาน ${verse.ref} · อ่านโองการเต็ม</a></figcaption>
-                  <blockquote lang="ar" dir="rtl">${verse.ar}</blockquote>
-                  <p>${verse.th}</p>
-                </figure>`).join('')}
-            </section>`).join('')}
-        </div>`;
-    }
-
-    function showVerseTopic() {
-      const topic = document.getElementById('verseTopic').value;
-      document.querySelectorAll('[data-verse-topic]').forEach(section => {
-        section.hidden = topic !== 'all' && section.dataset.verseTopic !== topic;
-      });
-    }
-
-    const ISLAMIC_SCHOLARS_DETAILED = [
-  {
-    "id": "khwarizmi",
-    "name": "อบู จาฟาร์ มูหัมหมัด อิบนู มูซา อัล-คาวาริศมี (Al-Khwarizmi)",
-    "era": "790 – 840 ค.ศ.",
-    "origin": "แบกแดด",
-    "latinName": "Algoritmi",
-    "role": "เขียนตำราพีชคณิตและตารางดาราศาสตร์",
-    "bio": "ตารางดาราศาสตร์ของเขาจัดข้อมูลสำหรับคำนวณตำแหน่งวัตถุท้องฟ้า",
-    "importance": [
-      "ตารางดาราศาสตร์ของเขาจัดข้อมูลสำหรับคำนวณตำแหน่งวัตถุท้องฟ้า"
-    ],
-    "works": [
-      "Zīj al-Sindhind"
-    ],
-    "source": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
-    "credit": "University of St Andrews · MacTutor"
-  },
-  {
-    "id": "battani",
-    "name": "อบู อับดุลลอฮ์ อัล-บาตานี (Abu Abdullah Al-Battani)",
-    "era": "858 – 929 ค.ศ.",
-    "origin": "รักเกาะฮ์",
-    "latinName": "Albategnius",
-    "role": "ศึกษาการเคลื่อนที่ของดวงอาทิตย์และดวงจันทร์",
-    "bio": "ใช้ข้อมูลสังเกตการณ์เพื่อปรับค่าที่ใช้ในตารางดาราศาสตร์",
-    "importance": [
-      "ใช้ข้อมูลสังเกตการณ์เพื่อปรับค่าที่ใช้ในตารางดาราศาสตร์"
-    ],
-    "works": [
-      "ตารางดาราศาสตร์ของอัล-บาตานี"
-    ],
-    "source": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Battani/",
-    "credit": "University of St Andrews · MacTutor"
-  },
-  {
-    "id": "farghani",
-    "name": "อัล-ฟัรฆอนี (Ahmad ibn Muhammad Al-Farghani)",
-    "era": "",
-    "origin": "ทำงานในยุคอับบาซียะฮ์",
-    "latinName": "Alfraganus",
-    "role": "สรุปความรู้ดาราศาสตร์เชิงคำนวณ",
-    "bio": "ตำราอธิบายวงกลมบนทรงกลมฟ้าและการเคลื่อนที่ที่ปรากฏ",
-    "importance": [
-      "ตำราอธิบายวงกลมบนทรงกลมฟ้าและการเคลื่อนที่ที่ปรากฏ"
-    ],
-    "works": [
-      "ตำราสรุปหลักดาราศาสตร์"
-    ],
-    "source": "#source-falak",
-    "credit": "อัลฟาลัก ดาราศาสตร์ปฏิบัติสำหรับมุสลิม · บทที่ 1"
-  },
-  {
-    "id": "buzjani",
-    "name": "อบู วาฟา อัล-บุซจานี (Abul Wafa Al-Buzjani)",
-    "era": "",
-    "origin": "แบกแดด",
-    "latinName": "Abul Wafa",
-    "role": "ศึกษาตรีโกณมิติและดาราศาสตร์",
-    "bio": "ใช้ตรีโกณมิติในงานคำนวณดาราศาสตร์",
-    "importance": [
-      "ใช้ตรีโกณมิติในงานคำนวณดาราศาสตร์"
-    ],
-    "works": [
-      "งานว่าด้วยตารางและการคำนวณตรีโกณมิติ"
-    ],
-    "source": "#source-falak",
-    "credit": "อัลฟาลัก ดาราศาสตร์ปฏิบัติสำหรับมุสลิม · บทที่ 1"
-  },
-  {
-    "id": "biruni",
-    "name": "อบู ไรฮาน อัล-ไบรูนี (Abu Raihan Al-Biruni)",
-    "era": "973 – 1048 ค.ศ.",
-    "origin": "ควาเรซม์",
-    "latinName": "Al-Biruni",
-    "role": "ศึกษาดาราศาสตร์และภูมิศาสตร์เชิงคำนวณ",
-    "bio": "ใช้เรขาคณิตเชื่อมค่าที่วัดได้จากการสังเกตกับการหาขนาดของโลก",
-    "importance": [
-      "ใช้เรขาคณิตเชื่อมค่าที่วัดได้จากการสังเกตกับการหาขนาดของโลก"
-    ],
-    "works": [
-      "al-Qānūn al-Masʿūdī"
-    ],
-    "source": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Biruni/",
-    "credit": "University of St Andrews · MacTutor"
-  },
-  {
-    "id": "zarqali",
-    "name": "อบู อิสฮัก อิบราฮีม อิบนู ยะฮ์ยา อัล-ซากาลี (Al-Zarqali)",
-    "era": "1028 – 1087 ค.ศ.",
-    "origin": "โตเลโด",
-    "latinName": "Arzachel",
-    "role": "นักดาราศาสตร์และผู้สร้างเครื่องมือ",
-    "bio": "ศึกษาการเคลื่อนที่ของดวงอาทิตย์และเกี่ยวข้องกับตารางดาราศาสตร์แห่งโตเลโด",
-    "importance": [
-      "ศึกษาการเคลื่อนที่ของดวงอาทิตย์และเกี่ยวข้องกับตารางดาราศาสตร์แห่งโตเลโด"
-    ],
-    "works": [
-      "แผ่นแอสโทรเลบแบบสากลของอัล-ซัรกอลี"
-    ],
-    "source": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Zarqali/",
-    "credit": "University of St Andrews · MacTutor"
-  },
-  {
-    "id": "tusi_shatir",
-    "name": "นะศีรุดดีน อัต-ตูซี (Al-Tusi) & อิบนู อัช-ซาเตร (Ibn ash-Shatir)",
-    "era": "",
-    "origin": "มาราฆะฮ์และดามัสกัส ตามลำดับ",
-    "latinName": "Al-Tusi และ Ibn al-Shatir",
-    "role": "พัฒนาแบบจำลองทางเรขาคณิตสำหรับการเคลื่อนที่บนท้องฟ้า",
-    "bio": "อัต-ตูซีเสนอการประกอบวงกลมสองวงให้เกิดการเคลื่อนที่ไปกลับตามเส้นตรง ส่วนอิบนุ อัช-ชาฏิรสร้างแบบจำลองการเคลื่อนที่ของดวงจันทร์",
-    "importance": [
-      "อัต-ตูซีเสนอการประกอบวงกลมสองวงให้เกิดการเคลื่อนที่ไปกลับตามเส้นตรง ส่วนอิบนุ อัช-ชาฏิรสร้างแบบจำลองการเคลื่อนที่ของดวงจันทร์"
-    ],
-    "works": [
-      "คู่ของอัต-ตูซีและแบบจำลองทางดาราศาสตร์ของอิบนุ อัช-ชาฏิร"
-    ],
-    "source": "#source-falak",
-    "credit": "อัลฟาลัก ดาราศาสตร์ปฏิบัติสำหรับมุสลิม · บทที่ 1"
-  },
-  {
-    "id": "ulughbeg",
-    "name": "อูลัก เบค (Ulugh Beg)",
-    "era": "1393 – 1449 ค.ศ.",
-    "origin": "ซามาร์คันด์",
-    "latinName": "Ulugh Beg",
-    "role": "สนับสนุนการสังเกตจากหอดูดาวซามาร์คันด์",
-    "bio": "บัญชีดาวเป็นส่วนหนึ่งของงานจัดทำตารางดาราศาสตร์",
-    "importance": [
-      "บัญชีดาวเป็นส่วนหนึ่งของงานจัดทำตารางดาราศาสตร์"
-    ],
-    "works": [
-      "Zīj-i Sultānī"
-    ],
-    "source": "https://mathshistory.st-andrews.ac.uk/Biographies/Ulugh_Beg/",
-    "credit": "University of St Andrews · MacTutor"
-  }
-];
-
     function renderHistoryModal(container) {
-      container.innerHTML = `
-        <section class="reader-prose reader-intro">
-          <h3>ท้องฟ้าในประวัติศาสตร์ดาราศาสตร์อิสลาม</h3>
-          <p>ในประเพณีอิสลาม การหาทิศกิบลัตและการกำหนดเวลาละหมาดเป็นโจทย์ที่ใช้ความรู้เรื่องตำแหน่งและการเคลื่อนที่ที่ปรากฏบนท้องฟ้า เครื่องมืออย่างแอสโทรเลบช่วยเชื่อมการสังเกตกับการคำนวณ</p>
-          <a href="https://www.hsm.ox.ac.uk/prayer">History of Science Museum, Oxford · Astronomy and Prayer</a>
-        </section>
-        <section class="reader-section">
-          <h3>นักดาราศาสตร์และนักคณิตศาสตร์</h3>
-          <div class="scholar-index">
-            ${ISLAMIC_SCHOLARS_DETAILED.map(s => `
-              <details class="reader-disclosure">
-                <summary><span class="reader-meta">${s.era}</span><strong>${s.name}</strong></summary>
-                <article class="reader-prose reader-entry">
-                  ${scholarVisual(s.id)}
-                  <dl class="reader-facts">
-                    <div><dt>ถิ่นกำเนิดหรือแหล่งทำงาน</dt><dd>${s.origin}</dd></div>
-                    <div><dt>ชื่อที่ใช้ในตำรายุโรป</dt><dd>${s.latinName}</dd></div>
-                    <div><dt>บทบาท</dt><dd>${s.role}</dd></div>
-                  </dl>
-                  <h4>ผลงานด้านดาราศาสตร์และคณิตศาสตร์</h4>
-                  <ul>${s.importance.map(text => `<li>${text}</li>`).join('')}</ul>
-                  <h4>ตำราและผลงาน</h4>
-                  <ul>${s.works.map(text => `<li>${text}</li>`).join('')}</ul>
-                  <p>อ่านต่อ · <a href="${s.source}">${s.credit}</a></p>
-                </article>
-              </details>
-            `).join('')}
-          </div>
-        </section>`;
+      function showDirectory(focusId) {
+        container.innerHTML = `
+          <section class="reader-prose reader-intro">
+            <h3>เลือกบุคคลที่อยากอ่าน</h3>
+            <p>นักดาราศาสตร์และนักคณิตศาสตร์ในโลกอิสลาม</p>
+          </section>
+          <div class="scholar-directory">
+            ${ISLAMIC_SCHOLARS_DETAILED.map(person => `
+              <button type="button" class="scholar-choice" data-scholar-id="${person.id}">
+                <strong>${person.name}</strong>
+                <span class="reader-meta">${person.period} · ${person.era}</span>
+              </button>`).join('')}
+          </div>`;
+        for (const button of container.querySelectorAll('[data-scholar-id]')) {
+          button.addEventListener('click', () => {
+            const person = ISLAMIC_SCHOLARS_DETAILED.find(item => item.id === button.dataset.scholarId);
+            showProfile(person);
+          });
+        }
+        if (focusId) container.querySelector(`[data-scholar-id="${focusId}"]`)?.focus();
+      }
+
+      function showProfile(person) {
+        container.innerHTML = `
+          <button type="button" class="reader-action" data-scholar-back>กลับไปที่รายชื่อ</button>
+          <article class="reader-prose reader-section" data-scholar="${person.id}">
+            <h3 tabindex="-1">${person.name}</h3>
+            <p class="reader-meta">${person.period} · ${person.era}</p>
+            ${scholarVisual(person.id)}
+            <dl class="reader-facts">
+              <div><dt>ถิ่นกำเนิดหรือแหล่งทำงาน</dt><dd>${person.origin}</dd></div>
+              <div><dt>ชื่อในแหล่งสากล</dt><dd>${person.latinName}</dd></div>
+              <div><dt>บทบาท</dt><dd>${person.role}</dd></div>
+            </dl>
+            ${person.full.map(text => `<p>${text}</p>`).join('')}
+            <h4>ตำราและผลงาน</h4>
+            <ul>${person.works.map(text => `<li>${text}</li>`).join('')}</ul>
+            <h4>แหล่งอ้างอิง</h4>
+            <ul>${person.sources.map(([url,label]) => `<li><a href="${url}">${label}</a></li>`).join('')}</ul>
+          </article>`;
+        container.querySelector('[data-scholar-back]').addEventListener('click', () => showDirectory(person.id));
+        container.scrollTop = 0;
+        container.querySelector('article h3').focus({preventScroll:true});
+      }
+
+      showDirectory();
     }
 
     function renderStars88Modal(container) {
@@ -3721,7 +3483,13 @@
     });
   </script>
   <script src="experience.js"></script>
-  <script src="learn.js"></script>
+  <script src="history-profiles.js?v=directory"></script>
+  <script src="sky-hadith-arabic.js?v=1"></script>
+  <script src="sky-hadith-thai.js?v=3"></script>
+  <script src="sky-hadith.js?v=read-in-place"></script>
+  <script src="quran-verses.js?v=surah-names"></script>
+  <script src="quran-reader.js?v=surah-names"></script>
+  <script src="learn.js?v=integrated-readers"></script>
   <script src="stellarium.js"></script>
   <script src="instrument-practice.js"></script>
   <script src="instruments.js"></script>

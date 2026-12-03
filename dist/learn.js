@@ -1,65 +1,32 @@
 const learningActivities = {
-  history: {
-    title: 'ถ้ายังไม่มี GPS เราจะหาทิศจากท้องฟ้าได้อย่างไร?',
-    intro: 'ลองเริ่มจากผลงานของคนหนึ่งคน แล้วเปิดประวัติฉบับเต็มเมื่ออยากรู้ต่อ',
-    render(section) {
-      section.insertAdjacentHTML('beforeend', `<div class="learn-timeline">
-        <div class="learn-choices" aria-label="เลือกนักดาราศาสตร์">
-          ${ISLAMIC_SCHOLARS_DETAILED.map((person, index) => `<button type="button" data-person="${index}" aria-pressed="false">${person.name.match(/\(([^()]*)\)$/)?.[1] || person.name}</button>`).join('')}
-        </div>
-        <div class="learn-answer" aria-live="polite"></div>
-        <button type="button" class="learn-secondary" data-open-person>อ่านประวัติและผลงาน</button>
-      </div>`);
-      section.insertAdjacentHTML('beforeend', `<figure class="learn-artifact">
-        <img src="learn-astrolabe.webp" alt="แอสโทรเลบทองเหลือง มีวงแหวนและเส้นสลักสำหรับอ่านตำแหน่งวัตถุท้องฟ้า">
-        <figcaption><a href="https://www.islam.museum/en/object/astrolabe-umar-ibn-yusuf/">แอสโทรเลบของอุมัร อิบนุ ยูซุฟ · ภาพ The Met, CC0</a></figcaption>
-      </figure>`);
-      let selected = 0;
-      const choose = index => {
-        selected = index;
-        const person = ISLAMIC_SCHOLARS_DETAILED[index];
-        section.querySelectorAll('[data-person]').forEach(button => {
-          button.setAttribute('aria-pressed', String(Number(button.dataset.person) === index));
-        });
-        section.querySelector('.learn-answer').innerHTML =
-          `<p class="learn-caption">${person.era}</p><h4>${person.name}</h4><p>${person.importance[0]}</p>${scholarVisual(person.id)}`;
-      };
-      section.querySelectorAll('[data-person]').forEach(button => {
-        button.addEventListener('click', () => choose(Number(button.dataset.person)));
-      });
-      section.querySelector('[data-open-person]').addEventListener('click', () => {
-        const entry = section.parentElement.querySelectorAll('.scholar-index details')[selected];
-        revealLearningTarget(entry);
-      });
-      choose(0);
-    }
-  },
   quran: {
     title: 'คืนนี้อยากเริ่มจากจันทร์เสี้ยวหรือวงโคจร?',
-    intro: 'เลือกภาพที่นึกถึง แล้วเปิดอ่านโองการภาษาอาหรับพร้อมสรุปใจความภาษาไทย',
+    intro: 'เลือกภาพที่นึกถึง แล้วเปิดอ่านอายัตภาษาอาหรับพร้อมคำแปลไทยและตัฟซีร',
     render(section) {
       const topics = [
-        ['จันทร์เสี้ยว', 'จันทร์เสี้ยว'],
-        ['ดวงอาทิตย์และวงโคจร', 'ดวงอาทิตย์ ดวงจันทร์'],
-        ['กลางวันกับกลางคืน', 'กลางวันและกลางคืน']
+        ['จันทร์เสี้ยว', '2:189', 1],
+        ['ดวงอาทิตย์และวงโคจร', '21:33', 2],
+        ['กลางวันกับกลางคืน', '39:5', 3]
       ];
       section.insertAdjacentHTML('beforeend', `<div class="learn-choices" aria-label="เลือกหัวข้ออ่าน">
         ${topics.map(([label], i) => `<button type="button" data-verse-pick="${i}" aria-pressed="false">${label}</button>`).join('')}
       </div><div class="learn-answer learn-ayah" aria-live="polite"></div>`);
+      const answer = section.querySelector('.learn-ayah');
+      bindTafsirPanels(answer);
       const choose = index => {
-        const verse = QURAN_ASTRONOMY_VERSES.find(item => item.cat.startsWith(topics[index][1]));
+        const [, key, topic] = topics[index];
+        const [ref, , arabic, thai] = QURAN_SKY_VERSES.find(verse => verse[0] === key);
         section.querySelectorAll('[data-verse-pick]').forEach(button => {
           button.setAttribute('aria-pressed', String(Number(button.dataset.versePick) === index));
         });
-        section.querySelector('.learn-ayah').innerHTML = `<p class="learn-caption"><a href="${verse.source}">อัลกุรอาน ${verse.ref}</a></p><blockquote lang="ar" dir="rtl">${verse.ar}</blockquote><p>${verse.th}</p>`;
+        answer.innerHTML = `<p class="learn-caption">${quranAyahHeading(ref)}</p><blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote><p>${quranText(thai)}</p>${renderTafsirPanel(ref)}`;
         const select = document.getElementById('verseTopic');
-        select.value = verse.cat;
-        showVerseTopic();
+        select.value = String(topic);
+        select.dispatchEvent(new Event('change'));
       };
       section.querySelectorAll('[data-verse-pick]').forEach(button => {
         button.addEventListener('click', () => choose(Number(button.dataset.versePick)));
       });
-      choose(0);
     }
   },
   stars88: {
