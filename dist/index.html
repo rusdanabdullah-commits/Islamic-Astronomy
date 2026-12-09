@@ -1164,7 +1164,7 @@
       <section><h3>ประวัติศาสตร์ เครื่องมือ และอัลกุรอาน</h3><ul>
           <li id="source-falak">อัลฟาลัก ดาราศาสตร์ปฏิบัติสำหรับมุสลิม · นิแวเต๊ะ หะยีวามิง · ISBN 974-90879-6-8 · บทที่ 1 และภาพ 1.1–1.6</li>
           <li>ดาราศาสตร์อิสลาม · ผศ.ดร.นารีมัส เจะและ · ฉบับปรับปรุง สิงหาคม 2568 (เอกสารประกอบจากผู้จัดทำเว็บไซต์)</li>
-          <li>السماء في القرآن الكريم · เอกสารแปล บทที่ 4 ส่วนที่ 1</li>
+          <li><bdi lang="ar">السماء في القرآن الكريم</bdi> · เอกสารแปล บทที่ 4 ส่วนที่ 1 · จักรวาลวิทยา อ้างอิงหน้า PDF 13–18</li>
           <li><a href="https://quran.com/">Quran.com · ข้อความอุษมานี คำแปลไทยจากศูนย์กษัตริย์ฟะฮัด และลิงก์รายอายัต</a></li>
           <li><a href="https://corpus.quran.com/">Quranic Arabic Corpus · คำหลักที่ใช้คัดอายัต</a></li>
           <li><a href="https://quranenc.com/th/browse/thai_mokhtasar">QuranEnc · อัลมุคตะศอร ฉบับภาษาไทย</a> · <a href="https://www.tafsir.sa/publication/5294/al-mkhtsr-fy-at-tfsyr">Tafsir Center for Quranic Studies · ผู้จัดทำต้นฉบับ</a></li>
@@ -1184,6 +1184,8 @@
           <li><a href="https://commons.wikimedia.org/wiki/File:Ibn-al-shatir2.gif">Wikimedia Commons · แผนภาพดวงจันทร์ของอิบนุ อัช-ชาฏิร (สาธารณสมบัติ)</a></li>
       </ul></section>
       <section><h3>จักรวาล กลุ่มดาว และท้องฟ้าจำลอง</h3><ul>
+          <li><a href="https://science.nasa.gov/universe/overview/">NASA · ประวัติและการขยายตัวของเอกภพ</a> · <a href="https://science.nasa.gov/earth/facts/">การก่อตัวของโลก</a></li>
+          <li><a href="https://openstax.org/books/astronomy-2e/pages/26-5-the-expanding-universe">OpenStax Astronomy 2e · การขยายตัวของเอกภพ</a> · <a href="https://ui.adsabs.harvard.edu/abs/1929PNAS...15..168H/abstract">Edwin Hubble · บทความ ค.ศ. 1929</a></li>
           <li><a href="https://science.nasa.gov/mission/webb/early-universe/">NASA Webb · เอกภพยุคแรก</a></li>
           <li><a href="https://science.nasa.gov/asset/webb/first-stars-timeline-of-the-universe/">NASA · ลำดับเวลาเอกภพและดาวรุ่นแรก</a></li>
           <li><a href="https://science.nasa.gov/universe/stars/">NASA · วัฏจักรของดาวฤกษ์</a></li>
@@ -2470,6 +2472,7 @@
     function renderCosmologyModal(container) {
       currentCosmoStage = 0;
       container.innerHTML = `
+        ${renderCosmologyQuran()}
         <section class="reader-lab" aria-labelledby="cosmoLabTitle">
           <h3 id="cosmoLabTitle">แบบจำลองวิวัฒนาการของจักรวาล</h3>
           <div class="reader-controls">
@@ -3505,6 +3508,7 @@
   <script src="sky-hadith-thai.js?v=3"></script>
   <script src="sky-hadith.js?v=read-in-place"></script>
   <script src="quran-verses.js?v=surah-names"></script>
+  <script src="cosmology-reader.js"></script>
   <script src="quran-reader.js?v=surah-names"></script>
   <script src="learn.js?v=integrated-readers"></script>
   <script src="stellarium.js"></script>
