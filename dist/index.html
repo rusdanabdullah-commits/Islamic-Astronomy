@@ -1188,6 +1188,9 @@
           <li><a href="https://openstax.org/books/astronomy-2e/pages/26-5-the-expanding-universe">OpenStax Astronomy 2e · การขยายตัวของเอกภพ</a> · <a href="https://ui.adsabs.harvard.edu/abs/1929PNAS...15..168H/abstract">Edwin Hubble · บทความ ค.ศ. 1929</a></li>
           <li><a href="https://openstax.org/books/astronomy-2e/pages/24-2-spacetime-and-gravity">OpenStax · ปริภูมิ-เวลาและแรงโน้มถ่วง</a> · <a href="https://openstax.org/books/astronomy-2e/pages/24-3-tests-of-general-relativity">การทดสอบสัมพัทธภาพทั่วไป</a> · <a href="https://openstax.org/books/astronomy-2e/pages/29-1-the-age-of-the-universe">แบบจำลองเอกภพสถิตและอายุเอกภพ</a> · <a href="https://doi.org/10.1007/BF01332580">Alexander Friedmann · บทความ ค.ศ. 1922</a></li>
           <li><a href="https://science.nasa.gov/universe/the-big-bang/">NASA · บิกแบง</a> · <a href="https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background">ESA Planck · แสงไมโครเวฟพื้นหลัง</a> · <a href="https://science.nasa.gov/sun/facts/">NASA · ดวงอาทิตย์</a></li>
+          <li><a href="https://articles.adsabs.harvard.edu/pdf/1931MNRAS..91..483L">Lemaître · เอกภพที่มีรัศมีเพิ่มขึ้น</a> · <a href="https://articles.adsabs.harvard.edu/pdf/1965ApJ...142..419P">Penzias &amp; Wilson · สัญญาณไมโครเวฟ</a> · <a href="https://arxiv.org/abs/astro-ph/9805201">Riess et al. · การขยายตัวแบบเร่ง</a></li>
+          <li><a href="https://plato.stanford.edu/entries/fine-tuning/">Stanford Encyclopedia of Philosophy · Fine-Tuning</a> · <a href="https://openstax.org/books/astronomy-2e/pages/3-1-the-laws-of-planetary-motion">OpenStax · กฎของเคปเลอร์</a></li>
+          <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Haytham/">MacTutor · อิบนุ อัล-ฮัยษัม</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Biruni/">อัล-บีรูนี</a> · <a href="https://science.nasa.gov/moon/moon-phases/">NASA · ข้างขึ้นข้างแรม</a> · <a href="https://doi.org/10.1007/s11038-005-9002-5">Mohammad Odeh · เกณฑ์การเห็นจันทร์เสี้ยว</a></li>
           <li><a href="https://science.nasa.gov/mission/webb/early-universe/">NASA Webb · เอกภพยุคแรก</a></li>
           <li><a href="https://science.nasa.gov/asset/webb/first-stars-timeline-of-the-universe/">NASA · ลำดับเวลาเอกภพและดาวรุ่นแรก</a></li>
           <li><a href="https://science.nasa.gov/universe/stars/">NASA · วัฏจักรของดาวฤกษ์</a></li>
@@ -2417,7 +2420,7 @@
       } else if (sectionKey === 'apologetics') {
         badge.textContent = "COSMOLOGY vs MATERIALISM";
         title.textContent = "มุมมองต่อจักรวาลและความเชื่อ";
-        renderApologeticsModal(body);
+        renderCosmologyBelief(body);
       } else if (sectionKey === 'contact') {
         badge.textContent = "COMMUNITY COMMENTS";
         title.textContent = "ความคิดเห็นที่บันทึกในเบราว์เซอร์นี้";
@@ -3022,61 +3025,6 @@
     /* --------------------------------------------------------------------
        MODULE: PERSPECTIVES ON THE UNIVERSE
        -------------------------------------------------------------------- */
-    const APOLOGETICS_TOPICS = [
-  {
-    "tag": "เอกภพเปลี่ยนแปลงอย่างไร",
-    "body": "แบบจำลองบิกแบงใช้อธิบายวิวัฒนาการจากเอกภพยุคแรกที่ร้อนและหนาแน่นไปสู่เอกภพที่ขยายตัวและเย็นลง",
-    "source": "https://science.nasa.gov/mission/webb/early-universe/",
-    "credit": "NASA · Early Universe"
-  },
-  {
-    "tag": "แสงจากอดีต",
-    "body": "แสงพื้นหลังไมโครเวฟของเอกภพมาจากยุคที่อะตอมเริ่มก่อตัวและแสงเดินทางผ่านเอกภพได้ไกลขึ้น",
-    "source": "https://science.nasa.gov/asset/webb/first-stars-timeline-of-the-universe/",
-    "credit": "NASA · Timeline of the Universe"
-  },
-  {
-    "tag": "เรดชิฟต์และการขยายตัว",
-    "body": "นักดาราศาสตร์ศึกษาแสงจากกาแล็กซีที่ความยาวคลื่นยืดออกระหว่างเดินทางผ่านเอกภพที่ขยายตัว การเลื่อนไปทางแดงช่วยให้ศึกษากาแล็กซียุคแรกได้",
-    "source": "https://science.nasa.gov/mission/webb/early-universe/",
-    "credit": "NASA · Early Universe"
-  },
-  {
-    "tag": "หลักฐานและขอบเขตของการสังเกต",
-    "body": "นักจักรวาลวิทยาใช้ข้อมูลจากส่วนของเอกภพที่สังเกตได้ แล้วพิจารณาว่าแบบจำลองใดอธิบายข้อมูลเหล่านั้นได้",
-    "source": "https://plato.stanford.edu/entries/cosmology/",
-    "credit": "Stanford Encyclopedia of Philosophy · Philosophy of Cosmology"
-  },
-  {
-    "tag": "คำถามเรื่องสภาวะเริ่มต้น",
-    "body": "นักปรัชญาจักรวาลวิทยาถามว่าแบบจำลองอธิบายสภาวะเริ่มต้นได้เพียงใด และสมมติฐานอะไรยังต้องอาศัยการพิจารณา",
-    "source": "https://plato.stanford.edu/entries/cosmology/",
-    "credit": "Stanford Encyclopedia of Philosophy · Philosophy of Cosmology"
-  },
-  {
-    "tag": "การใคร่ครวญในอัลกุรอาน",
-    "body": "อาลิอิมรอน 3:190–191 ชวนใคร่ครวญถึงการสร้างชั้นฟ้าและแผ่นดิน รวมถึงการสลับกันของกลางคืนและกลางวัน",
-    "source": "https://quran.com/3/190-191",
-    "credit": "Quran.com · อาลิอิมรอน 3:190–191"
-  }
-];
-
-    function renderApologeticsModal(container) {
-      container.innerHTML = `
-        <section class="reader-prose reader-intro"><p>สำรวจว่าข้อมูลจากท้องฟ้าช่วยให้เราเข้าใจเอกภพอย่างไร แล้วอ่านต่อว่าปรัชญาและอัลกุรอานชวนตั้งคำถามเรื่องใด</p></section>
-        ${renderCosmologyBelief()}
-        <div class="essay-index">
-          ${APOLOGETICS_TOPICS.map(item => `
-            <details class="reader-disclosure">
-              <summary><strong>${item.tag}</strong></summary>
-              <article class="reader-prose reader-entry">
-                <p>${item.body}</p>
-                <a href="${item.source}">${item.credit}</a>
-              </article>
-            </details>`).join('')}
-        </div>`;
-    }
-
     /* --------------------------------------------------------------------
        MODULE 10: COMMUNITY COMMENTS & DISCUSSION BOARD (ติดต่อ / แสดงความคิดเห็น)
        -------------------------------------------------------------------- */
@@ -3322,6 +3270,7 @@
   <script src="cosmology-reader.js"></script>
   <script src="cosmology-simulation.js"></script>
   <script src="quran-reader.js?v=surah-names"></script>
+  <script src="cosmology-belief.js"></script>
   <script src="learn.js?v=integrated-readers"></script>
   <script src="stellarium.js"></script>
   <script src="instrument-practice.js"></script>

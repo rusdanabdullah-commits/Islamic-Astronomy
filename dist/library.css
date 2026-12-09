@@ -190,3 +190,11 @@
 #cosmo3dCanvas { touch-action: pan-y; cursor: grab; }
 #cosmo3dCanvas:active { cursor: grabbing; }
 #cosmo3dCanvas:focus-visible { outline-offset: -4px; }
+
+.belief-controls label { flex: 1 1 13rem; max-width: 22rem; }
+.belief-controls :is(input, select) { width: 100%; margin-top: .25rem; }
+.belief-reading-label { display: grid; gap: .28rem; overflow-wrap: anywhere; }
+.belief-reading-label > span:last-child { font-size: .9rem; }
+.belief-readings .reader-disclosure[hidden] { display: none; }
+.belief-excerpt { margin: 1em 0; padding: .65em .9em; background: #f2f0e9; }
+.belief-excerpt blockquote { margin: 0 0 .25em; font-style: italic; }
