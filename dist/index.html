@@ -1273,7 +1273,6 @@
       hub.classList.remove('is-open');
     }
 
-    let activeSimAnim = null;
     const sections = new Set(['cosmology', 'quran', 'history', 'sky-hadith', 'stars88', 'sphere', 'stellarium', 'instruments', 'hilal', 'qibla', 'prayer', 'hijri', 'apologetics', 'contact']);
     let previousFocus;
     function goBackFromMenu() {
@@ -1313,10 +1312,7 @@
       const overlay = document.getElementById('mainModalOverlay');
       overlay.inert = true;
       overlay.classList.remove('is-open');
-      if (activeSimAnim) {
-        cancelAnimationFrame(activeSimAnim);
-        activeSimAnim = null;
-      }
+      document.getElementById('cosmo3dCanvas')?.dispatchEvent(new Event('cosmology-close'));
     }
 
     /* ====================================================================
@@ -2360,10 +2356,7 @@
       if (!document.body.classList.contains('dialog-open')) previousFocus = document.activeElement;
       document.body.classList.add('dialog-open');
       closeStartHub(false);
-      if (activeSimAnim) {
-        cancelAnimationFrame(activeSimAnim);
-        activeSimAnim = null;
-      }
+      document.getElementById('cosmo3dCanvas')?.dispatchEvent(new Event('cosmology-close'));
 
       const overlay = document.getElementById('mainModalOverlay');
       const reading = ['history', 'quran', 'sky-hadith', 'stars88', 'apologetics', 'cosmology', 'sphere', 'instruments', 'contact'].includes(sectionKey);
@@ -2438,202 +2431,17 @@
       overlay.querySelector('.modal-sheet').focus({preventScroll: true});
     }
 
-    const COSMO_STAGES = [
-  {
-    "name": "เอกภพยุคแรก",
-    "time": "เอกภพยุคต้น",
-    "desc": "แบบจำลองบิกแบงอธิบายว่าเอกภพยุคแรกอยู่ในสภาพร้อนและหนาแน่น จากนั้นขยายตัวและเย็นลง"
-  },
-  {
-    "name": "กำเนิดนิวเคลียสเบา",
-    "time": "ช่วงไม่กี่นาทีแรก",
-    "desc": "เมื่อเอกภพเย็นลง โปรตอนและนิวตรอนรวมตัวเป็นนิวเคลียสของธาตุเบาบางชนิด"
-  },
-  {
-    "name": "แสงพื้นหลังของเอกภพ",
-    "time": "ประมาณ 380,000 ปีหลังบิกแบง",
-    "desc": "อิเล็กตรอนรวมกับนิวเคลียสเป็นอะตอม แสงจึงเดินทางผ่านเอกภพได้ไกลขึ้น ปัจจุบันตรวจวัดแสงยุคนั้นได้ในย่านไมโครเวฟ"
-  },
-  {
-    "name": "ก่อนมีแสงจากดาว",
-    "time": "หลังเกิดอะตอมและก่อนดาวรุ่นแรก",
-    "desc": "ในยุคมืดของเอกภพ ยังไม่มีแสงจากดาว ดาวรุ่นแรกเกิดเมื่อก๊าซรวมตัวกันภายใต้แรงโน้มถ่วง"
-  },
-  {
-    "name": "ดาวและกาแล็กซียุคแรก",
-    "time": "หลายร้อยล้านปีแรก",
-    "desc": "กล้องเจมส์ เวบบ์ใช้แสงอินฟราเรดศึกษากาแล็กซีไกลมาก เพื่อสืบค้นว่าดาวและกาแล็กซียุคแรกก่อตัวและเปลี่ยนแปลงอย่างไร"
-  },
-  {
-    "name": "เอกภพที่สังเกตได้ในปัจจุบัน",
-    "time": "ประมาณ 13.8 พันล้านปีหลังบิกแบง",
-    "desc": "กล้องโทรทรรศน์รับแสงที่ใช้เวลาเดินทางมาถึงเรา ภาพกาแล็กซีไกลจึงช่วยศึกษาว่าเอกภพเป็นอย่างไรในอดีต"
-  }
-];
-
     function renderCosmologyModal(container) {
-      currentCosmoStage = 0;
       container.innerHTML = `
+        ${renderCosmologySimulation()}
         ${renderCosmologyQuran()}
-        <section class="reader-lab" aria-labelledby="cosmoLabTitle">
-          <h3 id="cosmoLabTitle">แบบจำลองวิวัฒนาการของจักรวาล</h3>
-          <div class="reader-controls">
-            <label for="cosmoStageSelect">ช่วงเวลาในแบบจำลอง</label>
-            <select id="cosmoStageSelect" onchange="setCosmoStage(Number(this.value))">
-              ${COSMO_STAGES.map((stage, i) => `<option value="${i}">${stage.name}</option>`).join('')}
-            </select>
-            <button type="button" id="cosmoPause" class="reader-action" aria-pressed="false" onclick="toggleCosmoMotion()">หยุดภาพเคลื่อนไหว</button>
-          </div>
-          <figure class="reader-simulation">
-            <div class="sim-canvas-wrap"><canvas id="cosmo3dCanvas" role="img" aria-label="ภาพจำลองช่วงเวลาที่เลือกในวิวัฒนาการของจักรวาล"></canvas></div>
-            <figcaption>ภาพเคลื่อนไหวประกอบบทเรียน สีและระยะเป็นสัญลักษณ์</figcaption>
-          </figure>
-          <div class="reader-prose" aria-live="polite">
-            <dl class="reader-facts">
-              <div><dt>ช่วงเวลา</dt><dd id="cosmoTimeVal">${COSMO_STAGES[0].time}</dd></div>
-            </dl>
-            <p id="cosmoDescText">${COSMO_STAGES[0].desc}</p>
-            <p><a href="https://science.nasa.gov/mission/webb/early-universe/">NASA Webb · เอกภพยุคแรก</a> · <a href="https://science.nasa.gov/asset/webb/first-stars-timeline-of-the-universe/">ลำดับเวลาของเอกภพ</a></p>
-          </div>
-          <details class="reader-disclosure webb-observation">
-            <summary><strong>ดูภาพถ่ายกาแล็กซีจริงจากกล้องเจมส์ เวบบ์</strong></summary>
-            <figure><img src="webb-deep-field.webp" alt="ภาพสนามลึกของกล้องเจมส์ เวบบ์ แสดงกระจุกกาแล็กซี SMACS 0723" loading="lazy" decoding="async">
-              <figcaption>กระจุกกาแล็กซี SMACS 0723 · <a href="https://science.nasa.gov/asset/webb/webbs-first-deep-field-nircam-compass-image/" target="_blank" rel="noopener">NASA, ESA, CSA, STScI</a></figcaption>
-            </figure>
-          </details>
-        </section>
         <section class="reader-prose reader-section">
           <h3>สำรวจต่อเรื่องดาวฤกษ์</h3>
           <p>มวลมีผลต่อเส้นทางวิวัฒนาการของดาวฤกษ์ ดาวคล้ายดวงอาทิตย์จะเหลือดาวแคระขาว ส่วนดาวมวลสูงบางดวงอาจทิ้งดาวนิวตรอนหรือหลุมดำไว้หลังซูเปอร์โนวา</p>
           <a href="https://science.nasa.gov/universe/stars/">NASA · วัฏจักรของดาวฤกษ์</a>
         </section>
       `;
-
-      initCosmo3DSim();
-    }
-
-    let currentCosmoStage = 0;
-    let cosmoPaused = false;
-    let renderCosmoFrame;
-
-    function updateCosmoMotionButton() {
-      const button = document.getElementById('cosmoPause');
-      button.setAttribute('aria-pressed', String(cosmoPaused));
-      button.textContent = cosmoPaused ? 'เล่นภาพเคลื่อนไหว' : 'หยุดภาพเคลื่อนไหว';
-    }
-
-    function toggleCosmoMotion() {
-      cosmoPaused = !cosmoPaused;
-      updateCosmoMotionButton();
-      if (cosmoPaused && activeSimAnim) {
-        cancelAnimationFrame(activeSimAnim);
-        activeSimAnim = null;
-      } else if (!cosmoPaused) {
-        renderCosmoFrame();
-      }
-    }
-    function setCosmoStage(idx) {
-      currentCosmoStage = idx;
-      const st = COSMO_STAGES[idx];
-      document.getElementById('cosmoTimeVal').textContent = st.time;
-      document.getElementById('cosmoDescText').textContent = st.desc;
-      if (cosmoPaused) renderCosmoFrame();
-    }
-
-    function initCosmo3DSim() {
-      const canvas = document.getElementById('cosmo3dCanvas');
-      if (!canvas) return;
-      cosmoPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      updateCosmoMotionButton();
-
-      const particles = Array.from({ length: 850 }, () => {
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos(2 * Math.random() - 1);
-        const r = Math.pow(Math.random(), 0.6) * 220 + 8;
-        return {
-          x: r * Math.sin(phi) * Math.cos(theta),
-          y: r * Math.sin(phi) * Math.sin(theta),
-          z: r * Math.cos(phi),
-          size: Math.random() * 2.2 + 0.8,
-          hue: Math.random() * 45 + 15
-        };
-      });
-
-      let t = 0;
-      function loop() {
-        if (!canvas.isConnected) return;
-        const rect = canvas.getBoundingClientRect();
-        const w = Math.round(rect.width) || 640;
-        const h = Math.round(rect.height) || 360;
-        const ctx = logicalCanvas(canvas, w, h);
-        if (!ctx) return;
-        const cx = w / 2, cy = h / 2;
-        if (!cosmoPaused) t += 0.018;
-
-        const spaceBackdrop = ctx.createRadialGradient(cx, cy, 2, cx, cy, Math.max(w, h) * .62);
-        spaceBackdrop.addColorStop(0, currentCosmoStage > 2 ? '#17253b' : '#291921');
-        spaceBackdrop.addColorStop(1, '#04080f');
-        ctx.fillStyle = spaceBackdrop;
-        ctx.fillRect(0, 0, w, h);
-
-        let scaleFactor = 1;
-        if (currentCosmoStage === 0) scaleFactor = 0.42 + Math.sin(t * 1.2) * 0.025;
-        else if (currentCosmoStage === 1) scaleFactor = 0.45 + (Math.sin(t * 2) * 0.25 + 0.25);
-        else if (currentCosmoStage === 2) scaleFactor = 0.75;
-        else if (currentCosmoStage === 3) scaleFactor = 1.15 + Math.sin(t * 0.8) * 0.2;
-        else if (currentCosmoStage === 4) scaleFactor = 1.22;
-        else if (currentCosmoStage === 5) scaleFactor = 1.32;
-
-        const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, currentCosmoStage === 2 ? 180 : 110);
-        if (currentCosmoStage === 2) {
-          grad.addColorStop(0, 'rgba(242, 138, 42, 0.55)');
-          grad.addColorStop(0.5, 'rgba(180, 60, 20, 0.25)');
-          grad.addColorStop(1, 'transparent');
-        } else if (currentCosmoStage === 3 || currentCosmoStage === 4) {
-          grad.addColorStop(0, 'rgba(105, 155, 210, 0.11)');
-          grad.addColorStop(1, 'transparent');
-        } else if (currentCosmoStage === 5) {
-          grad.addColorStop(0, 'rgba(120, 220, 255, 0.65)');
-          grad.addColorStop(1, 'transparent');
-        } else {
-          grad.addColorStop(0, 'rgba(255, 210, 150, 0.85)');
-          grad.addColorStop(0.4, 'rgba(238, 127, 32, 0.28)');
-          grad.addColorStop(1, 'transparent');
-        }
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 180, 0, Math.PI * 2);
-        ctx.fill();
-
-        const rotY = t * 0.6;
-        const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-
-        for (const p of particles) {
-          const px = p.x * scaleFactor;
-          const py = p.y * scaleFactor;
-          const pz = p.z * scaleFactor;
-
-          const rx = px * cosY - pz * sinY;
-          const rz = px * sinY + pz * cosY;
-          const perspective = 420 / (420 + rz + 250);
-          const sx = cx + rx * perspective;
-          const sy = cy + py * perspective;
-
-          ctx.fillStyle = currentCosmoStage === 3
-            ? `hsla(${10 + (p.hue * 0.5)}, 45%, 34%, ${perspective * 0.25})`
-            : currentCosmoStage === 5
-            ? `hsla(${195 + p.hue}, 90%, 72%, ${perspective})`
-            : `hsla(${p.hue}, 90%, 68%, ${perspective})`;
-
-          ctx.beginPath();
-          ctx.arc(sx, sy, Math.max(0.8, p.size * perspective), 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        if (!cosmoPaused) activeSimAnim = requestAnimationFrame(loop);
-      }
-      renderCosmoFrame = loop;
-      loop();
+      initCosmologySimulation(container);
     }
 
     function renderHistoryModal(container) {
@@ -3256,6 +3064,7 @@
     function renderApologeticsModal(container) {
       container.innerHTML = `
         <section class="reader-prose reader-intro"><p>สำรวจว่าข้อมูลจากท้องฟ้าช่วยให้เราเข้าใจเอกภพอย่างไร แล้วอ่านต่อว่าปรัชญาและอัลกุรอานชวนตั้งคำถามเรื่องใด</p></section>
+        ${renderCosmologyBelief()}
         <div class="essay-index">
           ${APOLOGETICS_TOPICS.map(item => `
             <details class="reader-disclosure">
@@ -3511,6 +3320,7 @@
   <script src="sky-hadith.js?v=read-in-place"></script>
   <script src="quran-verses.js?v=surah-names"></script>
   <script src="cosmology-reader.js"></script>
+  <script src="cosmology-simulation.js"></script>
   <script src="quran-reader.js?v=surah-names"></script>
   <script src="learn.js?v=integrated-readers"></script>
   <script src="stellarium.js"></script>

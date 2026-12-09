@@ -184,3 +184,9 @@
 .quran-tafsir-panel [hidden] { display: none; }
 
 .quran-surah-arabic { font-family: "Noto Naskh Arabic", serif; font-size: 1.15em; }
+
+.cosmology-lab .sim-canvas-wrap { height: clamp(240px, 52vw, 420px); }
+.cosmology-lab .reader-controls select { max-width: 100%; }
+#cosmo3dCanvas { touch-action: pan-y; cursor: grab; }
+#cosmo3dCanvas:active { cursor: grabbing; }
+#cosmo3dCanvas:focus-visible { outline-offset: -4px; }

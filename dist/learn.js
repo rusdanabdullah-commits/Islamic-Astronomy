@@ -51,12 +51,7 @@ const learningActivities = {
     render(section) {
       section.insertAdjacentHTML('beforeend', `<button type="button" class="learn-secondary" data-run-cosmo>เริ่มสำรวจแบบจำลอง</button>`);
       section.querySelector('[data-run-cosmo]').addEventListener('click', () => revealLearningTarget(document.getElementById('cosmoStageSelect')));
-      const select = document.getElementById('cosmoStageSelect');
-      select.insertAdjacentHTML('afterend', '<button type="button" class="reader-action" data-next-era>ช่วงถัดไป</button>');
-      select.parentElement.querySelector('[data-next-era]').addEventListener('click', () => {
-        select.selectedIndex = (select.selectedIndex + 1) % select.options.length;
-        setCosmoStage(Number(select.value));
-      });
+
     }
   },
   sphere: {
