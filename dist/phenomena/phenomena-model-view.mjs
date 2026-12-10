@@ -7,11 +7,25 @@ export function mountModelView(stage, onLoss) {
   annotations.setAttribute('aria-hidden','true');
   const engine = createPhenomenaScene(stage, {center:[0,.3,0], radius:11, portraitScale:12, pinch:true,
     onRender(camera){
-      for(const [point,label] of labels){
+      const width=stage.clientWidth, height=stage.clientHeight;
+      const boxes=[];
+      for(const {point,label,extent} of labels){
         const mark=point.clone().project(camera);
-        label.hidden=Math.abs(mark.x)>.94||Math.abs(mark.y)>.9||Math.abs(mark.z)>1;
-        label.style.left=((1+mark.x)*50)+'%';
-        label.style.top=((1-mark.y)*50)+'%';
+        const x=(1+mark.x)*width/2, y=(1-mark.y)*height/2;
+        const center=Math.max(extent+4, Math.min(width-extent-4,x));
+        const box=[center-extent,0,center+extent,0];
+        const offscreen=x<0||x>width||y<0||y>height||Math.abs(mark.z)>1;
+        let placed=false;
+        if(!offscreen)for(const offset of [12,-30,34,-52]){
+          box[1]=y+offset;box[3]=box[1]+19;
+          if(box[1]<2||box[3]>height-2||boxes.some(b=>b[0]<box[2]&&b[2]>box[0]&&b[1]<box[3]&&b[3]>box[1]))continue;
+          boxes.push(box);
+          label.style.left=center+'px';
+          label.style.top=box[1]+'px';
+          placed=true;
+          break;
+        }
+        label.hidden=!placed;
       }
     },
   });
@@ -53,15 +67,15 @@ export function mountModelView(stage, onLoss) {
   function render(model) {
     if(current?.front!==model.front) engine.orient(model.front?{yaw:0,pitch:0}:{yaw:-.22,pitch:.48});
     current = model;
-    if(model.marks.length!==labels.length || model.marks.some((mark,index)=>mark[1]!==labels[index][1].textContent)){
+    if(model.marks.length!==labels.length || model.marks.some((mark,index)=>mark[1]!==labels[index].label.textContent)){
       annotations.replaceChildren();
       labels=model.marks.map(([point,text])=>{
         const label=document.createElement('span');
         label.textContent=text;
         annotations.append(label);
-        return [new T.Vector3(...point),label];
+        return {point:new T.Vector3(...point),label,extent:(Array.from(text).length*6+14)/2};
       });
-    }else model.marks.forEach(([point],index)=>labels[index][0].set(...point));
+    }else model.marks.forEach(([point],index)=>labels[index].point.set(...point));
     clear();
     if (model.light?.some(value => value !== 0)) lighting.position.set(...model.light).normalize().multiplyScalar(10);
     else lighting.position.set(3,4,8);
