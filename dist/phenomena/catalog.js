@@ -35,7 +35,7 @@ const PHENOMENA = [
   ['venus-brilliancy', 'ดาวศุกร์สว่างที่สุดในรอบปี', 'Greatest Brilliancy of Venus', '', ['planetary'], 'ขนาดปรากฏและส่วนสว่างมีผลต่อความสว่างร่วมกัน', '66–69'],
 ].map(([id, title, english, arabic, categories, summary, pages]) => ({
   id, slug: id, title, english, arabic, categories, summary,
-  status: id === 'solar-eclipse' ? 'ready' : 'planned',
+  status: 'ready',
   references: pages ? [{url: NARIT_PHENOMENA_BOOK, pages}] : [],
   ...(id === 'solar-eclipse' && {simulation: 'solar-eclipse.mjs', gallery: Object.keys(eclipseMedia), related: ['lunar-eclipse','planetary-transit','occultation'], updated: '2026-12-10'}),
 }));

@@ -1,0 +1,27 @@
+import {
+  PI, n, arc, clock, DAY_MS, range, scene, labelTime, instant, lunarPhases, equatorialBody, angularDisc,
+  views,
+} from '../phenomena-science.mjs';
+
+export default {
+  timed:true,spinner:'offset',controls:[range('offset','วันจากวันเริ่มต้น',0,29.6,0,.1),views],
+  guide:[['จันทร์ดับ',{},'newMoon'],['เสี้ยวข้างขึ้น',{offset:3.7,view:'ground'}],['ครึ่งดวงข้างขึ้น',{offset:7.4,view:'ground'}],['ค่อนดวงข้างขึ้น',{offset:11.1,view:'ground'}],['เต็มดวง',{offset:14.8,view:'ground'}],['ค่อนดวงข้างแรม',{offset:18.5,view:'ground'}],['ครึ่งดวงข้างแรม',{offset:22.1,view:'ground'}],['เสี้ยวข้างแรม',{offset:26,view:'ground'}]],
+  build(s,state,A) {
+    const t=instant(state,s),m=scene('แสงของดวงอาทิตย์ส่องครึ่งดวงจันทร์เสมอในแบบจำลอง ส่วนสว่างที่เห็นขึ้นกับมุมมองจากโลก');
+    const {info,sun,site}=equatorialBody(A,m,t,state);
+    m.light=sun;m.line(arc(2.3));
+    const phase=A.MoonPhase(t);
+    if(s.view==='ground')angularDisc(m,'ส่วนสว่างที่เห็นจากโลก',info.phase_fraction,phase>180?PI:0);
+    labelTime(m,t);
+    m.metric('ดิถีตามมุมเฟส',lunarPhases[Math.round(phase/45)%8]);m.metric('มุมเฟส',n(phase)+'°');
+    m.metric('ส่วนที่สว่าง',n(info.phase_fraction*100)+'%');m.metric('มุมเงย / มุมทิศ',`${n(site.altitude)}° / ${n(site.azimuth)}°`);
+    const observer=new A.Observer(state.lat,state.lon,0);
+    const since=A.SearchMoonPhase(0,t,-31);
+    const rises=A.SearchRiseSet('Moon',observer,1,t,2);
+    const sets=A.SearchRiseSet('Moon',observer,-1,t,2);
+    m.metric('มุมห่างดวงอาทิตย์',n(A.AngleFromSun('Moon',t))+'°');
+    m.metric('อายุจันทร์จากการร่วมทิศ',since?n((+t-+since.date)/DAY_MS)+' วัน':'—');
+    m.metric('จันทร์ขึ้น / ตกถัดไป',`${rises?clock(rises.date):'—'} / ${sets?clock(sets.date):'—'}`);
+    return m;
+  },
+};

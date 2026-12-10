@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import test from 'node:test';
+import {calendarEvents, calendarTypes} from '../dist/phenomena/calendar.mjs';
+import {loadPhenomenonModel, modelIds} from '../dist/phenomena/models.mjs';
+import {bearing, fullMoons, haloMinimum, horizontal, solarNoonAlignment} from '../dist/phenomena/phenomena-science.mjs';
+
+const A = createRequire(import.meta.url)('../dist/astronomy.browser.min.js');
+const date = value => new Date(value);
+const sample = {time:date('2026-12-10T12:00:00Z'),lat:13.7563,lon:100.5018};
+const near = (actual, expected, tolerance) => assert.ok(Math.abs(actual-expected)<=tolerance, `${actual} differs from ${expected} (tolerance: ${tolerance})`);
+
+function setup(model) {
+  return Object.fromEntries(model.controls.map(field => [field.key, field.value]));
+}
+
+test('each phenomenon executes the defaults, guide steps and individual control limits', async () => {
+  assert.equal(modelIds.size,18);
+  for(const id of modelIds) {
+    const model=await loadPhenomenonModel(id);
+    const defaults=setup(model);
+    const settings=model.controls.flatMap(field => field.values
+      ? field.values.map(([value]) => ({[field.key]:value}))
+      : [{[field.key]:field.min},{[field.key]:field.max}]);
+    for(const overrides of [{}, ...model.guide.map(step=>step[1]), ...settings]) {
+      const scene=model.build({...defaults,...overrides},sample,A);
+      assert.ok(scene.metrics.length>=2,id);
+      assert.ok(scene.spheres.length || scene.lines.length,id);
+      for(const {p,r} of scene.spheres) assert.ok(p.every(Number.isFinite) && Number.isFinite(r) && r>0,id);
+      for(const {points,alpha} of scene.lines) assert.ok(points.every(p=>p.every(Number.isFinite)) && alpha>=0 && alpha<=1,id);
+      for(const [,value] of scene.metrics) assert.doesNotMatch(String(value),/NaN|undefined|Infinity/,id);
+    }
+  }
+  await assert.rejects(loadPhenomenonModel('missing'),RangeError);
+});
+
+test('lunar eclipse classification depends on the two shadow radii', async () => {
+  const m=await loadPhenomenonModel('lunar-eclipse');
+  const defaults=setup(m);
+  const kinds=[['เต็มดวง',.15],['บางส่วน',1.09],['เงามัว',1.62],['พ้นเงา',2.1]];
+  for(const [kind,node] of kinds) assert.equal(m.build({...defaults,node},sample,A).metrics[0][1],kind);
+});
+
+test('March 2025 total lunar eclipse and Mercury transit match NASA GSFC to ~two minutes', () => {
+  // https://eclipse.gsfc.nasa.gov/LEplot/LEplot2001/LE2025Mar14T.pdf
+  const lunar=A.SearchLunarEclipse(date('2025-03-01T00:00:00Z'));
+  assert.equal(lunar.kind,'total');
+  near(+lunar.peak.date,+date('2025-03-14T06:58:00Z'),120000);
+  for(const [halfDuration,begin] of [[lunar.sd_penum,'03:57'],[lunar.sd_partial,'05:09'],[lunar.sd_total,'06:26']]){
+    near(+lunar.peak.date-halfDuration*60000,+date(`2025-03-14T${begin}:00Z`),120000);
+  }
+
+  // https://eclipse.gsfc.nasa.gov/transit/Transit2019MON_GSFC.html
+  const mercury=A.SearchTransit('Mercury',date('2019-01-01T00:00:00Z'));
+  near(+mercury.start.date,+date('2019-11-11T12:35:00Z'),120000);
+  near(+mercury.peak.date,+date('2019-11-11T15:20:00Z'),120000);
+  near(+mercury.finish.date,+date('2019-11-11T18:04:00Z'),120000);
+});
+
+test('the 22° path and Qibla direction agree with refraction and great-circle geometry', () => {
+  near(haloMinimum(1.31),21.84,.04);
+  const kaaba=[21.42250833,39.82616111];
+  const deduced=bearing(sample.lat,sample.lon,...kaaba);
+  near(deduced,286.86,.5);
+  const days=solarNoonAlignment(A,2026,...kaaba);
+  assert.equal(days.length,2);
+  assert.deepEqual(days.map(t=>t.date.toISOString().slice(5,10)),['05-28','07-15']);
+  for(const t of days) {
+    const overhead=horizontal(A,'Sun',t.date,...kaaba);
+    const fromThailand=horizontal(A,'Sun',t.date,sample.lat,sample.lon);
+    assert.ok(overhead.altitude>89.8 && fromThailand.altitude>0);
+    near(fromThailand.azimuth,deduced,.25);
+  }
+  assert.equal(solarNoonAlignment(A,2026,51.5,-.12).length,0);
+});
+
+test('a year of full moons occupies plausible distances and calendars filter in ICT', () => {
+  const moons=fullMoons(A,2026);
+  assert.ok(moons.length===12 || moons.length===13);
+  assert.ok(moons.every(({km})=>km>350000 && km<415000));
+  const all=calendarEvents(A,2026);
+  assert.ok(all.every((row,i)=>!i || +all[i-1].time.date<=+row.time.date));
+  for(const type of Object.keys(calendarTypes)) assert.ok(calendarEvents(A,2026,0,type).every(row=>row.id===type));
+  const march=calendarEvents(A,2025,3,'lunar-eclipse');
+  assert.equal(march.length,1);
+  assert.match(march[0].title,/เต็มดวง/);
+  assert.match(march[0].time.date.toISOString(),/^2025-03-14/);
+  assert.equal(calendarEvents(A,2019,11,'planetary-transit').length,1);
+  const july=calendarEvents(A,2026,7);
+  for(const event of july) assert.equal(new Date(+event.time.date+7*3600000).getUTCMonth(),6);
+});

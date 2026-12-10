@@ -1,6 +1,6 @@
 import * as T from '../vendor/three.module.min.js';
 
-export function createPhenomenaScene(host) {
+export function createPhenomenaScene(host, {center = [4.15, 0, 0], radius = 11, portraitScale = 18.5, onRender, pinch = false} = {}) {
   const renderer = new T.WebGLRenderer({antialias: true, alpha: true, powerPreference: 'low-power'});
   const gl = renderer.getContext();
   const rendererInfo = gl.getExtension('WEBGL_debug_renderer_info');
@@ -9,12 +9,13 @@ export function createPhenomenaScene(host) {
   renderer.outputColorSpace = T.SRGBColorSpace;
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(40, 1, .1, 90);
-  const focus = new T.Vector3(4.15, 0, 0);
+  const focus = new T.Vector3(...center);
   const lighting = new T.DirectionalLight(0xfff1d4, 2.1);
   lighting.position.set(10, 0, 0);
   scene.add(lighting, new T.AmbientLight(0xb7d1ed, .52));
   host.prepend(renderer.domElement);
   let yaw = -.22, pitch = .48, zoom = 1;
+  let defaultYaw = yaw, defaultPitch = pitch;
   let active;
   let frame = 0;
   let alive = true;
@@ -29,11 +30,11 @@ export function createPhenomenaScene(host) {
       const ratio = width / height;
       camera.aspect = ratio;
       camera.updateProjectionMatrix();
-      const distance = Math.max(11, 18.5 / ratio) * zoom;
+      const distance = Math.max(radius, portraitScale / ratio) * zoom;
       camera.position.set(
         focus.x + Math.sin(yaw) * Math.cos(pitch) * distance,
-        Math.sin(pitch) * distance,
-        Math.cos(yaw) * Math.cos(pitch) * distance,
+        focus.y + Math.sin(pitch) * distance,
+        focus.z + Math.cos(yaw) * Math.cos(pitch) * distance,
       );
       camera.lookAt(focus);
       if (canvasWidth !== width || canvasHeight !== height) {
@@ -42,6 +43,7 @@ export function createPhenomenaScene(host) {
         canvasHeight = height;
       }
       renderer.render(scene, camera);
+      onRender?.(camera);
     });
   }
 
@@ -62,6 +64,22 @@ export function createPhenomenaScene(host) {
     draw();
   }, {signal});
   host.addEventListener('lostpointercapture', () => { active = undefined; }, {signal});
+  if (pinch) {
+    let gap = 0;
+    const distance = touches => Math.hypot(touches[0].clientX-touches[1].clientX, touches[0].clientY-touches[1].clientY);
+    host.addEventListener('touchstart', event => {
+      if(event.touches.length===2) gap=distance(event.touches);
+    }, {signal, passive: true});
+    host.addEventListener('touchmove', event => {
+      if(event.touches.length!==2) return;
+      if(event.cancelable) event.preventDefault();
+      const next=distance(event.touches);
+      if(gap && next) changeZoom(gap/next);
+      gap=next;
+    }, {signal, passive: false});
+    host.addEventListener('touchend', () => {gap=0;}, {signal});
+    host.addEventListener('touchcancel', () => {gap=0;}, {signal});
+  }
   host.addEventListener('keydown', event => {
     const moves = {ArrowLeft: [-.14, 0], ArrowRight: [.14, 0], ArrowUp: [0, .14], ArrowDown: [0, -.14]};
     const move = moves[event.key];
@@ -76,10 +94,14 @@ export function createPhenomenaScene(host) {
     draw();
   }
   function reset() {
-    yaw = -.22;
-    pitch = .48;
+    yaw = defaultYaw;
+    pitch = defaultPitch;
     zoom = 1;
     draw();
+  }
+  function orient({yaw: nextYaw, pitch: nextPitch}) {
+    defaultYaw = nextYaw; defaultPitch = nextPitch;
+    reset();
   }
   function dispose() {
     alive = false;
@@ -95,5 +117,5 @@ export function createPhenomenaScene(host) {
     renderer.forceContextLoss();
     renderer.domElement.remove();
   }
-  return {T, scene, draw, changeZoom, reset, dispose, get alive() {return alive;}};
+  return {T, scene, lighting, canvas:renderer.domElement, draw, changeZoom, reset, orient, dispose, get alive() {return alive;}};
 }

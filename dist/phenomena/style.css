@@ -95,3 +95,71 @@
 }
 .phen-query label { flex: 1 1 11rem; min-width: 0; max-width: 100%; }
 .phen-query :is(select,input) { width: 100%; }
+.phen-lesson-section { margin-block: 1.75rem; }
+.phen-lesson-section > h4 { margin-bottom: .8rem; }
+.phen-lesson-section .reader-disclosure > p { margin: .6rem 0 1rem; }
+.phen-model-stage {
+  --phen-sky: 0;
+  position: relative;
+  width: 100%;
+  height: clamp(235px, 40vw, 420px);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #38485b;
+  border-radius: 9px;
+  background: radial-gradient(ellipse at 43% 35%, rgb(35 68 93 / var(--phen-sky)), transparent 76%), radial-gradient(ellipse at 60% 25%, #1a263b, #080f18 76%);
+  cursor: grab;
+  touch-action: pan-y;
+}
+.phen-model-stage:active { cursor: grabbing; }
+.phen-model-stage > canvas { display: block; width: 100%; height: 100%; }
+.phen-model-fallback { height: 100%; display: grid; place-items: center; }
+.phen-model-fallback svg { width: 100%; height: 100%; }
+.phen-lab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-block: .65rem; }
+.phen-general-lab .reader-action { min-height: 40px; }
+.phen-general-lab .reader-action:disabled { opacity: .48; }
+.phen-general-lab .reader-action:active { transform: translateY(2px); }
+.phen-general-lab :is(button,input,select):focus-visible, .phen-model-stage:focus-visible { outline: 2px solid #406556; outline-offset: 2px; }
+.phen-model-controls, .phen-model-metrics, .phen-model-graphs, .phen-time {
+  display: grid;
+  gap: .65rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+}
+.phen-model-controls, .phen-time, .phen-model-metrics { margin-block: 1rem; }
+.phen-time { min-inline-size: 0; border: 1px solid #c5d0c7; padding: .75rem; }
+.phen-time legend { padding-inline: .35rem; }
+.phen-model-controls label, .phen-time label { min-width: 0; display: grid; align-content: start; gap: .2rem; }
+.phen-model-controls :is(select,input), .phen-time :is(input,select) { width: 100%; min-width: 0; min-height: 35px; accent-color: #2a634f; }
+.phen-model-controls output { font-variant-numeric: tabular-nums; color: #295f4b; }
+.phen-model-metrics div { min-width: 0; padding: .6rem; border-top: 1px solid #c5d0c7; background-color: #edf3ee; }
+.phen-model-metrics dt { font-weight: 600; font-size: .87rem; }
+.phen-model-metrics dd { margin: .2rem 0 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.phen-model-graphs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.phen-graph { margin: 0; padding: .55rem; background: #f1f4ec; border-radius: 5px; }
+.phen-graph svg { display: block; width: 100%; }
+.phen-graph figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem; font-size: .84rem; }
+.phen-graph-axis, .phen-graph-series { fill: none; stroke: #8a9d91; }
+.phen-graph-series { stroke: #247156; stroke-width: 2; }
+.phen-model-legend { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .82rem; }
+.phen-event-tools :is(button,p) { margin: .35em .35em .35em 0; }
+.phen-lab-expanded .phen-model-stage { height: min(65dvh, 630px); }
+.phen-general-lab:fullscreen { background: #fffdfa; color: #172531; }
+.phen-general-lab:fullscreen .phen-model-stage { height: min(64dvh, 800px); }
+.phen-table-wrap { max-width: 100%; overflow-x: auto; }
+.phen-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.phen-table :is(th,td) { padding: .5rem; text-align: start; vertical-align: top; border-bottom: 1px solid #d3dcd5; }
+.phen-calendar-list li { padding: .65rem 0; border-bottom: 1px solid #d3dcd5; }
+.phen-calendar-list small { display: block; color: var(--reader-muted); }
+.phen-scene-labels { pointer-events: none; position: absolute; inset: 0; overflow: hidden; }
+.phen-scene-labels span {
+  position: absolute;
+  transform: translate(-50%, .35rem);
+  padding: .1rem .35rem;
+  color: #fff9e8;
+  background: #09121cda;
+  border-radius: .2rem;
+  line-height: 1.22;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: clamp(.63rem, 1.6vw, .84rem);
+}
