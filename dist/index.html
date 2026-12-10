@@ -928,6 +928,7 @@
   <link rel="stylesheet" href="learn.css">
   <link rel="stylesheet" href="experience.css">
   <link rel="stylesheet" href="home-motion.css">
+  <link rel="stylesheet" href="phenomena/style.css">
   <link rel="stylesheet" href="instruments.css">
 </head>
 <body>
@@ -966,6 +967,7 @@
             <a href="#observation">ภาพรวมการสังเกต</a><a href="#hilal">คาดการณ์จันทร์เสี้ยว</a><a href="#stellarium">ท้องฟ้าเวลานี้ใน Stellarium</a>
           </div>
         </details>
+        <a href="#phenomena" data-phenomena-nav>ปรากฏการณ์</a>
         <a href="#about">เกี่ยวกับ</a>
       </nav>
       <button id="open-navigation" class="menu-button" type="button" aria-haspopup="dialog" aria-controls="mobile-navigation" aria-expanded="false">
@@ -1184,6 +1186,7 @@
           <li><a href="https://commons.wikimedia.org/wiki/File:Ibn-al-shatir2.gif">Wikimedia Commons · แผนภาพดวงจันทร์ของอิบนุ อัช-ชาฏิร (สาธารณสมบัติ)</a></li>
       </ul></section>
       <section><h3>จักรวาล กลุ่มดาว และท้องฟ้าจำลอง</h3><ul>
+          <li><a href="https://www.stkc.go.th/sites/default/files/ebook/1689745362.pdf#page=6">สถาบันวิจัยดาราศาสตร์แห่งชาติ · คู่มือปรากฏการณ์ทางดาราศาสตร์ หน้า 4–9</a> · สุริยุปราคา</li>
           <li><a href="https://images.nasa.gov/details/PIA16873">ESA และ Planck Collaboration · แผนที่รังสีไมโครเวฟพื้นหลัง</a></li>
           <li><a href="https://science.nasa.gov/universe/overview/">NASA · ประวัติและการขยายตัวของเอกภพ</a> · <a href="https://science.nasa.gov/earth/facts/">การก่อตัวของโลก</a></li>
           <li><a href="https://openstax.org/books/astronomy-2e/pages/26-5-the-expanding-universe">OpenStax Astronomy 2e · การขยายตัวของเอกภพ</a> · <a href="https://ui.adsabs.harvard.edu/abs/1929PNAS...15..168H/abstract">Edwin Hubble · บทความ ค.ศ. 1929</a></li>
@@ -1280,8 +1283,20 @@
       hub.classList.remove('is-open');
     }
 
-    const sections = new Set(['cosmology', 'quran', 'history', 'sky-hadith', 'stars88', 'sphere', 'stellarium', 'instruments', 'hilal', 'qibla', 'prayer', 'hijri', 'apologetics', 'contact']);
+    const sections = new Set(['phenomena', 'cosmology', 'quran', 'history', 'sky-hadith', 'stars88', 'sphere', 'stellarium', 'instruments', 'hilal', 'qibla', 'prayer', 'hijri', 'apologetics', 'contact']);
     let previousFocus;
+    function modalRoute(key) {
+      if (sections.has(key)) return [key, ''];
+      const match = /^phenomena\/([a-z-]+)$/.exec(key || '');
+      return match ? ['phenomena', match[1]] : null;
+    }
+
+    function updatePhenomenaNav(active) {
+      for (const link of document.querySelectorAll('[data-phenomena-nav]')) {
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+    }
     function goBackFromMenu() {
       const readerBack = {
         '#history': '[data-scholar-back]',
@@ -1306,9 +1321,11 @@
 
     function closeModal(clearRoute = true) {
       closeCalculationWorksheet();
+      closePhenomenaReader(document.getElementById('modalBodyContent'));
+      updatePhenomenaNav(false);
       document.getElementById('stellariumFrame')?.remove();
       document.getElementById('instrument-3d-host')?.dispatchEvent(new Event('instrument-close'));
-      if (clearRoute && sections.has(location.hash.slice(1))) {
+      if (clearRoute && modalRoute(location.hash.slice(1))) {
         history.replaceState(null, '', location.pathname + location.search);
       }
       document.body.classList.remove('dialog-open');
@@ -2363,24 +2380,31 @@
     /* ====================================================================
        6. MODAL CONTENT RENDERERS (ALL 9 MODULES)
        ==================================================================== */
-    function openModal(sectionKey) {
+    function openModal(sectionKey, slug = '') {
       if (!sections.has(sectionKey)) return;
+      closePhenomenaReader(document.getElementById('modalBodyContent'));
+      updatePhenomenaNav(sectionKey === 'phenomena');
       closeCalculationWorksheet();
-      if (location.hash !== '#' + sectionKey) history.pushState({alfalakMenuEntry: true}, '', '#' + sectionKey);
+      const sectionHash = '#' + sectionKey + (slug ? '/' + slug : '');
+      if (location.hash !== sectionHash) history.pushState({alfalakMenuEntry: true}, '', sectionHash);
       if (!document.body.classList.contains('dialog-open')) previousFocus = document.activeElement;
       document.body.classList.add('dialog-open');
       closeStartHub(false);
       document.getElementById('cosmo3dCanvas')?.dispatchEvent(new Event('cosmology-close'));
 
       const overlay = document.getElementById('mainModalOverlay');
-      const reading = ['history', 'quran', 'sky-hadith', 'stars88', 'apologetics', 'cosmology', 'sphere', 'instruments', 'contact'].includes(sectionKey);
+      const reading = ['phenomena', 'history', 'quran', 'sky-hadith', 'stars88', 'apologetics', 'cosmology', 'sphere', 'instruments', 'contact'].includes(sectionKey);
       overlay.classList.toggle('library-overlay', reading);
       overlay.dataset.section = sectionKey;
       const badge = document.getElementById('modalBadge');
       const title = document.getElementById('modalTitle');
       const body = document.getElementById('modalBodyContent');
 
-      if (sectionKey === 'cosmology') {
+      if (sectionKey === 'phenomena') {
+        badge.textContent = 'ASTRONOMICAL PHENOMENA';
+        title.textContent = 'ปรากฏการณ์ทางดาราศาสตร์';
+        renderPhenomenaModal(body, slug);
+      } else if (sectionKey === 'cosmology') {
         badge.textContent = "COSMOLOGY & AL-QURAN";
         title.textContent = "การกำเนิดและวิวัฒนาการของจักรวาล";
         renderCosmologyDirectory(body);
@@ -3214,8 +3238,8 @@
       const key = location.hash.slice(1);
       if (key === 'menu') {
         openStartHub();
-      } else if (sections.has(key)) {
-        openModal(key);
+      } else if (modalRoute(key)) {
+        openModal(...modalRoute(key));
       } else {
         closeStartHub(false);
         closeModal(false);
@@ -3225,14 +3249,15 @@
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target.closest('a[href^="#"]');
       const key = link?.hash.slice(1);
-      if (!sections.has(key)) return;
+      const route = modalRoute(key);
+      if (!route) return;
       event.preventDefault();
-      openModal(key);
+      openModal(...route);
     });
     addEventListener('hashchange', syncRoute);
     addEventListener('DOMContentLoaded', syncRoute);
     document.addEventListener('keydown', event => {
-      if (document.querySelector('#calculationWorksheet[open]')) return;
+      if (document.querySelector('#calculationWorksheet[open], .phen-lightbox[open]')) return;
       const hub = document.querySelector('#startHubBackdrop.is-open');
       const modalOpen = document.body.classList.contains('dialog-open');
       if (event.key === 'Escape' && (hub || modalOpen)) {
@@ -3264,6 +3289,8 @@
   <script src="quran-reader.js?v=surah-names"></script>
   <script src="reading-directory.js"></script>
   <script src="cosmology-belief.js"></script>
+  <script src="phenomena/catalog.js"></script>
+  <script src="phenomena/reader.js"></script>
   <script src="learn.js?v=integrated-readers"></script>
   <script src="stellarium.js"></script>
   <script src="instrument-practice.js"></script>
