@@ -73,14 +73,19 @@ function attachInstrumentPractice(lab, context) {
     practice.querySelector('.ritual-mode-note').textContent = notices[data.mode];
     if (observation && observation.key !== data.key) {
       observation = null;
-      status.textContent = 'เปลี่ยนเครื่องมือ จังหวัด หรือวันที่แล้ว กรุณาบันทึกค่าใหม่';
+      status.textContent = 'เปลี่ยนเครื่องมือ พิกัด หรือวันที่แล้ว กรุณาบันทึกค่าใหม่';
     }
     asrButton.disabled = true;
-    result.replaceChildren();
-    if (!observation) return;
+    if (!observation) {
+      result.replaceChildren();
+      return;
+    }
     const fajr = practice.querySelector('#ritualFajr');
     const isha = practice.querySelector('#ritualIsha');
-    if (!fajr.value || !isha.value || !fajr.validity.valid || !isha.validity.valid) return;
+    if (!fajr.value || !isha.value || !fajr.validity.valid || !isha.validity.valid) {
+      result.replaceChildren();
+      return;
+    }
     const n = Number(practice.querySelector('#ritualAsr').value);
     const {latitude, altitude, north, minute} = observation;
     const declination = latitude + (north ? 1 : -1) * (90 - altitude);
@@ -93,7 +98,15 @@ function attachInstrumentPractice(lab, context) {
     result.innerHTML = `<p>ค่าที่บันทึก: h₀ = ${altitude.toFixed(1)}° · ดวงอาทิตย์อยู่ทาง${north ? 'เหนือ' : 'ใต้'} · เที่ยง ${at(0)}</p>
       <p>δ ≈ ${declination.toFixed(2)}° · เงาเที่ยง ${values.noonShadow.toFixed(3)} เท่า · เงาเป้าหมายอัศริ ${(values.noonShadow + n).toFixed(3)} เท่า · มุมเงยอัศริ ${values.asrAltitude.toFixed(2)}°</p>
       <p>เงาแท่งตั้งฉากขณะนี้: ${current === null ? '— ดวงอาทิตย์อยู่ใต้ขอบฟ้า' : current.toFixed(3) + ' เท่าของความสูงแท่ง'}</p>
-      <dl class="instrument-readings">${events.map(([title, offset]) => `<div><dt>${title}</dt><dd>${at(offset)}</dd></div>`).join('')}</dl>`;
+      <dl class="instrument-readings">${events.map(([title, offset]) => `<div><dt>${title}</dt><dd>${at(offset)}</dd></div>`).join('')}</dl>
+      ${calculationSteps('instrumentWorking', [
+        ['อ่านเที่ยงสุริยคติ', `φ = ${calculationNumber(latitude)}° และ h₀ = ${calculationNumber(altitude, 2)}° ได้ z = 90° − h₀ = ${calculationNumber(90 - altitude, 2)}° ดวงอาทิตย์อยู่ทาง${north ? 'เหนือ' : 'ใต้'} จึงใช้ δ = φ ${north ? '+' : '−'} z = ${calculationNumber(declination, 2)}° เที่ยงที่บันทึกคือ ${at(0)}`],
+        ['คำนวณเงาและอัศริ', `เงาเที่ยงต่อความสูงแท่ง = tan z = ${calculationNumber(values.noonShadow)} เพิ่ม ${n} เท่าเป็น ${calculationNumber(values.noonShadow + n)} ได้มุมอัศริ h = arctan(1 / ${calculationNumber(values.noonShadow + n)}) = ${calculationNumber(values.asrAltitude, 2)}°`],
+        ...events.map(([title, offset], i) => {
+          const h = [-Number(fajr.value), altitude, values.asrAltitude, -.833, -Number(isha.value)][i];
+          return [title, `ใช้ h = ${calculationNumber(h, 3)}° ใน cos H = (sin h − sin φ sin δ) / (cos φ cos δ) มุมชั่วโมงพร้อมเครื่องหมาย = ${calculationNumber(offset * 15, 3)}° จึงต่างจากเที่ยง ${calculationNumber(offset * 60, 2)} นาที ได้ <strong>${at(offset)}</strong>`];
+        }),
+      ], 'แบบฝึกใช้ค่ามุมที่บันทึกและถือเดคลิเนชันคงที่ ตามหลักสามเหลี่ยมทรงกลมในหนังสืออัลฟาลัก')}`;
   }
 
   practice.querySelector('[data-ritual=noon]').addEventListener('click', () => {

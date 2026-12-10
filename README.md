@@ -62,3 +62,10 @@ python -m http.server 8000 --directory dist
 ภาพเนบิวลาใช้ CSS Scroll-driven Animations บนจอกว้างที่ใช้งานด้วยเมาส์หรือแทร็กแพด หากเบราว์เซอร์รองรับ ส่วนจอสัมผัสและอุปกรณ์ที่รายงานทรัพยากรต่ำใช้ภาพนิ่ง
 
 ต้นแบบการเคลื่อนที่ของอนุภาค [Particle Title โดย @yingwuyi6l6 บน 21st.dev](https://news.21st.dev/@yingwuyi6l6/components/particle-title) ระบุสิทธิ์ MIT
+
+
+### แหล่งพิกัดอำเภอและเขต
+
+ไฟล์ `dist/thai-district-points.js` เก็บจุดอ้างอิง ADM2 จำนวน 928 อำเภอและเขตจาก [Thailand Common Operational Datasets · OCHA/HDX](https://data.humdata.org/dataset/cod-ab-tha) ภายใต้ [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/) โหลดจากไฟล์ภายในเว็บโดยตรง พิกัดใช้แทนพื้นที่เพื่อคำนวณเบื้องต้น ผู้ใช้ใส่พิกัดจริงเองได้ในเครื่องคำนวณที่รองรับ
+
+หากอัปเดตชุดข้อมูล ให้แตกไฟล์ GeoJSON ของ HDX แล้วรัน `python scripts/build-thai-districts.py /path/to/tha_adminpoints.geojson` จากโฟลเดอร์โครงการ สคริปต์ตรวจจำนวนจังหวัด อำเภอ และเขตก่อนเขียนไฟล์ที่เว็บใช้

@@ -45,15 +45,6 @@ const learningActivities = {
       }
     }
   },
-  cosmology: {
-    title: 'ย้อนดูจักรวาลทีละช่วงเวลา',
-    intro: 'เลือกช่วงเวลา ดูภาพจำลอง แล้วสังเกตว่าแสงและสภาพของสสารเปลี่ยนไปอย่างไร',
-    render(section) {
-      section.insertAdjacentHTML('beforeend', `<button type="button" class="learn-secondary" data-run-cosmo>เริ่มสำรวจแบบจำลอง</button>`);
-      section.querySelector('[data-run-cosmo]').addEventListener('click', () => revealLearningTarget(document.getElementById('cosmoStageSelect')));
-
-    }
-  },
   sphere: {
     title: 'ท้องฟ้าเวลา 1 ทุ่มกับ 4 ทุ่มต่างกันแค่ไหน?',
     intro: 'กดสลับเวลาด้านล่าง แล้วดูว่าวัตถุใดขยับไปทางทิศตะวันตกหรือหายใต้ขอบฟ้าในพิกัดที่เลือก',

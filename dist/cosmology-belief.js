@@ -16,6 +16,8 @@ const COSMOLOGY_BELIEF_READINGS = [
     idea: 'ไอน์สไตน์เลือกแบบจำลองเอกภพสถิตใน ค.ศ. 1917 ฟรีดมันน์แสดงใน ค.ศ. 1922 ว่าสมการสัมพัทธภาพทั่วไปมีคำตอบที่ขนาดเอกภพเปลี่ยนได้ เลอแม็ทร์นำการขยายตัวมาอธิบายข้อมูลการถอยห่างของกาแล็กซีใน ค.ศ. 1927',
     evidence: 'สมการให้ทางเลือกหลายแบบ ข้อมูลระยะทางและสเปกตรัมของกาแล็กซีจึงมีบทบาทสำคัญ การเลือกแบบจำลองขยายตัวยังคงใช้สัมพัทธภาพทั่วไปเป็นพื้นฐาน',
     connection: 'เอกสารแปลอัสมาอฺฟิลกุรอานอ่านคำว่า ละมูสิอูน ใน 51:47 เชื่อมกับการขยายตัว การอ่านนี้เป็นมุมของผู้เขียน ส่วนความหมายไทยในอายัตด้านล่างมาจากฉบับศูนย์กษัตริย์ฟะฮัด',
+    challenge: 'ถ้าไอน์สไตน์เสนอเอกภพสถิต ทฤษฎีของเขาย่อมขัดกับการขยายตัว',
+    response: 'เอกภพสถิตเป็นแบบจำลองหนึ่งจากสมการเดียวกับที่ฟรีดมันน์และเลอแม็ทร์ใช้ศึกษาการขยายตัว ข้อมูลกาแล็กซีหักล้างการใช้แบบสถิตอธิบายเอกภพที่สังเกตได้ ส่วน 51:47 เป็นตัวบทที่หนังสือนำมาอ่านควบคู่กับผลนั้น',
     excerpt: ['“Increasing Radius”', 'ข้อความในชื่อบทความฉบับภาษาอังกฤษของเลอแม็ทร์ ค.ศ. 1931'],
     pages: '13–14, 16–18',
     sources: [
@@ -34,6 +36,8 @@ const COSMOLOGY_BELIEF_READINGS = [
     idea: 'แบบจำลองบิกแบงร้อนอธิบายว่าเอกภพเคยร้อนและหนาแน่น แล้วขยายตัวและเย็นลง หลักฐานหลายสายสนับสนุนภาพนี้ เช่น แสงไมโครเวฟพื้นหลังและสัดส่วนธาตุเบา',
     evidence: 'เมื่อย้อนสมการแบบคลาสสิกถึงภาวะเอกฐาน การคำนวณมาถึงขอบเขตของทฤษฎี คำถามว่าสภาวะเริ่มแรกมีที่มาอย่างไรยังต้องอาศัยทฤษฎีและหลักฐานเพิ่ม ส่วนคำถามเรื่องเหตุแห่งการดำรงอยู่เป็นอีกประเด็นในการอภิปรายทางปรัชญา',
     connection: '21:30 กล่าวถึงฟ้ากับแผ่นดินที่เคยรวมแล้วแยก และยังกล่าวถึงน้ำกับสิ่งมีชีวิต หนังสืออ่านช่วงแรกเชื่อมกับภาพเอกภพยุคต้น ขณะที่ 18:51 กล่าวถึงการที่ผู้ถูกกล่าวถึงในอายัตมิได้เป็นพยานในการสร้าง',
+    challenge: 'บิกแบงแสดงว่าสสารระเบิดออกจากจุดกลางในอวกาศว่าง',
+    response: 'แบบจำลองอธิบายระยะระหว่างตำแหน่งที่เพิ่มขึ้นทั่วเอกภพ 21:30 ใช้ภาพของการรวมติดและแยกออก ขณะที่การคำนวณการขยายตัวและหลักฐานรังสีพื้นหลังให้รายละเอียดอีกระดับ',
     pages: '1–2, 14–16',
     sources: [['https://science.nasa.gov/universe/overview/', 'NASA · หลักฐานจากเอกภพยุคต้น'], ['https://plato.stanford.edu/entries/cosmology/', 'Stanford Encyclopedia of Philosophy · ขอบเขตของจักรวาลวิทยา']],
   },
@@ -59,6 +63,8 @@ const COSMOLOGY_BELIEF_READINGS = [
     idea: 'ใน ค.ศ. 1965 เพนเซียสและวิลสันรายงานสัญญาณไมโครเวฟส่วนเกินที่ไม่หายไปตามทิศหรือฤดูกาลภายในขีดจำกัดการวัด ผลนี้สอดคล้องกับการตีความว่าเป็นรังสีหลงเหลือจากเอกภพร้อนในยุคแรก',
     evidence: 'ภารกิจ Planck วัดรายละเอียดความต่างของอุณหภูมิบนแผนที่ท้องฟ้า รังสีนี้มาจากยุคราว 380,000 ปีหลังบิกแบง เมื่ออะตอมเริ่มก่อตัวและแสงเดินทางได้ไกลขึ้น',
     connection: 'หนังสืออ่านคำว่า ดุคอน หรือควันใน 41:11 เทียบกับภาพสสารยุคต้น ส่วนแสงไมโครเวฟเป็นรังสีที่ตรวจวัดได้ และ 41:12 กล่าวถึงการกำหนดชั้นฟ้าทั้งเจ็ดตามตัวบท',
+    challenge: 'สัญญาณที่เสาอากาศวัดได้อาจเป็นความผิดพลาดของเครื่องมือทั้งหมด',
+    response: 'การทำซ้ำด้วยภารกิจอิสระอย่าง COBE, WMAP และ Planck ให้แผนที่และลักษณะของรังสีพื้นหลังสอดคล้องกัน สิ่งนี้เพิ่มน้ำหนักให้คำอธิบายทางดาราศาสตร์ ส่วนการเทียบคำว่าดุคอนกับสสารยุคต้นมาจากมุมอ่านของหนังสือ',
     excerpt: ['“a value about 3.5° K higher than expected”', 'Penzias และ Wilson · บทคัดย่อ ค.ศ. 1965'],
     pages: '14–15',
     sources: [['https://articles.adsabs.harvard.edu/pdf/1965ApJ...142..419P', 'Penzias & Wilson · รายงานต้นฉบับ'], ['https://www.esa.int/articles/about-us/directorates/science/planck/planck-and-the-cosmic-microwave-background', 'ESA Planck · แสงไมโครเวฟพื้นหลัง']],
@@ -73,6 +79,8 @@ const COSMOLOGY_BELIEF_READINGS = [
     idea: 'สไลเฟอร์วัดการเลื่อนของเส้นสเปกตรัม เลอแม็ทร์เชื่อมข้อมูลกับแบบจำลองขยายตัว และฮับเบิลรายงานความสัมพันธ์ระหว่างระยะทางกับอัตราถอยห่างใน ค.ศ. 1929',
     evidence: 'สำหรับกาแล็กซีในกระแสการขยายตัวที่มีเรดชิฟต์ต่ำ ใช้ความสัมพันธ์โดยประมาณ v ≈ H₀d ได้ ที่ระยะ 100 เมกะพาร์เซกและ H₀ เท่ากับ 70 กม./วินาที/เมกะพาร์เซก จะได้ราว 7,000 กม./วินาที กาแล็กซีใกล้บางแห่ง เช่น แอนดรอเมดา อาจเคลื่อนเข้าหาเราเพราะแรงโน้มถ่วงเฉพาะที่',
     connection: 'อัสมาอฺฟิลกุรอานมองถ้อยคำเรื่องการทำให้ฟ้ากว้างออกใน 51:47 ว่าสอดคล้องกับภาพเอกภพขยายตัว ส่วนตัวเลขในกฎมาจากการวัดระยะและสเปกตรัม',
+    challenge: 'ถ้าแอนดรอเมดาเข้าใกล้เรา การขยายตัวของเอกภพคงไม่จริง',
+    response: 'ความเร็วเฉพาะที่จากแรงโน้มถ่วงทำให้กาแล็กซีใกล้เคลื่อนสวนแนวโน้มได้ กฎฮับเบิล–เลอแม็ทร์อธิบายแนวโน้มในสเกลใหญ่ การอ่าน 51:47 คู่กับกฎนี้จึงพูดถึงภาพรวม',
     pages: '16–18',
     sources: [['https://openstax.org/books/astronomy-2e/pages/26-5-the-expanding-universe', 'OpenStax · หลักฐานและกฎการขยายตัว'], ['https://ui.adsabs.harvard.edu/abs/1929PNAS...15..168H/abstract', 'Hubble · บทความ ค.ศ. 1929']],
   },
@@ -134,6 +142,8 @@ const COSMOLOGY_BELIEF_READINGS = [
     idea: 'ใน ค.ศ. 1998 รีสส์และคณะพบว่าซูเปอร์โนวาประเภท Ia ที่เรดชิฟต์สูงอยู่ไกลกว่าค่าที่คาดในแบบจำลองเปรียบเทียบที่ไม่มีค่าคงที่จักรวาล ผลการวัดสนับสนุนการขยายตัวแบบเร่ง',
     evidence: 'ถ้าพลังงานมืดมีสมบัติคงที่ตามแบบจำลองมาตรฐาน เอกภพจะขยายและเย็นลงต่อไป ส่วนการหดกลับต้องอาศัยเงื่อนไขอื่นที่ทำให้การขยายหยุดและกลับทิศ',
     connection: 'หนังสือใช้การหดกลับเป็นภาพเปรียบเทียบกับการม้วนฟ้า ส่วน 21:104 เน้นคำสัญญาเรื่องการสร้างอีกครั้ง การอ่านคู่กันจึงต้องเห็นทั้งเหตุการณ์ตามตัวบทและเงื่อนไขของแบบจำลอง',
+    challenge: 'เมื่ออายัตกล่าวถึงการม้วนฟ้า วิทยาศาสตร์ย่อมยืนยันว่า Big Crunch จะเกิดขึ้น',
+    response: 'ข้อสรุปทางฟิสิกส์ขึ้นกับสมมติฐานและข้อมูลอนาคต หลักฐานปัจจุบันชี้การเร่งขยาย ส่วน 21:104 กล่าวถึงพระสัญญาเรื่องการสร้างอีกครั้ง หนังสือเป็นแหล่งของการเปรียบเทียบสองภาพนี้',
     excerpt: ['“a current acceleration of the expansion”', 'Riess และคณะ · บทคัดย่อ ค.ศ. 1998'],
     pages: '14–16',
     sources: [['https://arxiv.org/abs/astro-ph/9805201', 'Riess et al. · บทความ ค.ศ. 1998'], ['https://science.nasa.gov/universe/overview/', 'NASA · อนาคตของเอกภพ']],
@@ -163,6 +173,20 @@ const COSMOLOGY_BELIEF_READINGS = [
     pages: '14–16',
     sources: [['https://plato.stanford.edu/entries/cosmology/', 'Stanford Encyclopedia of Philosophy · ขอบเขตการอธิบายทางจักรวาลวิทยา']],
   },
+  {
+    category: 'sky',
+    title: 'ดาวพุธหักล้างกฎแรงโน้มถ่วงของนิวตันทั้งหมดหรือ?',
+    people: 'ไอแซก นิวตัน · อัลเบิร์ต ไอน์สไตน์',
+    keywords: 'Newton Einstein Mercury ดาวพุธ แรงโน้มถ่วง สัมพัทธภาพทั่วไป perihelion',
+    teaser: 'การเลื่อนที่เหลือประมาณ 43 พิลิปดาต่อศตวรรษ เปลี่ยนวิธีอธิบายแรงโน้มถ่วง',
+    verses: [['21:33', 'อัล-อัมบิยาอ์']],
+    idea: 'นิวตันใช้ F = Gm₁m₂/r² อธิบายแรงแบบผกผันกำลังสองของระยะ ส่วนสัมพัทธภาพทั่วไปอธิบายการเคลื่อนอิสระด้วยเรขาคณิตของปริภูมิ-เวลา',
+    evidence: 'เมื่อรวมอิทธิพลจากดาวเคราะห์อื่นแล้ว การเลื่อนของจุดใกล้ดวงอาทิตย์ที่สุดของดาวพุธยังเหลือประมาณ 43 พิลิปดาต่อศตวรรษ สัมพัทธภาพทั่วไปอธิบายส่วนที่เหลือนี้ได้',
+    challenge: 'ถ้าแบบจำลองใหม่ให้ผลดีกว่า กฎเก่าก็ใช้คำนวณไม่ได้อีก',
+    response: 'ในสนามโน้มถ่วงอ่อนและที่ความเร็วต่ำกว่าความเร็วแสงมาก กฎนิวตันยังเป็นค่าประมาณที่ใช้งานได้ดี ดังกรณีวงโคจรหลายกรณีในระบบสุริยะ',
+    connection: 'อัล-อัมบิยาอ์กล่าวถึงการเคลื่อนในวงโคจร กรณีดาวพุธช่วยให้เห็นขั้นตอนที่นักดาราศาสตร์ใช้เปลี่ยนคำอธิบายทั่วไปเป็นแบบจำลองที่ทดสอบด้วยตำแหน่งจริงได้',
+    sources: [['https://openstax.org/books/astronomy-2e/pages/24-3-tests-of-general-relativity', 'OpenStax · ดาวพุธและการทดสอบสัมพัทธภาพทั่วไป']],
+  },
 ];
 
 function renderCosmologyBelief(container) {
@@ -181,28 +205,13 @@ function renderCosmologyBelief(container) {
         </select></label>
       </div>
       <p class="reader-meta" role="status" id="beliefCount"></p>
-      <div class="essay-index belief-readings">
-        ${COSMOLOGY_BELIEF_READINGS.map(item => `
-          <details class="reader-disclosure">
-            <summary>
-              <span class="belief-reading-label">
-                <strong>${item.title}</strong>
-                <span class="reader-meta">${item.people} · ${item.verses.map(([ref]) => ref).join(', ')}</span>
-                <span>${item.teaser}</span>
-              </span>
-            </summary>
-            <article class="reader-prose reader-entry">
-              <h4>แนวคิดและที่มา</h4>
-              <p>${item.idea}</p>
-              ${item.excerpt ? `<figure class="belief-excerpt"><blockquote lang="en">${item.excerpt[0]}</blockquote><figcaption class="reader-meta">${item.excerpt[1]}</figcaption></figure>` : ''}
-              <h4>หลักฐานและขอบเขต</h4>
-              <p>${item.evidence}</p>
-              <h4>อ่านควบคู่กับอัลกุรอาน</h4>
-              <p>${item.connection}</p>
-              ${renderCosmologyVerses(item.verses)}
-              <p class="reader-meta">${item.pages ? `เอกสารแปลอัสมาอฺฟิลกุรอาน บทที่ 4 ส่วนที่ 1 หน้า PDF ${item.pages} · ` : ''}${cosmologySourceLinks(item.sources)}</p>
-            </article>
-          </details>`).join('')}
+      <div class="scholar-directory belief-readings">
+        ${COSMOLOGY_BELIEF_READINGS.map((item, index) => `
+          <button type="button" class="scholar-choice" data-open-reading="${index}">
+            <strong>${item.title}</strong>
+            <span class="reader-meta">${item.people} · ${item.verses.map(([ref]) => ref).join(', ')}</span>
+            <span>${item.teaser}</span>
+          </button>`).join('')}
       </div>
       <p><a href="#cosmology">สำรวจแบบจำลองสามมิติและบทอ่านจักรวาลวิทยา</a></p>
     </section>`;
@@ -219,13 +228,13 @@ function renderCosmologyBelief(container) {
       .replace(/\s*:\s*/g, ':');
   }
 
-  const articles = Array.from(container.querySelectorAll('.belief-readings > details'), (node, index) => {
+  const articles = Array.from(container.querySelectorAll('.belief-readings > button'), (node, index) => {
     const item = COSMOLOGY_BELIEF_READINGS[index];
     return {
       node,
       category: item.category,
       refs: item.verses.map(([ref]) => ref),
-      text: normalize(`${node.textContent} ${item.keywords} ${item.verses.map(([ref]) => surahNames(ref).join(' ')).join(' ')}`),
+      text: normalize(`${node.textContent} ${item.idea} ${item.evidence} ${item.connection} ${item.keywords} ${item.verses.map(([ref]) => surahNames(ref).join(' ')).join(' ')}`),
     };
   });
   function filter() {
@@ -244,4 +253,30 @@ function renderCosmologyBelief(container) {
   search.addEventListener('input', filter);
   categories.addEventListener('change', filter);
   filter();
+
+  const images = {
+    3: ['cosmology-planck.webp', 'แผนที่รังสีไมโครเวฟพื้นหลังจากข้อมูลดาวเทียม Planck สีแสดงความต่างของอุณหภูมิ · ESA และ Planck Collaboration'],
+    10: ['sky-survey/m1.webp', 'เนบิวลาปู ซากซูเปอร์โนวาของดาวมวลมาก · Digitized Sky Survey 2 (CDS / STScI) ใช้เทียบกับชะตาของดาวคล้ายดวงอาทิตย์'],
+    5: ['webb-deep-field.webp', 'ภาพสนามลึกจริงของกระจุกกาแล็กซี SMACS 0723 · NASA, ESA, CSA, STScI'],
+  };
+  bindReadingDirectory(container, index => {
+    const item = COSMOLOGY_BELIEF_READINGS[index];
+    const photo = images[index];
+    return `<article class="reader-prose reader-section">
+      <h3 tabindex="-1">${item.title}</h3>
+      <p class="reader-meta">${item.people}</p>
+      <p>${item.teaser}</p>
+      <h4>แนวคิดและที่มา</h4>
+      <p>${item.idea}</p>
+      ${item.excerpt ? `<figure class="belief-excerpt"><blockquote lang="en">${item.excerpt[0]}</blockquote><figcaption class="reader-meta">${item.excerpt[1]}</figcaption></figure>` : ''}
+      <h4>ทดสอบข้ออ้างกับหลักฐาน</h4>
+      <p>${item.evidence}</p>
+      ${item.challenge ? `<p><strong>ข้ออ้างที่มักได้ยิน</strong> ${item.challenge}</p><p><strong>คำตอบเมื่ออ่านทั้งหลักฐานและอายัต</strong> ${item.response}</p>` : ''}
+      ${photo ? renderCosmologyPhoto(...photo) : ''}
+      <h4>อ่านควบคู่กับอัลกุรอาน</h4>
+      <p>${item.connection}</p>
+      ${renderCosmologyVerses(item.verses)}
+      <p class="reader-meta">${item.pages ? `เอกสารแปลอัสมาอฺฟิลกุรอาน บทที่ 4 ส่วนที่ 1 หน้า PDF ${item.pages} · ` : ''}${cosmologySourceLinks(item.sources)}</p>
+    </article>`;
+  });
 }

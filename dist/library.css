@@ -198,3 +198,8 @@
 .belief-readings .reader-disclosure[hidden] { display: none; }
 .belief-excerpt { margin: 1em 0; padding: .65em .9em; background: #f2f0e9; }
 .belief-excerpt blockquote { margin: 0 0 .25em; font-style: italic; }
+.belief-readings [hidden] { display: none; }
+.cosmology-inline-photo { margin: 1.2rem 0; }
+.cosmology-inline-photo img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.cosmology-inline-photo figcaption { margin-top: .35rem; }
+.cosmology-lab [hidden] { display: none !important; }

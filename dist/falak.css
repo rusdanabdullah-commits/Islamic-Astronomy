@@ -110,3 +110,9 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 html { height: auto; min-height: 100%; overflow-x: clip; overflow-y: auto; }
 body { height: auto; min-height: 100vh; overflow-x: clip; overflow-y: visible; }
 html:has(body.dialog-open) { overflow: hidden; }
+
+.calculation-working { margin: 1rem 0; padding: 0 .8rem; border-block: 1px solid currentColor; }
+.calculation-working ol { padding-inline-start: 1.35rem; }
+.calculation-working li { margin-block: .8rem; overflow-wrap: anywhere; }
+.calculation-working li p { margin: .25rem 0 0; line-height: 1.7; }
+.calculation-note { margin: .9rem 0; font-size: .875rem; }

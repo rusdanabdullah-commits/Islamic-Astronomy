@@ -1184,6 +1184,7 @@
           <li><a href="https://commons.wikimedia.org/wiki/File:Ibn-al-shatir2.gif">Wikimedia Commons · แผนภาพดวงจันทร์ของอิบนุ อัช-ชาฏิร (สาธารณสมบัติ)</a></li>
       </ul></section>
       <section><h3>จักรวาล กลุ่มดาว และท้องฟ้าจำลอง</h3><ul>
+          <li><a href="https://images.nasa.gov/details/PIA16873">ESA และ Planck Collaboration · แผนที่รังสีไมโครเวฟพื้นหลัง</a></li>
           <li><a href="https://science.nasa.gov/universe/overview/">NASA · ประวัติและการขยายตัวของเอกภพ</a> · <a href="https://science.nasa.gov/earth/facts/">การก่อตัวของโลก</a></li>
           <li><a href="https://openstax.org/books/astronomy-2e/pages/26-5-the-expanding-universe">OpenStax Astronomy 2e · การขยายตัวของเอกภพ</a> · <a href="https://ui.adsabs.harvard.edu/abs/1929PNAS...15..168H/abstract">Edwin Hubble · บทความ ค.ศ. 1929</a></li>
           <li><a href="https://openstax.org/books/astronomy-2e/pages/24-2-spacetime-and-gravity">OpenStax · ปริภูมิ-เวลาและแรงโน้มถ่วง</a> · <a href="https://openstax.org/books/astronomy-2e/pages/24-3-tests-of-general-relativity">การทดสอบสัมพัทธภาพทั่วไป</a> · <a href="https://openstax.org/books/astronomy-2e/pages/29-1-the-age-of-the-universe">แบบจำลองเอกภพสถิตและอายุเอกภพ</a> · <a href="https://doi.org/10.1007/BF01332580">Alexander Friedmann · บทความ ค.ศ. 1922</a></li>
@@ -1209,6 +1210,7 @@
           <li><a href="https://stellarium.com/sky/">Stellarium Web · ท้องฟ้าจำลอง</a></li>
       </ul></section>
       <section><h3>วิธีคำนวณและข้อมูลปฏิทิน</h3><ul>
+          <li><a href="https://data.humdata.org/dataset/cod-ab-tha">OCHA / HDX · Thailand COD-AB</a> · จุดอ้างอิง ADM2 จำนวน 928 อำเภอและเขต · <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a></li>
           <li>ไฟล์แนบ การคำนวณหาทิศกิบลัต.xlsx และ สมการเวลาและเดคลิเนชัน.xlsx · ใช้เปรียบเทียบผลคำนวณ</li>
           <li><a href="https://praytimes.org/calculation">PrayTimes · มุมและวิธีคำนวณเวลาละหมาด</a></li>
           <li><a href="https://github.com/cosinekitty/astronomy">Astronomy Engine · ข้อมูลตำแหน่งและเวลาเหตุการณ์ดาราศาสตร์สำหรับการคำนวณของเว็บ</a></li>
@@ -1251,7 +1253,9 @@
   </div>
 
   <script src="astronomy.browser.min.js"></script>
+  <script src="thai-district-points.js"></script>
   <script src="observing.js"></script>
+  <script src="calculation-methods.js"></script>
   <script src="hilal-map.js"></script>
   <script src="hijri.js"></script>
   <script>
@@ -1281,7 +1285,9 @@
     function goBackFromMenu() {
       const readerBack = {
         '#history': '[data-scholar-back]',
-        '#sky-hadith': '[data-sky-back]'
+        '#sky-hadith': '[data-sky-back]',
+        '#cosmology': '[data-reading-back]',
+        '#apologetics': '[data-reading-back]'
       }[location.hash];
       const backButton = readerBack && document.getElementById('modalBodyContent').querySelector(readerBack);
       if (backButton) {
@@ -2200,7 +2206,7 @@
       const geocentricLat = Math.atan(ratioSq * Math.tan(lat * DEG)) * RAD;
 
       return {
-        makkahLat, makkahLon, dLon, b, c, a_deg,
+        makkahLat, makkahLon, dLon, b, c, a_deg, cosA_side, x, y,
         azimuth, westFromNorth, arcMin, distKm, geocentricLat
       };
     }
@@ -2305,6 +2311,7 @@
         imsak,
         fajr,
         sunrise,
+        sunset,
         dhuhr,
         asr,
         maghrib,
@@ -2331,9 +2338,11 @@
 
     function gregorianToHijri(y, m, d) {
       const jd = Date.UTC(y, m - 1, d) / 86400000 + 2440588;
-      let l = jd - 1948440 + 10632;
+      const offset = jd - 1948440 + 10632;
+      let l = offset;
       let n = Math.floor((l - 1) / 10631);
       l = l - 10631 * n + 354;
+      const cycleDay = l;
       let j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) +
               (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
       l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) -
@@ -2346,7 +2355,7 @@
         hd, hm, hy,
         monthName: HIJRI_MONTHS[hm - 1] || "",
         weekday: GREG_WEEKDAYS[dtObj.getDay()],
-        jd
+        jd, offset, n, j, cycleDay, monthDayCounter: l
       };
     }
 
@@ -2372,7 +2381,7 @@
       if (sectionKey === 'cosmology') {
         badge.textContent = "COSMOLOGY & AL-QURAN";
         title.textContent = "การกำเนิดและวิวัฒนาการของจักรวาล";
-        renderCosmologyModal(body);
+        renderCosmologyDirectory(body);
       } else if (sectionKey === 'quran') {
         badge.textContent = "السماء في القرآن الكريم";
         title.textContent = "ฟากฟ้าในอัลกุรอาน";
@@ -2432,19 +2441,6 @@
       overlay.classList.add('is-open');
       body.scrollTop = 0;
       overlay.querySelector('.modal-sheet').focus({preventScroll: true});
-    }
-
-    function renderCosmologyModal(container) {
-      container.innerHTML = `
-        ${renderCosmologySimulation()}
-        ${renderCosmologyQuran()}
-        <section class="reader-prose reader-section">
-          <h3>สำรวจต่อเรื่องดาวฤกษ์</h3>
-          <p>มวลมีผลต่อเส้นทางวิวัฒนาการของดาวฤกษ์ ดาวคล้ายดวงอาทิตย์จะเหลือดาวแคระขาว ส่วนดาวมวลสูงบางดวงอาจทิ้งดาวนิวตรอนหรือหลุมดำไว้หลังซูเปอร์โนวา</p>
-          <a href="https://science.nasa.gov/universe/stars/">NASA · วัฏจักรของดาวฤกษ์</a>
-        </section>
-      `;
-      initCosmologySimulation(container);
     }
 
     function renderHistoryModal(container) {
@@ -2793,15 +2789,7 @@
             </div>
           </div>
 
-          <div class="quran-box" style="margin-bottom:0;">
-            <h4 style="color:var(--peach);margin-bottom:6px;">ขั้นตอนการคำนวณด้วยสามเหลี่ยมทรงกลม</h4>
-            <p style="font-size:13px;line-height:1.7;color:#ddd;">
-              1. พิกัดกะอ์บะฮ์ นครมักกะฮ์: φ_M = 21.4225° N, λ_M = 39.8262° E<br/>
-              2. ผลต่างลองจิจูด A = ${prov.lon.toFixed(4)}° - 39.8262° = <strong>${q.dLon.toFixed(4)}°</strong><br/>
-              3. โคละติจูดผู้สังเกต b = 90° - ${prov.lat.toFixed(4)}° = <strong>${q.b.toFixed(4)}°</strong> และโคละติจูดมักกะฮ์ c = 90° - 21.4225° = <strong>${q.c.toFixed(4)}°</strong><br/>
-              4. จากกฎของโคไซน์ <code>cos(a) = cos(b)cos(c) + sin(b)sin(c)cos(A)</code> ได้ระยะเชิงมุม <strong>a = ${q.a_deg.toFixed(4)}°</strong> คิดเป็นระยะทาง ${q.a_deg.toFixed(2)} × 60 × 1.85325 = <strong>${Math.round(q.distKm).toLocaleString()} กิโลเมตร</strong>
-            </p>
-          </div>
+          ${qiblaWorking(prov, q)}
         </div>
 
         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);border-radius:20px;padding:20px;border:1px solid rgba(255,255,255,0.12);">
@@ -2819,7 +2807,7 @@
             </g>
             <circle cx="120" cy="120" r="6" fill="#fff"/>
           </svg>
-          <div style="margin-top:10px;font-weight:600;color:var(--peach);">เข็มทิศกิบลัตจังหวัด${prov.name.split(' ')[0]} (${q.azimuth.toFixed(1)}°)</div>
+          <div style="margin-top:10px;font-weight:600;color:var(--peach);">เข็มทิศกิบลัต · ${prov.name} (${q.azimuth.toFixed(1)}°)</div>
         </div>
       `;
     }
@@ -3012,13 +3000,14 @@
         </div>
 
         <div class="quran-box" style="margin-bottom:0;">
-          <h4 style="color:var(--peach);margin-bottom:6px;">พารามิเตอร์ทางดาราศาสตร์ประจำวัน${prov.name.split(' ')[0]}</h4>
+          <h4 style="color:var(--peach);margin-bottom:6px;">พารามิเตอร์ทางดาราศาสตร์ · ${prov.name}</h4>
           <p style="font-size:13.5px;line-height:1.7;color:#ddd;">
             • พิกัดผู้สังเกต: ละติจูด φ = <strong>${prov.lat.toFixed(4)}° N</strong>, ลองจิจูด λ = <strong>${prov.lon.toFixed(4)}° E</strong><br/>
             • ความต่างเวลาท้องถิ่นเทียบเส้นเวลามาตรฐานประเทศไทย (UTC+7 / ลองจิจูด 105°E): <strong>${pt.lonDiffMin > 0 ? "ช้ากว่า" : pt.lonDiffMin < 0 ? "เร็วกว่า" : "ต่างกัน"} ${Math.abs(pt.lonDiffMin).toFixed(1)} นาที</strong> (เวลาเที่ยงจริง Zawal = <strong>${formatTimeHM(pt.transit)}</strong>)<br/>
             • ค่าดิคลิเนชันของดวงอาทิตย์ (Declination, δ): <strong>${pt.decl.toFixed(2)}°</strong> | สมการเวลา (เวลาสุริยคติจริงลบเวลาเฉลี่ย): <strong>${pt.eqTimeMin.toFixed(2)} นาที</strong> | มุมเงยดวงอาทิตย์เริ่มเข้าอัศริ: <strong>${pt.asrAlt.toFixed(2)}°</strong>
           </p>
         </div>
+        ${prayerWorking(prov, dateStr, pt)}
       `;
     }
 
@@ -3270,6 +3259,7 @@
   <script src="cosmology-reader.js"></script>
   <script src="cosmology-simulation.js"></script>
   <script src="quran-reader.js?v=surah-names"></script>
+  <script src="reading-directory.js"></script>
   <script src="cosmology-belief.js"></script>
   <script src="learn.js?v=integrated-readers"></script>
   <script src="stellarium.js"></script>

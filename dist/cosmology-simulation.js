@@ -18,17 +18,18 @@ const COSMOLOGY_FUTURES = {
   ],
 };
 
-function renderCosmologySimulation() {
+function renderCosmologySimulation({scene, future = "expansion"} = {}) {
+  const fixed = scene !== undefined;
   return `
-    <section class="reader-lab cosmology-lab" aria-labelledby="cosmoLabTitle">
+    <section class="reader-lab cosmology-lab" aria-labelledby="cosmoLabTitle" ${fixed ? `data-fixed-scene="${scene}"` : ''}>
       <h3 id="cosmoLabTitle">จากเอกภพยุคแรกถึงอนาคต · แบบจำลองสามมิติ</h3>
-      <div class="reader-controls">
+      <div class="reader-controls" ${fixed ? 'hidden' : ''}>
         <label for="cosmoStageSelect">ช่วงเวลา</label>
         <select id="cosmoStageSelect"></select>
         <label for="cosmoFuture">ฉากอนาคต</label>
         <select id="cosmoFuture">
           <option value="expansion">ขยายตัวต่อ</option>
-          <option value="contraction">สมมติฐานการหดกลับ</option>
+          <option value="contraction" ${future === 'contraction' ? 'selected' : ''}>สมมติฐานการหดกลับ</option>
         </select>
       </div>
       <figure class="reader-simulation">
@@ -38,9 +39,9 @@ function renderCosmologySimulation() {
         <figcaption id="cosmoCanvasHelp">ลากเพื่อหมุน หรือใช้ปุ่มลูกศรเมื่อเลือกภาพ กด + หรือ − เพื่อซูม เส้น A–B ช่วยเทียบระยะในแต่ละช่วง สี ระยะ และเวลาเป็นสัญลักษณ์ มุมกล้องมองบริเวณตัวอย่างของเอกภพ</figcaption>
       </figure>
       <div class="reader-controls">
-        <button id="cosmoBack" class="reader-action" type="button">ช่วงก่อนหน้า</button>
-        <button id="cosmoNext" class="reader-action" type="button">ช่วงถัดไป</button>
-        <button id="cosmoPause" class="reader-action" type="button" aria-pressed="false">เล่นตามเวลา</button>
+        <button id="cosmoBack" ${fixed ? 'hidden' : ''} class="reader-action" type="button">ช่วงก่อนหน้า</button>
+        <button id="cosmoNext" ${fixed ? 'hidden' : ''} class="reader-action" type="button">ช่วงถัดไป</button>
+        <button id="cosmoPause" ${fixed ? 'hidden' : ''} class="reader-action" type="button" aria-pressed="false">เล่นตามเวลา</button>
         <button data-cosmo-zoom="in" class="reader-action" type="button">ซูมเข้า</button>
         <button data-cosmo-zoom="out" class="reader-action" type="button">ซูมออก</button>
         <button id="cosmoResetView" class="reader-action" type="button">คืนมุมมอง</button>
@@ -51,12 +52,7 @@ function renderCosmologySimulation() {
         <p id="cosmoVerseText"></p>
         <p class="reader-meta"><a href="https://science.nasa.gov/universe/overview/">NASA · ประวัติและอนาคตของเอกภพ</a> · <a href="https://science.nasa.gov/asset/webb/first-stars-timeline-of-the-universe/">NASA Webb · ลำดับเวลาของเอกภพ</a></p>
       </div>
-      <details class="reader-disclosure webb-observation">
-        <summary><strong>ดูภาพถ่ายกาแล็กซีจริงจากกล้องเจมส์ เวบบ์</strong></summary>
-        <figure><img src="webb-deep-field.webp" alt="ภาพสนามลึกของกล้องเจมส์ เวบบ์ แสดงกระจุกกาแล็กซี SMACS 0723" loading="lazy" decoding="async">
-          <figcaption>กระจุกกาแล็กซี SMACS 0723 · <a href="https://science.nasa.gov/asset/webb/webbs-first-deep-field-nircam-compass-image/">NASA, ESA, CSA, STScI</a></figcaption>
-        </figure>
-      </details>
+      ${fixed ? '' : renderCosmologyPhoto('webb-deep-field.webp', 'สนามลึกของกระจุกกาแล็กซี SMACS 0723 · NASA, ESA, CSA, STScI')}
     </section>`;
 }
 
@@ -97,7 +93,7 @@ function initCosmologySimulation(container) {
   const anchors = [[-.32, .16, .05], [.35, -.20, -.07]];
   const coldLight = ['#d5e8ff', '#99beef', '#fff2dc'];
   let scenes = [];
-  let index = 0;
+  let index = Number(canvas.closest('.cosmology-lab').dataset.fixedScene || 0);
   let shown = COSMOLOGY_SCENES[0];
   let from = shown;
   let changedAt = -Infinity;
@@ -131,6 +127,15 @@ function initCosmologySimulation(container) {
     ctx.globalAlpha = 1;
     ctx.fillStyle = backdrop;
     ctx.fillRect(0, 0, width, height);
+    if (glow > .01) {
+      const light = ctx.createLinearGradient(0, 0, width, height);
+      light.addColorStop(0, '#723b33');
+      light.addColorStop(.47, '#a65941');
+      light.addColorStop(1, '#261d34');
+      ctx.globalAlpha = glow * .52;
+      ctx.fillStyle = light;
+      ctx.fillRect(0, 0, width, height);
+    }
     for (let i = 0; i < particles.length; i++) {
       const particle = particles[i];
       const x = interpolate(particle.diffuse[0], particle.web[0], web);
@@ -219,9 +224,9 @@ function initCosmologySimulation(container) {
     container.querySelector('#cosmoTimeVal').textContent = scene.time;
     container.querySelector('#cosmoDescText').textContent = scene.desc;
     container.querySelector('#cosmoVerseText').textContent = index <= 2
-      ? 'อ่านคู่กับการสร้างฟ้าและแผ่นดินในอัล-อัมบิยาอ์ 21:30 และฟุศศิลัต 41:11–12 ในบทอ่านด้านล่าง'
+      ? 'อ่านคู่กับการสร้างฟ้าและแผ่นดินในอัล-อัมบิยาอ์ 21:30 และฟุศศิลัต 41:11–12 ในบทอ่านการกำเนิดจักรวาล'
       : index < COSMOLOGY_SCENES.length
-        ? 'อ่านคู่กับความกว้างใหญ่ของฟ้าในอัซ-ซาริยาต 51:47 ในบทอ่านด้านล่าง'
+        ? 'อ่านคู่กับความกว้างใหญ่ของฟ้าในอัซ-ซาริยาต 51:47 ในบทอ่านการกำเนิดจักรวาล'
         : 'อ่านเรื่องการม้วนฟ้าและการสร้างใหม่ในอัล-อัมบิยาอ์ 21:104 แยกจากฉากอนาคตทางฟิสิกส์ในภาพนี้';
     canvas.setAttribute('aria-label', `ฉากสามมิติ · ${scene.name}`);
     requestDraw();

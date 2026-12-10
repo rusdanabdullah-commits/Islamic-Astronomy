@@ -229,7 +229,7 @@ function dialShadow(sun, latitude, bearing) {
   const dialEast = east * Math.cos(rotation) - north * Math.sin(rotation);
   const dialNorth = east * Math.sin(rotation) + north * Math.cos(rotation);
   const hour = 12 + Math.atan2(dialEast / Math.sin(phi), dialNorth) / instrumentRadians / 15;
-  return {east, north, hour};
+  return {east, north, hour, dialEast, dialNorth};
 }
 
 function drawSundial(ctx, bearing, sun, latitude) {
@@ -294,9 +294,10 @@ function renderInstrumentsModal(container) {
     <section class="instrument-workspace" aria-label="ควบคุมการจำลอง">
       <div class="instrument-controls">
         <label>จังหวัด<select id="instrumentProvince">${THAI_PROVINCES.map((place, i) => `<option value="${i}" ${i === locationState.province ? 'selected' : ''}>${place.name}</option>`).join('')}</select></label>
+        <label>อำเภอหรือเขต<select id="instrumentDistrict">${districtOptions(locationState.province, locationState.district)}</select></label>
         <label>วันที่ (ค.ศ.)<input id="instrumentDate" type="date" value="${thaiDate()}" min="1900-01-01" max="2100-12-31"></label>
         <label>เวลาไทย <output id="instrumentTimeLabel"></output><input id="instrumentTime" type="range" min="0" max="1439" value="540" step="1"></label>
-        <label>ตำแหน่งดวงอาทิตย์<select id="instrumentSunMode"><option value="actual">ตามวัน เวลา และจังหวัด</option><option value="manual">ปรับมุมเงยเอง</option></select></label>
+        <label>ตำแหน่งดวงอาทิตย์<select id="instrumentSunMode"><option value="actual">ตามวัน เวลา และพิกัด</option><option value="manual">ปรับมุมเงยเอง</option></select></label>
         <label id="manualSunControl" hidden>มุมเงยจำลอง <output id="manualSunLabel"></output><input id="manualSun" type="range" min="-10" max="90" value="33"></label>
       </div>
       <figure class="instrument-figure">
@@ -321,6 +322,7 @@ function renderInstrumentsModal(container) {
       </figure>
       <div class="instrument-adjust"></div>
       <dl class="instrument-readings" aria-live="off"></dl>
+      <div class="instrument-working"></div>
       <p class="instrument-hint" role="status"></p>
     </section>
     ${instrumentPracticeMarkup()}
@@ -329,6 +331,15 @@ function renderInstrumentsModal(container) {
   const lab = container.querySelector('.instrument-lab');
   const canvas = lab.querySelector('canvas');
   const provinceInput = lab.querySelector('#instrumentProvince');
+  const districtInput = lab.querySelector('#instrumentDistrict');
+  let districtProvince = provinceInput.value;
+  function refreshDistricts() {
+    if (provinceInput.value === districtProvince) return;
+    districtProvince = provinceInput.value;
+    districtInput.innerHTML = districtOptions(Number(districtProvince));
+  }
+  provinceInput.addEventListener('input', refreshDistricts);
+  provinceInput.addEventListener('change', refreshDistricts);
   const dateInput = lab.querySelector('#instrumentDate');
   const time = lab.querySelector('#instrumentTime');
   const sunMode = lab.querySelector('#instrumentSunMode');
@@ -481,14 +492,16 @@ function renderInstrumentsModal(container) {
     if (!date || !dateInput.validity.valid) {
       lab.querySelector('.instrument-hint').textContent = 'กรุณาเลือกวันที่ในช่วง ค.ศ. 1900–2100';
       lab.querySelector('.instrument-readings').replaceChildren();
+      lab.querySelector('.instrument-working').replaceChildren();
       snapshot = {mode};
       updatePractice();
       const context = logicalCanvas(canvas, 700, 400, resolution);
       if (context) drawInstrumentSky(context, false);
       return;
     }
-    const province = THAI_PROVINCES[Number(provinceInput.value)];
-    const key = date + ':' + time.value + ':' + provinceInput.value;
+    const province = administrativeLocation(Number(provinceInput.value), districtInput.value);
+    const placeKey = province.code || provinceInput.value;
+    const key = date + ':' + time.value + ':' + placeKey;
     if (cachedSun?.key !== key) cachedSun = {key, value: instrumentSolar(date, Number(time.value), province)};
     const actual = cachedSun.value;
     const manual = sunMode.value === 'manual';
@@ -499,7 +512,7 @@ function renderInstrumentsModal(container) {
     const angle = Number(controls.querySelector('#instrumentAngle').value);
     const rete = Number(controls.querySelector('#instrumentRete')?.value || 0);
     snapshot = {mode, place: province, date, sun, angle, rete, minute: Number(time.value), manual,
-      key: mode + ':' + date + ':' + provinceInput.value};
+      key: mode + ':' + date + ':' + placeKey};
     lab.querySelector('#instrumentAngleLabel').textContent = angle.toFixed(1) + '°';
     if (mode === 'astrolabe') lab.querySelector('#instrumentReteLabel').textContent = rete.toFixed(1) + '°';
     const ctx = logicalCanvas(canvas, 700, 400, resolution);
@@ -510,22 +523,29 @@ function renderInstrumentsModal(container) {
       else drawSundial(ctx, angle, sun, province.lat);
     }
     const readings = [['มุมเงยดวงอาทิตย์', sun.alt.toFixed(1) + '°']];
+    let working;
     let hint = 'ดวงอาทิตย์อยู่ใต้ขอบฟ้าหรือที่ขอบฟ้า ลองเปลี่ยนเวลา';
     if (mode === 'quadrant') {
       const radians = angle * instrumentRadians;
+      working = ['สเกลรูบูอฺ', `θ = ${angle.toFixed(1)}° หรือ ${radians.toFixed(5)} เรเดียน แทนค่าใน 60 sin θ = ${(60 * Math.sin(radians)).toFixed(2)} และ 60 cos θ = ${(60 * Math.cos(radians)).toFixed(2)}`];
       readings.push(['มุมที่อ่านจากสายดิ่ง', angle.toFixed(1) + '°'], ['60 sin θ', (60 * Math.sin(radians)).toFixed(2)], ['60 cos θ', (60 * Math.cos(radians)).toFixed(2)]);
       if (sun.alt > 0) hint = Math.abs(sun.alt - angle) <= 1 ? 'แนวเล็งตรงแล้ว ลองอ่านมุมที่สายดิ่งตัดสเกล' :
         sun.alt > angle ? 'เงยแนวเล็งขึ้นอีกเล็กน้อย' : 'ลดมุมเงยของแนวเล็งลง';
     } else if (mode === 'astrolabe') {
+      working = ['เวลาอ่านจากแผ่นดาว', `เมื่อแผ่นดาวเอียงเป็นมุมชั่วโมง H = ${rete.toFixed(1)}° ใช้เวลา = 12 + H/15 = ${(12 + rete / 15).toFixed(4)} ชั่วโมง หรือ ${formatTimeHM(12 + rete / 15)}`];
       readings.push(['มุมที่แขนเล็งอ่านได้', angle.toFixed(1) + '°'], ['เวลาที่อ่านจากแผ่นดาว', formatTimeHM(12 + rete / 15)], ['เวลาสุริยคติอ้างอิง', formatTimeHM(actual.solarHours)]);
       if (sun.alt > 0) hint = Math.abs(sun.alt - angle) > 2 ? 'เริ่มจากปรับแขนเล็งฝั่งซ้ายให้ตรงกับดวงอาทิตย์' :
         Math.abs(signedDegrees(rete - sun.hourAngle)) > 3 ? 'หมุนจุดสีทองบนแผ่นดาวให้ทับวงฟ้า' : 'จัดแนวทั้งสองด้านได้แล้ว ลองเทียบเวลาในช่องผลอ่าน';
     } else {
       const shadow = dialShadow(sun, province.lat, angle);
+      working = ['อ่านจากเงาของเข็ม', shadow
+        ? `ใช้ละติจูด φ = ${province.lat.toFixed(4)}° มุมเงย h = ${sun.alt.toFixed(2)}° มุมทิศ ${sun.az.toFixed(2)}° และมุมหมุนหน้าปัด ${angle.toFixed(1)}° ฉายเงาสู่แกนหน้าปัดได้ E = ${shadow.dialEast.toFixed(5)} และ N = ${shadow.dialNorth.toFixed(5)} จากนั้น H = atan2(E / sin φ, N) และเวลา = 12 + H°/15 = ${shadow.hour.toFixed(4)} ชั่วโมง หรือ ${formatTimeHM(shadow.hour)}`
+        : 'เมื่อดวงอาทิตย์อยู่ใต้ขอบฟ้า แบบจำลองไม่มีเงาให้ใช้คำนวณเวลา'];
       readings.push(['หน้าปัดคลาดจากเหนือจริง', angle.toFixed(1) + '°'], ['เวลาที่อ่านจากเงา', shadow ? formatTimeHM(shadow.hour) : '—'], ['เวลาสุริยคติอ้างอิง', formatTimeHM(actual.solarHours)]);
       if (shadow) hint = Math.abs(angle) <= 2 ? 'หน้าปัดตรงกับเหนือจริงแล้ว · เวลาสุริยคติอาจต่างจากนาฬิกามาตรฐาน' : 'ลองหมุนหน้าปัดให้ N ตรงกับเหนือจริง แล้วเทียบเวลาอ่านจากเงา';
     }
     lab.querySelector('.instrument-readings').innerHTML = readings.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
+    lab.querySelector('.instrument-working').innerHTML = calculationSteps('instrumentScaleWorking', [working]);
     const hintBox = lab.querySelector('.instrument-hint');
     if (hintBox.textContent !== hint) hintBox.textContent = hint;
     updatePractice();
