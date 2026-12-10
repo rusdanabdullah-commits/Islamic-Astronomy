@@ -25,11 +25,15 @@ function civilMidnight(date) {
   return Date.parse(date + 'T00:00:00Z');
 }
 
-function calendarEvening(date, location) {
+function calendarEveningDetails(date, location) {
   const start = new Date(civilMidnight(date) - location.offset * 3600000);
   const evening = crescentEvening(date, location.lat, location.lon, start);
-  if (!evening) return 'unknown';
-  return mapCrescentZone(date, location.lat, location.lon, undefined, 'odeh', evening);
+  const zone = evening ? mapCrescentZone(date, location.lat, location.lon, undefined, 'odeh', evening) : 'unknown';
+  return {date, zone, evening};
+}
+
+function calendarEvening(date, location) {
+  return calendarEveningDetails(date, location).zone;
 }
 
 function visibilityAllowsStart(zone) {
@@ -44,7 +48,10 @@ function calendarMonthStart(event, location) {
   for (let i = 0; i <= 3; i += 1) {
     const evening = conjunctionDay + i * DAY;
     const zone = calendarEvening(civilDate(evening), location);
-    if (visibilityAllowsStart(zone)) return {time: evening + DAY, month: civil.hm, year: civil.hy};
+    if (visibilityAllowsStart(zone)) return {
+      time: evening + DAY, month: civil.hm, year: civil.hy, method: 'visibility', evening, zone, conjunction: +event.date,
+      tabularDate: civilDate(+reference), tabular: civil,
+    };
   }
   return null;
 }
@@ -59,7 +66,7 @@ function projectedCalendar(date, location, useThaiAnnouncement) {
   while (event && +event.date < end) {
     const candidate = calendarMonthStart(event, location);
     if (useThaiAnnouncement && Math.abs(+event.date - announcementTime) < 3 * DAY) {
-      starts.push({time: announcementTime, month: thaiJamII.month, year: thaiJamII.year, announced: true});
+      starts.push({time: announcementTime, month: thaiJamII.month, year: thaiJamII.year, announced: true, method: 'announcement'});
     } else {
       const previous = starts.at(-1);
       const followsAnchor = previous && (previous.announced || previous.anchored) &&
@@ -72,11 +79,12 @@ function projectedCalendar(date, location, useThaiAnnouncement) {
           time: evening29 + (visibilityAllowsStart(zone) ? 1 : 2) * DAY,
           month,
           year: previous.year + (month === 1 ? 1 : 0),
-          anchored: true
+          anchored: true, method: 'anchored', evening: evening29, zone, previous: previous.time
         });
       } else if (candidate) {
         if (previous && candidate.time - previous.time === 28 * DAY) {
           candidate.time += DAY;
+          candidate.minimumAdjusted = true;
         }
         starts.push(candidate);
       }
@@ -199,7 +207,8 @@ function calculateBirthHijri() {
   });
   const values = dates(date);
   const thai = values.thai;
-  const zone = thaiPlace ? calendarEvening(date, thaiPlace) : 'unknown';
+  const selectedEvening = thaiPlace ? calendarEveningDetails(date, thaiPlace) : null;
+  const zone = selectedEvening?.zone || 'unknown';
   const legend = hilalMapLegend('odeh')[zone].text;
   const notes = {
     thai: thai?.announced ? 'อิงประกาศเริ่มเดือน' : 'คาดการณ์ ณ พิกัดที่เลือก',
@@ -222,7 +231,8 @@ function calculateBirthHijri() {
     <div class="hijri-evening"><div><strong>ผลคาดการณ์ช่วงเย็นในไทย · Odeh</strong>
       <p>${legend}${forecast ? ' · ' + forecast : ''}</p></div>
       <button type="button" class="hijri-nav-btn" onclick="openCalendarForecast()" ${thaiPlace ? '' : 'disabled'}>ดูพิกัดและแผนที่</button>
-    </div>`;
+    </div>
+    ${hijriWorking(date, thaiPlace, values, selectedEvening)}`;
   const first = new Date(civilMidnight(month + '-01'));
   const year = first.getUTCFullYear();
   const monthIndex = first.getUTCMonth();

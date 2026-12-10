@@ -27,9 +27,9 @@ function crescentEvening(date, lat, lon, start = thaiMidnight(date)) {
   const conjunction = astronomy.SearchMoonPhase(0, sunset, -30);
   const age = conjunction ? (sunset.date - conjunction.date) / 3600000 : NaN;
   const best = lag > 0 ? new Date(+sunset.date + lag * 60000 * 4 / 9) : sunset.date;
-  const {elongation, arcv, v} = crescentOdehMetrics(observer, best);
+  const {elongation, arcv, v, width} = crescentOdehMetrics(observer, best);
   const zone = !(lag > 0 && age < 72 && age >= 0) ? null : odehZone(v);
-  return { sunset, setting, lag, age, best, elongation, arcv, v, zone, sunsetHorizon, midnightEnd };
+  return { sunset, setting, lag, age, best, elongation, arcv, v, width, zone, sunsetHorizon, midnightEnd };
 }
 
 function crescentMoonset(observer, sunset) {
@@ -50,7 +50,7 @@ function crescentOdehMetrics(observer, best) {
   const width = semidiameter * (1 - Math.cos(elongation * Math.PI / 180));
   const arcv = moonHorizon.altitude - sunHorizon.altitude;
   const v = arcv - (-0.1018 * width ** 3 + 0.7319 * width ** 2 - 6.3226 * width + 7.1651);
-  return {elongation, arcv, v};
+  return {elongation, arcv, v, width};
 }
 
 function odehZone(v) {
@@ -95,7 +95,7 @@ function yallopMetrics(observer, time) {
   const semidiameter = 0.27245 * parallax / rad * 60;
   const width = semidiameter * (1 + Math.sin(lunarAltitude * rad) * Math.sin(parallax)) * (1 - Math.cos(elongation * rad));
   const q = (lunarAltitude - solarAltitude - (11.8371 - 6.3226 * width + 0.7319 * width ** 2 - 0.1018 * width ** 3)) / 10;
-  return {q, elongation};
+  return {q, elongation, width, arcv: lunarAltitude - solarAltitude};
 }
 
 function mapConjunctions(date) {
@@ -138,13 +138,45 @@ function mapCrescentZone(date, lat, lon, conjunctions = mapConjunctions(date), c
   return odehZone(evening?.v ?? crescentOdehMetrics(observer, best).v);
 }
 
-const locationState = { province: 0, custom: null };
+const locationState = {province: 0, district: '', custom: null};
+
+function districtRecords(provinceIndex) {
+  const name = THAI_PROVINCES[provinceIndex]?.name.split(' (')[0];
+  return THAI_DISTRICT_POINTS[name] || [];
+}
+
+function districtOptions(provinceIndex, selected) {
+  return '<option value="">จุดอ้างอิงจังหวัด</option>' +
+    districtRecords(provinceIndex).map(([code, name]) =>
+      `<option value="${code}" ${code === selected ? 'selected' : ''}>${code.startsWith('TH10') ? 'เขต' : 'อำเภอ'}${name}</option>`
+    ).join('');
+}
+
+function administrativeLocation(provinceIndex, districtCode) {
+  const province = THAI_PROVINCES[provinceIndex];
+  const entry = districtRecords(provinceIndex).find(([code]) => code === districtCode);
+  if (!entry) return province;
+  const [code, name, lat, lon] = entry;
+  const prefix = code.startsWith('TH10') ? 'เขต' : 'อำเภอ';
+  return {code, name: `${prefix}${name} · ${province.name.split(' (')[0]}`, lat, lon};
+}
+
+function changeSharedProvince(update) {
+  const province = Number(document.getElementById('sharedProvince').value);
+  document.getElementById('sharedDistrict').innerHTML = districtOptions(province);
+  update();
+}
 function locationControl(update) {
   return `<fieldset class="location-box"><legend>ตำแหน่งคำนวณ · เวลาไทย UTC+7</legend>
     <label for="sharedProvince">จังหวัดและจุดอ้างอิง</label>
-    <select id="sharedProvince" class="seaglass-select" onchange="${update}()">
+    <select id="sharedProvince" class="seaglass-select" onchange="changeSharedProvince(${update})">
       ${THAI_PROVINCES.map((p, i) => `<option value="${i}" ${i === locationState.province ? 'selected' : ''}>${p.name} · ${p.lat.toFixed(3)}, ${p.lon.toFixed(3)}</option>`).join('')}
     </select>
+    <label for="sharedDistrict">อำเภอหรือเขต</label>
+    <select id="sharedDistrict" class="seaglass-select" onchange="${update}()">
+      ${districtOptions(locationState.province, locationState.district)}
+    </select>
+    <p class="reader-meta">ใช้จุดอ้างอิงของอำเภอหรือเขตจาก OCHA/HDX</p>
     <label class="location-check"><input id="customLocation" type="checkbox" ${locationState.custom ? 'checked' : ''} onchange="${update}()"> ใช้พิกัดที่กรอกเอง</label>
     <div class="location-inputs">
       <label>ละติจูด<input id="observerLat" type="number" min="-90" max="90" step="any" value="${locationState.custom?.lat ?? ''}" onchange="${update}()"></label>
@@ -156,11 +188,12 @@ function locationControl(update) {
 function selectedLocation() {
   const province = document.getElementById('sharedProvince');
   locationState.province = Number(province.value);
+  locationState.district = document.getElementById('sharedDistrict').value;
   const status = document.getElementById('locationStatus');
   status.textContent = '';
   if (!document.getElementById('customLocation').checked) {
     locationState.custom = null;
-    return THAI_PROVINCES[locationState.province];
+    return administrativeLocation(locationState.province, locationState.district);
   }
   const lat = document.getElementById('observerLat').valueAsNumber;
   const lon = document.getElementById('observerLon').valueAsNumber;
@@ -274,7 +307,7 @@ function calculateHilalByDate() {
       ${criterion !== 'mabims' && /^[A-F]$/.test(zone) ? `<div><dt>เวลาประเมิน</dt><dd>${formatTimeHM((result.best - start) / 3600000)}</dd></div>` : ''}
       ${criterion === 'odeh' && /^[A-D]$/.test(zone) ? `<div><dt>ดัชนี Odeh</dt><dd>${result.v.toFixed(2)}</dd></div>` : ''}
       ${q !== null ? `<div><dt>ดัชนี Yallop</dt><dd>${q.toFixed(3)}</dd></div>` : ''}
-    </dl></div>`;
+    </dl>${hilalWorking(date, place, criterion, result, observations, zone, start)}</div>`;
 }
 
 function skyExplorer() {

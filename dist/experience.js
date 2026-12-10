@@ -340,35 +340,45 @@ function drawConstellationChart(canvas, data, points, edges, names, active, neig
 }
 
 function startHomepageExperience() {
-  const motionReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!motionReduced && 'IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('home-in-view');
-        reveal.unobserve(entry.target);
-      });
-    }, {threshold: .14});
-    document.querySelectorAll('#library .learn-launch, #library .category-panel, #tools .tool-card, #observation article').forEach(node => reveal.observe(node));
-  }
-  if (location.hash && location.hash !== '#home') return;
   const welcome = document.getElementById('welcome-nudge');
-  try {
-    if (sessionStorage.getItem('alfalak-welcome')) return;
-    sessionStorage.setItem('alfalak-welcome', 'shown');
-  } catch {}
-  window.setTimeout(() => {
-    if (document.body.classList.contains('dialog-open') || document.querySelector('.mobile-navigation[open]') ||
-        (location.hash && location.hash !== '#home') || window.scrollY > 150) return;
-    welcome.hidden = false;
-  }, motionReduced ? 0 : 850);
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let ready = true;
+  let timer = 0;
+
+  function setWelcome(open) {
+    welcome.inert = !open;
+    welcome.classList.toggle('is-open', open);
+  }
+
+  function updateWelcome() {
+    if (window.scrollY >= Math.max(280, window.innerHeight * .48)) {
+      if (ready && !timer) return;
+      clearTimeout(timer);
+      timer = 0;
+      ready = true;
+      setWelcome(false);
+      return;
+    }
+    if (!ready || timer || window.scrollY > 150 || (location.hash && location.hash !== '#home')) return;
+    timer = window.setTimeout(() => {
+      timer = 0;
+      if (document.body.classList.contains('dialog-open') || document.querySelector('.mobile-navigation[open], .hub-backdrop.is-open') ||
+          (location.hash && location.hash !== '#home') || window.scrollY > 150) return;
+      ready = false;
+      setWelcome(true);
+    }, reduceMotion.matches ? 0 : 850);
+  }
+
+  welcome.hidden = false;
   welcome.querySelectorAll('a, button').forEach(control => {
     control.addEventListener('click', () => {
-      const restoreFocus = control.tagName === 'BUTTON';
-      welcome.hidden = true;
-      if (restoreFocus) document.querySelector('.lunar-actions a')?.focus({preventScroll: true});
+      setWelcome(false);
+      if (control.tagName === 'BUTTON') document.querySelector('.lunar-actions a')?.focus({preventScroll: true});
     });
   });
+  window.addEventListener('scroll', updateWelcome, {passive: true});
+  window.addEventListener('hashchange', updateWelcome);
+  updateWelcome();
 }
 
 document.addEventListener('DOMContentLoaded', startHomepageExperience);

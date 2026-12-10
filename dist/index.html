@@ -923,10 +923,11 @@
     }
   </style>
 <link rel="stylesheet" href="falak.css">
-  <link rel="stylesheet" href="editorial.css">
+  <link rel="stylesheet" href="editorial.css?v=moon-astronaut">
   <link rel="stylesheet" href="library.css?v=integrated-readers">
   <link rel="stylesheet" href="learn.css">
   <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="home-motion.css">
   <link rel="stylesheet" href="instruments.css">
 </head>
 <body>
@@ -976,7 +977,7 @@
     <div class="mobile-nav-heading"><h2 id="mobile-nav-title">เมนู Al-Falak</h2><button type="button" id="close-navigation" autofocus>ปิดเมนู</button></div>
     <nav class="site-nav" aria-label="เมนูมือถือ"></nav>
   </dialog>
-  <aside id="welcome-nudge" class="welcome-nudge" aria-label="ชวนสำรวจท้องฟ้า" hidden>
+  <aside id="welcome-nudge" class="welcome-nudge" aria-label="ชวนสำรวจท้องฟ้า" hidden inert>
     <div><strong>คืนนี้อยากสำรวจอะไร?</strong><p>เริ่มจากกิจกรรมสั้น ๆ ในคลังความรู้</p><a href="#library">เปิดคลังความรู้</a></div>
     <button type="button" aria-label="ปิดข้อความต้อนรับ">×</button>
   </aside>
@@ -994,7 +995,7 @@
           </div>
         </div>
         <figure class="lunar-portrait">
-          <div class="moon-stage" role="group" aria-label="แบบจำลองดวงจันทร์ ใช้ปุ่มลูกศรเพื่อหมุน">
+          <div class="moon-stage" role="group" aria-label="แบบจำลองดวงจันทร์กับนักบินอวกาศ ใช้ปุ่มลูกศรเพื่อหมุน">
             <img src="lunar-surface.webp" srcset="lunar-surface-small.webp 820w, lunar-surface.webp 1920w" sizes="(max-width: 799px) 88vw, 48vw" width="1920" height="1825" fetchpriority="high" alt="ภาพถ่ายดวงจันทร์เต็มดวง">
           </div>
           <div class="moon-controls" hidden>
@@ -1012,7 +1013,7 @@
   <!-- ====================================================================
        START HUB OVERLAY (Opens when clicking "Start")
        ==================================================================== -->
-  <div class="hub-backdrop" id="startHubBackdrop" onclick="if(event.target===this) closeStartHub()">
+  <div class="hub-backdrop" id="startHubBackdrop" inert onclick="if(event.target===this) closeStartHub()">
     <div class="hub-window">
       <div class="hub-header">
         <h2>หมวดหมู่การเรียนรู้และระบบคำนวณดาราศาสตร์อิสลาม</h2>
@@ -1163,7 +1164,7 @@
       <section><h3>ประวัติศาสตร์ เครื่องมือ และอัลกุรอาน</h3><ul>
           <li id="source-falak">อัลฟาลัก ดาราศาสตร์ปฏิบัติสำหรับมุสลิม · นิแวเต๊ะ หะยีวามิง · ISBN 974-90879-6-8 · บทที่ 1 และภาพ 1.1–1.6</li>
           <li>ดาราศาสตร์อิสลาม · ผศ.ดร.นารีมัส เจะและ · ฉบับปรับปรุง สิงหาคม 2568 (เอกสารประกอบจากผู้จัดทำเว็บไซต์)</li>
-          <li>السماء في القرآن الكريم · เอกสารแปล บทที่ 4 ส่วนที่ 1</li>
+          <li><bdi lang="ar">السماء في القرآن الكريم</bdi> · เอกสารแปล บทที่ 4 ส่วนที่ 1 · จักรวาลวิทยา อ้างอิงหน้า PDF 1–2 และ 13–18</li>
           <li><a href="https://quran.com/">Quran.com · ข้อความอุษมานี คำแปลไทยจากศูนย์กษัตริย์ฟะฮัด และลิงก์รายอายัต</a></li>
           <li><a href="https://corpus.quran.com/">Quranic Arabic Corpus · คำหลักที่ใช้คัดอายัต</a></li>
           <li><a href="https://quranenc.com/th/browse/thai_mokhtasar">QuranEnc · อัลมุคตะศอร ฉบับภาษาไทย</a> · <a href="https://www.tafsir.sa/publication/5294/al-mkhtsr-fy-at-tfsyr">Tafsir Center for Quranic Studies · ผู้จัดทำต้นฉบับ</a></li>
@@ -1183,6 +1184,14 @@
           <li><a href="https://commons.wikimedia.org/wiki/File:Ibn-al-shatir2.gif">Wikimedia Commons · แผนภาพดวงจันทร์ของอิบนุ อัช-ชาฏิร (สาธารณสมบัติ)</a></li>
       </ul></section>
       <section><h3>จักรวาล กลุ่มดาว และท้องฟ้าจำลอง</h3><ul>
+          <li><a href="https://images.nasa.gov/details/PIA16873">ESA และ Planck Collaboration · แผนที่รังสีไมโครเวฟพื้นหลัง</a></li>
+          <li><a href="https://science.nasa.gov/universe/overview/">NASA · ประวัติและการขยายตัวของเอกภพ</a> · <a href="https://science.nasa.gov/earth/facts/">การก่อตัวของโลก</a></li>
+          <li><a href="https://openstax.org/books/astronomy-2e/pages/26-5-the-expanding-universe">OpenStax Astronomy 2e · การขยายตัวของเอกภพ</a> · <a href="https://ui.adsabs.harvard.edu/abs/1929PNAS...15..168H/abstract">Edwin Hubble · บทความ ค.ศ. 1929</a></li>
+          <li><a href="https://openstax.org/books/astronomy-2e/pages/24-2-spacetime-and-gravity">OpenStax · ปริภูมิ-เวลาและแรงโน้มถ่วง</a> · <a href="https://openstax.org/books/astronomy-2e/pages/24-3-tests-of-general-relativity">การทดสอบสัมพัทธภาพทั่วไป</a> · <a href="https://openstax.org/books/astronomy-2e/pages/29-1-the-age-of-the-universe">แบบจำลองเอกภพสถิตและอายุเอกภพ</a> · <a href="https://doi.org/10.1007/BF01332580">Alexander Friedmann · บทความ ค.ศ. 1922</a></li>
+          <li><a href="https://science.nasa.gov/universe/the-big-bang/">NASA · บิกแบง</a> · <a href="https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background">ESA Planck · แสงไมโครเวฟพื้นหลัง</a> · <a href="https://science.nasa.gov/sun/facts/">NASA · ดวงอาทิตย์</a></li>
+          <li><a href="https://articles.adsabs.harvard.edu/pdf/1931MNRAS..91..483L">Lemaître · เอกภพที่มีรัศมีเพิ่มขึ้น</a> · <a href="https://articles.adsabs.harvard.edu/pdf/1965ApJ...142..419P">Penzias &amp; Wilson · สัญญาณไมโครเวฟ</a> · <a href="https://arxiv.org/abs/astro-ph/9805201">Riess et al. · การขยายตัวแบบเร่ง</a></li>
+          <li><a href="https://plato.stanford.edu/entries/fine-tuning/">Stanford Encyclopedia of Philosophy · Fine-Tuning</a> · <a href="https://openstax.org/books/astronomy-2e/pages/3-1-the-laws-of-planetary-motion">OpenStax · กฎของเคปเลอร์</a></li>
+          <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Haytham/">MacTutor · อิบนุ อัล-ฮัยษัม</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Biruni/">อัล-บีรูนี</a> · <a href="https://science.nasa.gov/moon/moon-phases/">NASA · ข้างขึ้นข้างแรม</a> · <a href="https://doi.org/10.1007/s11038-005-9002-5">Mohammad Odeh · เกณฑ์การเห็นจันทร์เสี้ยว</a></li>
           <li><a href="https://science.nasa.gov/mission/webb/early-universe/">NASA Webb · เอกภพยุคแรก</a></li>
           <li><a href="https://science.nasa.gov/asset/webb/first-stars-timeline-of-the-universe/">NASA · ลำดับเวลาเอกภพและดาวรุ่นแรก</a></li>
           <li><a href="https://science.nasa.gov/universe/stars/">NASA · วัฏจักรของดาวฤกษ์</a></li>
@@ -1201,6 +1210,7 @@
           <li><a href="https://stellarium.com/sky/">Stellarium Web · ท้องฟ้าจำลอง</a></li>
       </ul></section>
       <section><h3>วิธีคำนวณและข้อมูลปฏิทิน</h3><ul>
+          <li><a href="https://data.humdata.org/dataset/cod-ab-tha">OCHA / HDX · Thailand COD-AB</a> · จุดอ้างอิง ADM2 จำนวน 928 อำเภอและเขต · <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a></li>
           <li>ไฟล์แนบ การคำนวณหาทิศกิบลัต.xlsx และ สมการเวลาและเดคลิเนชัน.xlsx · ใช้เปรียบเทียบผลคำนวณ</li>
           <li><a href="https://praytimes.org/calculation">PrayTimes · มุมและวิธีคำนวณเวลาละหมาด</a></li>
           <li><a href="https://github.com/cosinekitty/astronomy">Astronomy Engine · ข้อมูลตำแหน่งและเวลาเหตุการณ์ดาราศาสตร์สำหรับการคำนวณของเว็บ</a></li>
@@ -1224,7 +1234,7 @@
     </div>
   </div>
   </footer>
-  <div class="modal-overlay" id="mainModalOverlay" onclick="if(event.target===this) closeModal()">
+  <div class="modal-overlay" id="mainModalOverlay" inert onclick="if(event.target===this) closeModal()">
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
       <div class="modal-topbar">
         <div class="modal-title-group">
@@ -1243,7 +1253,9 @@
   </div>
 
   <script src="astronomy.browser.min.js"></script>
+  <script src="thai-district-points.js"></script>
   <script src="observing.js"></script>
+  <script src="calculation-methods.js"></script>
   <script src="hilal-map.js"></script>
   <script src="hijri.js"></script>
   <script>
@@ -1253,6 +1265,7 @@
       }
       closeModal(false);
       const hub = document.getElementById('startHubBackdrop');
+      hub.inert = false;
       hub.classList.add('is-open');
       hub.querySelector('button').focus({preventScroll: true});
     }
@@ -1262,16 +1275,19 @@
         goBackFromMenu();
         return;
       }
-      document.getElementById('startHubBackdrop').classList.remove('is-open');
+      const hub = document.getElementById('startHubBackdrop');
+      hub.inert = true;
+      hub.classList.remove('is-open');
     }
 
-    let activeSimAnim = null;
     const sections = new Set(['cosmology', 'quran', 'history', 'sky-hadith', 'stars88', 'sphere', 'stellarium', 'instruments', 'hilal', 'qibla', 'prayer', 'hijri', 'apologetics', 'contact']);
     let previousFocus;
     function goBackFromMenu() {
       const readerBack = {
         '#history': '[data-scholar-back]',
-        '#sky-hadith': '[data-sky-back]'
+        '#sky-hadith': '[data-sky-back]',
+        '#cosmology': '[data-reading-back]',
+        '#apologetics': '[data-reading-back]'
       }[location.hash];
       const backButton = readerBack && document.getElementById('modalBodyContent').querySelector(readerBack);
       if (backButton) {
@@ -1289,6 +1305,7 @@
     }
 
     function closeModal(clearRoute = true) {
+      closeCalculationWorksheet();
       document.getElementById('stellariumFrame')?.remove();
       document.getElementById('instrument-3d-host')?.dispatchEvent(new Event('instrument-close'));
       if (clearRoute && sections.has(location.hash.slice(1))) {
@@ -1302,11 +1319,10 @@
         else document.getElementById('main-content').focus({preventScroll: true});
         previousFocus = null;
       }
-      document.getElementById('mainModalOverlay').classList.remove('is-open');
-      if (activeSimAnim) {
-        cancelAnimationFrame(activeSimAnim);
-        activeSimAnim = null;
-      }
+      const overlay = document.getElementById('mainModalOverlay');
+      overlay.inert = true;
+      overlay.classList.remove('is-open');
+      document.getElementById('cosmo3dCanvas')?.dispatchEvent(new Event('cosmology-close'));
     }
 
     /* ====================================================================
@@ -2191,7 +2207,7 @@
       const geocentricLat = Math.atan(ratioSq * Math.tan(lat * DEG)) * RAD;
 
       return {
-        makkahLat, makkahLon, dLon, b, c, a_deg,
+        makkahLat, makkahLon, dLon, b, c, a_deg, cosA_side, x, y,
         azimuth, westFromNorth, arcMin, distKm, geocentricLat
       };
     }
@@ -2296,6 +2312,7 @@
         imsak,
         fajr,
         sunrise,
+        sunset,
         dhuhr,
         asr,
         maghrib,
@@ -2322,9 +2339,11 @@
 
     function gregorianToHijri(y, m, d) {
       const jd = Date.UTC(y, m - 1, d) / 86400000 + 2440588;
-      let l = jd - 1948440 + 10632;
+      const offset = jd - 1948440 + 10632;
+      let l = offset;
       let n = Math.floor((l - 1) / 10631);
       l = l - 10631 * n + 354;
+      const cycleDay = l;
       let j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) +
               (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
       l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) -
@@ -2337,7 +2356,7 @@
         hd, hm, hy,
         monthName: HIJRI_MONTHS[hm - 1] || "",
         weekday: GREG_WEEKDAYS[dtObj.getDay()],
-        jd
+        jd, offset, n, j, cycleDay, monthDayCounter: l
       };
     }
 
@@ -2346,14 +2365,12 @@
        ==================================================================== */
     function openModal(sectionKey) {
       if (!sections.has(sectionKey)) return;
+      closeCalculationWorksheet();
       if (location.hash !== '#' + sectionKey) history.pushState({alfalakMenuEntry: true}, '', '#' + sectionKey);
       if (!document.body.classList.contains('dialog-open')) previousFocus = document.activeElement;
       document.body.classList.add('dialog-open');
       closeStartHub(false);
-      if (activeSimAnim) {
-        cancelAnimationFrame(activeSimAnim);
-        activeSimAnim = null;
-      }
+      document.getElementById('cosmo3dCanvas')?.dispatchEvent(new Event('cosmology-close'));
 
       const overlay = document.getElementById('mainModalOverlay');
       const reading = ['history', 'quran', 'sky-hadith', 'stars88', 'apologetics', 'cosmology', 'sphere', 'instruments', 'contact'].includes(sectionKey);
@@ -2366,7 +2383,7 @@
       if (sectionKey === 'cosmology') {
         badge.textContent = "COSMOLOGY & AL-QURAN";
         title.textContent = "การกำเนิดและวิวัฒนาการของจักรวาล";
-        renderCosmologyModal(body);
+        renderCosmologyDirectory(body);
       } else if (sectionKey === 'quran') {
         badge.textContent = "السماء في القرآن الكريم";
         title.textContent = "ฟากฟ้าในอัลกุรอาน";
@@ -2414,7 +2431,7 @@
       } else if (sectionKey === 'apologetics') {
         badge.textContent = "COSMOLOGY vs MATERIALISM";
         title.textContent = "มุมมองต่อจักรวาลและความเชื่อ";
-        renderApologeticsModal(body);
+        renderCosmologyBelief(body);
       } else if (sectionKey === 'contact') {
         badge.textContent = "COMMUNITY COMMENTS";
         title.textContent = "ความคิดเห็นที่บันทึกในเบราว์เซอร์นี้";
@@ -2422,206 +2439,10 @@
       }
 
       if (typeof renderLearningActivity === 'function') renderLearningActivity(body, sectionKey);
+      overlay.inert = false;
       overlay.classList.add('is-open');
       body.scrollTop = 0;
       overlay.querySelector('.modal-sheet').focus({preventScroll: true});
-    }
-
-    const COSMO_STAGES = [
-  {
-    "name": "เอกภพยุคแรก",
-    "time": "เอกภพยุคต้น",
-    "desc": "แบบจำลองบิกแบงอธิบายว่าเอกภพยุคแรกอยู่ในสภาพร้อนและหนาแน่น จากนั้นขยายตัวและเย็นลง"
-  },
-  {
-    "name": "กำเนิดนิวเคลียสเบา",
-    "time": "ช่วงไม่กี่นาทีแรก",
-    "desc": "เมื่อเอกภพเย็นลง โปรตอนและนิวตรอนรวมตัวเป็นนิวเคลียสของธาตุเบาบางชนิด"
-  },
-  {
-    "name": "แสงพื้นหลังของเอกภพ",
-    "time": "ประมาณ 380,000 ปีหลังบิกแบง",
-    "desc": "อิเล็กตรอนรวมกับนิวเคลียสเป็นอะตอม แสงจึงเดินทางผ่านเอกภพได้ไกลขึ้น ปัจจุบันตรวจวัดแสงยุคนั้นได้ในย่านไมโครเวฟ"
-  },
-  {
-    "name": "ก่อนมีแสงจากดาว",
-    "time": "หลังเกิดอะตอมและก่อนดาวรุ่นแรก",
-    "desc": "ในยุคมืดของเอกภพ ยังไม่มีแสงจากดาว ดาวรุ่นแรกเกิดเมื่อก๊าซรวมตัวกันภายใต้แรงโน้มถ่วง"
-  },
-  {
-    "name": "ดาวและกาแล็กซียุคแรก",
-    "time": "หลายร้อยล้านปีแรก",
-    "desc": "กล้องเจมส์ เวบบ์ใช้แสงอินฟราเรดศึกษากาแล็กซีไกลมาก เพื่อสืบค้นว่าดาวและกาแล็กซียุคแรกก่อตัวและเปลี่ยนแปลงอย่างไร"
-  },
-  {
-    "name": "เอกภพที่สังเกตได้ในปัจจุบัน",
-    "time": "ประมาณ 13.8 พันล้านปีหลังบิกแบง",
-    "desc": "กล้องโทรทรรศน์รับแสงที่ใช้เวลาเดินทางมาถึงเรา ภาพกาแล็กซีไกลจึงช่วยศึกษาว่าเอกภพเป็นอย่างไรในอดีต"
-  }
-];
-
-    function renderCosmologyModal(container) {
-      currentCosmoStage = 0;
-      container.innerHTML = `
-        <section class="reader-lab" aria-labelledby="cosmoLabTitle">
-          <h3 id="cosmoLabTitle">แบบจำลองวิวัฒนาการของจักรวาล</h3>
-          <div class="reader-controls">
-            <label for="cosmoStageSelect">ช่วงเวลาในแบบจำลอง</label>
-            <select id="cosmoStageSelect" onchange="setCosmoStage(Number(this.value))">
-              ${COSMO_STAGES.map((stage, i) => `<option value="${i}">${stage.name}</option>`).join('')}
-            </select>
-            <button type="button" id="cosmoPause" class="reader-action" aria-pressed="false" onclick="toggleCosmoMotion()">หยุดภาพเคลื่อนไหว</button>
-          </div>
-          <figure class="reader-simulation">
-            <div class="sim-canvas-wrap"><canvas id="cosmo3dCanvas" role="img" aria-label="ภาพจำลองช่วงเวลาที่เลือกในวิวัฒนาการของจักรวาล"></canvas></div>
-            <figcaption>ภาพเคลื่อนไหวประกอบบทเรียน สีและระยะเป็นสัญลักษณ์</figcaption>
-          </figure>
-          <div class="reader-prose" aria-live="polite">
-            <dl class="reader-facts">
-              <div><dt>ช่วงเวลา</dt><dd id="cosmoTimeVal">${COSMO_STAGES[0].time}</dd></div>
-            </dl>
-            <p id="cosmoDescText">${COSMO_STAGES[0].desc}</p>
-            <p><a href="https://science.nasa.gov/mission/webb/early-universe/">NASA Webb · เอกภพยุคแรก</a> · <a href="https://science.nasa.gov/asset/webb/first-stars-timeline-of-the-universe/">ลำดับเวลาของเอกภพ</a></p>
-          </div>
-          <details class="reader-disclosure webb-observation">
-            <summary><strong>ดูภาพถ่ายกาแล็กซีจริงจากกล้องเจมส์ เวบบ์</strong></summary>
-            <figure><img src="webb-deep-field.webp" alt="ภาพสนามลึกของกล้องเจมส์ เวบบ์ แสดงกระจุกกาแล็กซี SMACS 0723" loading="lazy" decoding="async">
-              <figcaption>กระจุกกาแล็กซี SMACS 0723 · <a href="https://science.nasa.gov/asset/webb/webbs-first-deep-field-nircam-compass-image/" target="_blank" rel="noopener">NASA, ESA, CSA, STScI</a></figcaption>
-            </figure>
-          </details>
-        </section>
-        <section class="reader-prose reader-section">
-          <h3>สำรวจต่อเรื่องดาวฤกษ์</h3>
-          <p>มวลมีผลต่อเส้นทางวิวัฒนาการของดาวฤกษ์ ดาวคล้ายดวงอาทิตย์จะเหลือดาวแคระขาว ส่วนดาวมวลสูงบางดวงอาจทิ้งดาวนิวตรอนหรือหลุมดำไว้หลังซูเปอร์โนวา</p>
-          <a href="https://science.nasa.gov/universe/stars/">NASA · วัฏจักรของดาวฤกษ์</a>
-        </section>
-      `;
-
-      initCosmo3DSim();
-    }
-
-    let currentCosmoStage = 0;
-    let cosmoPaused = false;
-    let renderCosmoFrame;
-
-    function updateCosmoMotionButton() {
-      const button = document.getElementById('cosmoPause');
-      button.setAttribute('aria-pressed', String(cosmoPaused));
-      button.textContent = cosmoPaused ? 'เล่นภาพเคลื่อนไหว' : 'หยุดภาพเคลื่อนไหว';
-    }
-
-    function toggleCosmoMotion() {
-      cosmoPaused = !cosmoPaused;
-      updateCosmoMotionButton();
-      if (cosmoPaused && activeSimAnim) {
-        cancelAnimationFrame(activeSimAnim);
-        activeSimAnim = null;
-      } else if (!cosmoPaused) {
-        renderCosmoFrame();
-      }
-    }
-    function setCosmoStage(idx) {
-      currentCosmoStage = idx;
-      const st = COSMO_STAGES[idx];
-      document.getElementById('cosmoTimeVal').textContent = st.time;
-      document.getElementById('cosmoDescText').textContent = st.desc;
-      if (cosmoPaused) renderCosmoFrame();
-    }
-
-    function initCosmo3DSim() {
-      const canvas = document.getElementById('cosmo3dCanvas');
-      if (!canvas) return;
-      cosmoPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      updateCosmoMotionButton();
-
-      const particles = Array.from({ length: 850 }, () => {
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos(2 * Math.random() - 1);
-        const r = Math.pow(Math.random(), 0.6) * 220 + 8;
-        return {
-          x: r * Math.sin(phi) * Math.cos(theta),
-          y: r * Math.sin(phi) * Math.sin(theta),
-          z: r * Math.cos(phi),
-          size: Math.random() * 2.2 + 0.8,
-          hue: Math.random() * 45 + 15
-        };
-      });
-
-      let t = 0;
-      function loop() {
-        if (!canvas.isConnected) return;
-        const rect = canvas.getBoundingClientRect();
-        const w = Math.round(rect.width) || 640;
-        const h = Math.round(rect.height) || 360;
-        const ctx = logicalCanvas(canvas, w, h);
-        if (!ctx) return;
-        const cx = w / 2, cy = h / 2;
-        if (!cosmoPaused) t += 0.018;
-
-        const spaceBackdrop = ctx.createRadialGradient(cx, cy, 2, cx, cy, Math.max(w, h) * .62);
-        spaceBackdrop.addColorStop(0, currentCosmoStage > 2 ? '#17253b' : '#291921');
-        spaceBackdrop.addColorStop(1, '#04080f');
-        ctx.fillStyle = spaceBackdrop;
-        ctx.fillRect(0, 0, w, h);
-
-        let scaleFactor = 1;
-        if (currentCosmoStage === 0) scaleFactor = 0.42 + Math.sin(t * 1.2) * 0.025;
-        else if (currentCosmoStage === 1) scaleFactor = 0.45 + (Math.sin(t * 2) * 0.25 + 0.25);
-        else if (currentCosmoStage === 2) scaleFactor = 0.75;
-        else if (currentCosmoStage === 3) scaleFactor = 1.15 + Math.sin(t * 0.8) * 0.2;
-        else if (currentCosmoStage === 4) scaleFactor = 1.22;
-        else if (currentCosmoStage === 5) scaleFactor = 1.32;
-
-        const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, currentCosmoStage === 2 ? 180 : 110);
-        if (currentCosmoStage === 2) {
-          grad.addColorStop(0, 'rgba(242, 138, 42, 0.55)');
-          grad.addColorStop(0.5, 'rgba(180, 60, 20, 0.25)');
-          grad.addColorStop(1, 'transparent');
-        } else if (currentCosmoStage === 3 || currentCosmoStage === 4) {
-          grad.addColorStop(0, 'rgba(105, 155, 210, 0.11)');
-          grad.addColorStop(1, 'transparent');
-        } else if (currentCosmoStage === 5) {
-          grad.addColorStop(0, 'rgba(120, 220, 255, 0.65)');
-          grad.addColorStop(1, 'transparent');
-        } else {
-          grad.addColorStop(0, 'rgba(255, 210, 150, 0.85)');
-          grad.addColorStop(0.4, 'rgba(238, 127, 32, 0.28)');
-          grad.addColorStop(1, 'transparent');
-        }
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 180, 0, Math.PI * 2);
-        ctx.fill();
-
-        const rotY = t * 0.6;
-        const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-
-        for (const p of particles) {
-          const px = p.x * scaleFactor;
-          const py = p.y * scaleFactor;
-          const pz = p.z * scaleFactor;
-
-          const rx = px * cosY - pz * sinY;
-          const rz = px * sinY + pz * cosY;
-          const perspective = 420 / (420 + rz + 250);
-          const sx = cx + rx * perspective;
-          const sy = cy + py * perspective;
-
-          ctx.fillStyle = currentCosmoStage === 3
-            ? `hsla(${10 + (p.hue * 0.5)}, 45%, 34%, ${perspective * 0.25})`
-            : currentCosmoStage === 5
-            ? `hsla(${195 + p.hue}, 90%, 72%, ${perspective})`
-            : `hsla(${p.hue}, 90%, 68%, ${perspective})`;
-
-          ctx.beginPath();
-          ctx.arc(sx, sy, Math.max(0.8, p.size * perspective), 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        if (!cosmoPaused) activeSimAnim = requestAnimationFrame(loop);
-      }
-      renderCosmoFrame = loop;
-      loop();
     }
 
     function renderHistoryModal(container) {
@@ -2970,15 +2791,7 @@
             </div>
           </div>
 
-          <div class="quran-box" style="margin-bottom:0;">
-            <h4 style="color:var(--peach);margin-bottom:6px;">ขั้นตอนการคำนวณด้วยสามเหลี่ยมทรงกลม</h4>
-            <p style="font-size:13px;line-height:1.7;color:#ddd;">
-              1. พิกัดกะอ์บะฮ์ นครมักกะฮ์: φ_M = 21.4225° N, λ_M = 39.8262° E<br/>
-              2. ผลต่างลองจิจูด A = ${prov.lon.toFixed(4)}° - 39.8262° = <strong>${q.dLon.toFixed(4)}°</strong><br/>
-              3. โคละติจูดผู้สังเกต b = 90° - ${prov.lat.toFixed(4)}° = <strong>${q.b.toFixed(4)}°</strong> และโคละติจูดมักกะฮ์ c = 90° - 21.4225° = <strong>${q.c.toFixed(4)}°</strong><br/>
-              4. จากกฎของโคไซน์ <code>cos(a) = cos(b)cos(c) + sin(b)sin(c)cos(A)</code> ได้ระยะเชิงมุม <strong>a = ${q.a_deg.toFixed(4)}°</strong> คิดเป็นระยะทาง ${q.a_deg.toFixed(2)} × 60 × 1.85325 = <strong>${Math.round(q.distKm).toLocaleString()} กิโลเมตร</strong>
-            </p>
-          </div>
+          ${qiblaWorking(prov, q)}
         </div>
 
         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);border-radius:20px;padding:20px;border:1px solid rgba(255,255,255,0.12);">
@@ -2996,7 +2809,7 @@
             </g>
             <circle cx="120" cy="120" r="6" fill="#fff"/>
           </svg>
-          <div style="margin-top:10px;font-weight:600;color:var(--peach);">เข็มทิศกิบลัตจังหวัด${prov.name.split(' ')[0]} (${q.azimuth.toFixed(1)}°)</div>
+          <div style="margin-top:10px;font-weight:600;color:var(--peach);">เข็มทิศกิบลัต · ${prov.name} (${q.azimuth.toFixed(1)}°)</div>
         </div>
       `;
     }
@@ -3030,11 +2843,11 @@
           <div id="customPrayerAnglesRow" class="form-row" style="display:none;background:rgba(0,0,0,0.4);padding:14px;border-radius:14px;border:1px solid rgba(238,127,32,0.35);">
             <div class="form-group">
               <label>กำหนดมุมกดซุบฮิ (Fajr AIT องศาใต้ขอบฟ้า)</label>
-              <input type="number" id="customFajrAngle" class="seaglass-input" value="18.0" min="10" max="24" step="0.5" onchange="updatePrayerView()" />
+              <input type="number" id="customFajrAngle" class="seaglass-input" value="18.0" min="10" max="24" step="0.5" oninput="updatePrayerView()" />
             </div>
             <div class="form-group">
               <label>กำหนดมุมกดอิชาอ์ (Isha AIT องศาใต้ขอบฟ้า)</label>
-              <input type="number" id="customIshaAngle" class="seaglass-input" value="18.0" min="10" max="24" step="0.5" onchange="updatePrayerView()" />
+              <input type="number" id="customIshaAngle" class="seaglass-input" value="18.0" min="10" max="24" step="0.5" oninput="updatePrayerView()" />
             </div>
           </div>
 
@@ -3189,73 +3002,20 @@
         </div>
 
         <div class="quran-box" style="margin-bottom:0;">
-          <h4 style="color:var(--peach);margin-bottom:6px;">พารามิเตอร์ทางดาราศาสตร์ประจำวัน${prov.name.split(' ')[0]}</h4>
+          <h4 style="color:var(--peach);margin-bottom:6px;">พารามิเตอร์ทางดาราศาสตร์ · ${prov.name}</h4>
           <p style="font-size:13.5px;line-height:1.7;color:#ddd;">
             • พิกัดผู้สังเกต: ละติจูด φ = <strong>${prov.lat.toFixed(4)}° N</strong>, ลองจิจูด λ = <strong>${prov.lon.toFixed(4)}° E</strong><br/>
             • ความต่างเวลาท้องถิ่นเทียบเส้นเวลามาตรฐานประเทศไทย (UTC+7 / ลองจิจูด 105°E): <strong>${pt.lonDiffMin > 0 ? "ช้ากว่า" : pt.lonDiffMin < 0 ? "เร็วกว่า" : "ต่างกัน"} ${Math.abs(pt.lonDiffMin).toFixed(1)} นาที</strong> (เวลาเที่ยงจริง Zawal = <strong>${formatTimeHM(pt.transit)}</strong>)<br/>
             • ค่าดิคลิเนชันของดวงอาทิตย์ (Declination, δ): <strong>${pt.decl.toFixed(2)}°</strong> | สมการเวลา (เวลาสุริยคติจริงลบเวลาเฉลี่ย): <strong>${pt.eqTimeMin.toFixed(2)} นาที</strong> | มุมเงยดวงอาทิตย์เริ่มเข้าอัศริ: <strong>${pt.asrAlt.toFixed(2)}°</strong>
           </p>
         </div>
+        ${prayerWorking(prov, dateStr, pt)}
       `;
     }
 
     /* --------------------------------------------------------------------
        MODULE: PERSPECTIVES ON THE UNIVERSE
        -------------------------------------------------------------------- */
-    const APOLOGETICS_TOPICS = [
-  {
-    "tag": "เอกภพเปลี่ยนแปลงอย่างไร",
-    "body": "แบบจำลองบิกแบงใช้อธิบายวิวัฒนาการจากเอกภพยุคแรกที่ร้อนและหนาแน่นไปสู่เอกภพที่ขยายตัวและเย็นลง",
-    "source": "https://science.nasa.gov/mission/webb/early-universe/",
-    "credit": "NASA · Early Universe"
-  },
-  {
-    "tag": "แสงจากอดีต",
-    "body": "แสงพื้นหลังไมโครเวฟของเอกภพมาจากยุคที่อะตอมเริ่มก่อตัวและแสงเดินทางผ่านเอกภพได้ไกลขึ้น",
-    "source": "https://science.nasa.gov/asset/webb/first-stars-timeline-of-the-universe/",
-    "credit": "NASA · Timeline of the Universe"
-  },
-  {
-    "tag": "เรดชิฟต์และการขยายตัว",
-    "body": "นักดาราศาสตร์ศึกษาแสงจากกาแล็กซีที่ความยาวคลื่นยืดออกระหว่างเดินทางผ่านเอกภพที่ขยายตัว การเลื่อนไปทางแดงช่วยให้ศึกษากาแล็กซียุคแรกได้",
-    "source": "https://science.nasa.gov/mission/webb/early-universe/",
-    "credit": "NASA · Early Universe"
-  },
-  {
-    "tag": "หลักฐานและขอบเขตของการสังเกต",
-    "body": "นักจักรวาลวิทยาใช้ข้อมูลจากส่วนของเอกภพที่สังเกตได้ แล้วพิจารณาว่าแบบจำลองใดอธิบายข้อมูลเหล่านั้นได้",
-    "source": "https://plato.stanford.edu/entries/cosmology/",
-    "credit": "Stanford Encyclopedia of Philosophy · Philosophy of Cosmology"
-  },
-  {
-    "tag": "คำถามเรื่องสภาวะเริ่มต้น",
-    "body": "นักปรัชญาจักรวาลวิทยาถามว่าแบบจำลองอธิบายสภาวะเริ่มต้นได้เพียงใด และสมมติฐานอะไรยังต้องอาศัยการพิจารณา",
-    "source": "https://plato.stanford.edu/entries/cosmology/",
-    "credit": "Stanford Encyclopedia of Philosophy · Philosophy of Cosmology"
-  },
-  {
-    "tag": "การใคร่ครวญในอัลกุรอาน",
-    "body": "อาลิอิมรอน 3:190–191 ชวนใคร่ครวญถึงการสร้างชั้นฟ้าและแผ่นดิน รวมถึงการสลับกันของกลางคืนและกลางวัน",
-    "source": "https://quran.com/3/190-191",
-    "credit": "Quran.com · อาลิอิมรอน 3:190–191"
-  }
-];
-
-    function renderApologeticsModal(container) {
-      container.innerHTML = `
-        <section class="reader-prose reader-intro"><p>สำรวจว่าข้อมูลจากท้องฟ้าช่วยให้เราเข้าใจเอกภพอย่างไร แล้วอ่านต่อว่าปรัชญาและอัลกุรอานชวนตั้งคำถามเรื่องใด</p></section>
-        <div class="essay-index">
-          ${APOLOGETICS_TOPICS.map(item => `
-            <details class="reader-disclosure">
-              <summary><strong>${item.tag}</strong></summary>
-              <article class="reader-prose reader-entry">
-                <p>${item.body}</p>
-                <a href="${item.source}">${item.credit}</a>
-              </article>
-            </details>`).join('')}
-        </div>`;
-    }
-
     /* --------------------------------------------------------------------
        MODULE 10: COMMUNITY COMMENTS & DISCUSSION BOARD (ติดต่อ / แสดงความคิดเห็น)
        -------------------------------------------------------------------- */
@@ -3472,6 +3232,7 @@
     addEventListener('hashchange', syncRoute);
     addEventListener('DOMContentLoaded', syncRoute);
     document.addEventListener('keydown', event => {
+      if (document.querySelector('#calculationWorksheet[open]')) return;
       const hub = document.querySelector('#startHubBackdrop.is-open');
       const modalOpen = document.body.classList.contains('dialog-open');
       if (event.key === 'Escape' && (hub || modalOpen)) {
@@ -3492,17 +3253,22 @@
     });
   </script>
   <script src="experience.js"></script>
+  <script type="module" src="home-motion.js"></script>
   <script src="history-profiles.js?v=full-biographies"></script>
   <script src="sky-hadith-arabic.js?v=1"></script>
   <script src="sky-hadith-thai.js?v=3"></script>
   <script src="sky-hadith.js?v=read-in-place"></script>
   <script src="quran-verses.js?v=surah-names"></script>
+  <script src="cosmology-reader.js"></script>
+  <script src="cosmology-simulation.js"></script>
   <script src="quran-reader.js?v=surah-names"></script>
+  <script src="reading-directory.js"></script>
+  <script src="cosmology-belief.js"></script>
   <script src="learn.js?v=integrated-readers"></script>
   <script src="stellarium.js"></script>
   <script src="instrument-practice.js"></script>
   <script src="instruments.js"></script>
   <script src="navigation.js"></script>
-  <script type="module" src="moon-viewer.js"></script>
+  <script type="module" src="moon-viewer.js?v=astronaut"></script>
 </body>
 </html>
