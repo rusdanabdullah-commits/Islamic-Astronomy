@@ -1305,6 +1305,7 @@
     }
 
     function closeModal(clearRoute = true) {
+      closeCalculationWorksheet();
       document.getElementById('stellariumFrame')?.remove();
       document.getElementById('instrument-3d-host')?.dispatchEvent(new Event('instrument-close'));
       if (clearRoute && sections.has(location.hash.slice(1))) {
@@ -2364,6 +2365,7 @@
        ==================================================================== */
     function openModal(sectionKey) {
       if (!sections.has(sectionKey)) return;
+      closeCalculationWorksheet();
       if (location.hash !== '#' + sectionKey) history.pushState({alfalakMenuEntry: true}, '', '#' + sectionKey);
       if (!document.body.classList.contains('dialog-open')) previousFocus = document.activeElement;
       document.body.classList.add('dialog-open');
@@ -2841,11 +2843,11 @@
           <div id="customPrayerAnglesRow" class="form-row" style="display:none;background:rgba(0,0,0,0.4);padding:14px;border-radius:14px;border:1px solid rgba(238,127,32,0.35);">
             <div class="form-group">
               <label>กำหนดมุมกดซุบฮิ (Fajr AIT องศาใต้ขอบฟ้า)</label>
-              <input type="number" id="customFajrAngle" class="seaglass-input" value="18.0" min="10" max="24" step="0.5" onchange="updatePrayerView()" />
+              <input type="number" id="customFajrAngle" class="seaglass-input" value="18.0" min="10" max="24" step="0.5" oninput="updatePrayerView()" />
             </div>
             <div class="form-group">
               <label>กำหนดมุมกดอิชาอ์ (Isha AIT องศาใต้ขอบฟ้า)</label>
-              <input type="number" id="customIshaAngle" class="seaglass-input" value="18.0" min="10" max="24" step="0.5" onchange="updatePrayerView()" />
+              <input type="number" id="customIshaAngle" class="seaglass-input" value="18.0" min="10" max="24" step="0.5" oninput="updatePrayerView()" />
             </div>
           </div>
 
@@ -3230,6 +3232,7 @@
     addEventListener('hashchange', syncRoute);
     addEventListener('DOMContentLoaded', syncRoute);
     document.addEventListener('keydown', event => {
+      if (document.querySelector('#calculationWorksheet[open]')) return;
       const hub = document.querySelector('#startHubBackdrop.is-open');
       const modalOpen = document.body.classList.contains('dialog-open');
       if (event.key === 'Escape' && (hub || modalOpen)) {

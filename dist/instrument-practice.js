@@ -100,13 +100,30 @@ function attachInstrumentPractice(lab, context) {
       <p>เงาแท่งตั้งฉากขณะนี้: ${current === null ? '— ดวงอาทิตย์อยู่ใต้ขอบฟ้า' : current.toFixed(3) + ' เท่าของความสูงแท่ง'}</p>
       <dl class="instrument-readings">${events.map(([title, offset]) => `<div><dt>${title}</dt><dd>${at(offset)}</dd></div>`).join('')}</dl>
       ${calculationSteps('instrumentWorking', [
-        ['อ่านเที่ยงสุริยคติ', `φ = ${calculationNumber(latitude)}° และ h₀ = ${calculationNumber(altitude, 2)}° ได้ z = 90° − h₀ = ${calculationNumber(90 - altitude, 2)}° ดวงอาทิตย์อยู่ทาง${north ? 'เหนือ' : 'ใต้'} จึงใช้ δ = φ ${north ? '+' : '−'} z = ${calculationNumber(declination, 2)}° เที่ยงที่บันทึกคือ ${at(0)}`],
-        ['คำนวณเงาและอัศริ', `เงาเที่ยงต่อความสูงแท่ง = tan z = ${calculationNumber(values.noonShadow)} เพิ่ม ${n} เท่าเป็น ${calculationNumber(values.noonShadow + n)} ได้มุมอัศริ h = arctan(1 / ${calculationNumber(values.noonShadow + n)}) = ${calculationNumber(values.asrAltitude, 2)}°`],
+        ['อ่านเที่ยงสุริยคติ', workingLines(
+          `φ = ${calculationNumber(latitude)}°, h₀ = ${calculationNumber(altitude, 3)}°`,
+          `z = 90° − ${calculationNumber(altitude, 3)}° ≈ ${calculationNumber(90 - altitude, 3)}°`,
+          `δ = φ ${north ? '+' : '−'} z = ${calculationNumber(latitude)}° ${north ? '+' : '−'} ${calculationNumber(90 - altitude, 3)}° ≈ ${calculationNumber(declination, 3)}°`,
+          `T₀ = ${minute}/60 ≈ ${calculationNumber(minute / 60, 6)} h → ${at(0)}`,
+        ) + `<p>ดวงอาทิตย์อยู่ทาง${north ? 'เหนือ' : 'ใต้'}ของจุดเหนือศีรษะขณะผ่านเมริเดียน</p>`],
+        ['คำนวณเงาและอัศริ', workingLines(
+          `เงาเที่ยง / ความสูง = tan(${calculationNumber(90 - altitude, 3)}°) ≈ ${calculationNumber(values.noonShadow, 6)}`,
+          `เงาเป้าหมาย / ความสูง ≈ ${calculationNumber(values.noonShadow, 6)} + ${n} ≈ ${calculationNumber(values.noonShadow + n, 6)}`,
+          `h อัศริ = arctan[1 / ${calculationNumber(values.noonShadow + n, 6)}] ≈ ${calculationNumber(values.asrAltitude, 3)}°`,
+        )],
         ...events.map(([title, offset], i) => {
+          if (i === 1) return [title, workingLines(`H = 0° → T = T₀ = ${at(0)}`) + '<p>แบบฝึกใช้เที่ยงจริงเป็นจุดอ้างอิงก่อนเผื่อเวลาซุฮ์ริ</p>'];
           const h = [-Number(fajr.value), altitude, values.asrAltitude, -.833, -Number(isha.value)][i];
-          return [title, `ใช้ h = ${calculationNumber(h, 3)}° ใน cos H = (sin h − sin φ sin δ) / (cos φ cos δ) มุมชั่วโมงพร้อมเครื่องหมาย = ${calculationNumber(offset * 15, 3)}° จึงต่างจากเที่ยง ${calculationNumber(offset * 60, 2)} นาที ได้ <strong>${at(offset)}</strong>`];
+          const rad = instrumentRadians;
+          const cosH = (Math.sin(h * rad) - Math.sin(latitude * rad) * Math.sin(declination * rad)) / (Math.cos(latitude * rad) * Math.cos(declination * rad));
+          return [title, workingLines(
+            'cos H = (sin h − sin φ × sin δ) / (cos φ × cos δ)',
+            `cos H = [sin(${calculationNumber(h, 3)}°) − sin(${calculationNumber(latitude)}°) × sin(${calculationNumber(declination, 3)}°)] / [cos(${calculationNumber(latitude)}°) × cos(${calculationNumber(declination, 3)}°)] ≈ ${calculationNumber(cosH, 8)}`,
+            `H = ${i === 0 ? '−' : ''}arccos(${calculationNumber(cosH, 8)}) ≈ ${calculationNumber(offset * 15, 4)}°`,
+            `T = T₀ + H/15 ≈ ${calculationNumber(minute / 60, 6)} + (${calculationNumber(offset * 15, 4)})/15 h → <strong>${at(offset)}</strong>`,
+          )];
         }),
-      ], 'แบบฝึกใช้ค่ามุมที่บันทึกและถือเดคลิเนชันคงที่ ตามหลักสามเหลี่ยมทรงกลมในหนังสืออัลฟาลัก')}`;
+      ], 'แบบฝึกใช้ค่ามุมที่บันทึกและถือเดคลิเนชันคงที่ ดูสูตรมุมชั่วโมงตามเอกสารดาราศาสตร์อิสลามของ ผศ.ดร.นารีมัส เจะและ หน้า 12–17')}`;
   }
 
   practice.querySelector('[data-ritual=noon]').addEventListener('click', () => {

@@ -527,19 +527,32 @@ function renderInstrumentsModal(container) {
     let hint = 'ดวงอาทิตย์อยู่ใต้ขอบฟ้าหรือที่ขอบฟ้า ลองเปลี่ยนเวลา';
     if (mode === 'quadrant') {
       const radians = angle * instrumentRadians;
-      working = ['สเกลรูบูอฺ', `θ = ${angle.toFixed(1)}° หรือ ${radians.toFixed(5)} เรเดียน แทนค่าใน 60 sin θ = ${(60 * Math.sin(radians)).toFixed(2)} และ 60 cos θ = ${(60 * Math.cos(radians)).toFixed(2)}`];
+      working = ['สเกลรูบูอฺ', workingLines(
+        `θ = ${angle.toFixed(1)}° ≈ ${radians.toFixed(5)} rad`,
+        `60 sin θ = 60 × sin(${angle.toFixed(1)}°) ≈ ${(60 * Math.sin(radians)).toFixed(2)}`,
+        `60 cos θ = 60 × cos(${angle.toFixed(1)}°) ≈ ${(60 * Math.cos(radians)).toFixed(2)}`,
+      )];
       readings.push(['มุมที่อ่านจากสายดิ่ง', angle.toFixed(1) + '°'], ['60 sin θ', (60 * Math.sin(radians)).toFixed(2)], ['60 cos θ', (60 * Math.cos(radians)).toFixed(2)]);
       if (sun.alt > 0) hint = Math.abs(sun.alt - angle) <= 1 ? 'แนวเล็งตรงแล้ว ลองอ่านมุมที่สายดิ่งตัดสเกล' :
         sun.alt > angle ? 'เงยแนวเล็งขึ้นอีกเล็กน้อย' : 'ลดมุมเงยของแนวเล็งลง';
     } else if (mode === 'astrolabe') {
-      working = ['เวลาอ่านจากแผ่นดาว', `เมื่อแผ่นดาวเอียงเป็นมุมชั่วโมง H = ${rete.toFixed(1)}° ใช้เวลา = 12 + H/15 = ${(12 + rete / 15).toFixed(4)} ชั่วโมง หรือ ${formatTimeHM(12 + rete / 15)}`];
+      working = ['เวลาอ่านจากแผ่นดาว', workingLines(
+        `H = ${rete.toFixed(1)}°`,
+        `T = 12 + H/15 = 12 + (${rete.toFixed(1)})/15 ≈ ${(12 + rete / 15).toFixed(4)} h → ${formatTimeHM(12 + rete / 15)}`,
+      )];
       readings.push(['มุมที่แขนเล็งอ่านได้', angle.toFixed(1) + '°'], ['เวลาที่อ่านจากแผ่นดาว', formatTimeHM(12 + rete / 15)], ['เวลาสุริยคติอ้างอิง', formatTimeHM(actual.solarHours)]);
       if (sun.alt > 0) hint = Math.abs(sun.alt - angle) > 2 ? 'เริ่มจากปรับแขนเล็งฝั่งซ้ายให้ตรงกับดวงอาทิตย์' :
         Math.abs(signedDegrees(rete - sun.hourAngle)) > 3 ? 'หมุนจุดสีทองบนแผ่นดาวให้ทับวงฟ้า' : 'จัดแนวทั้งสองด้านได้แล้ว ลองเทียบเวลาในช่องผลอ่าน';
     } else {
       const shadow = dialShadow(sun, province.lat, angle);
       working = ['อ่านจากเงาของเข็ม', shadow
-        ? `ใช้ละติจูด φ = ${province.lat.toFixed(4)}° มุมเงย h = ${sun.alt.toFixed(2)}° มุมทิศ ${sun.az.toFixed(2)}° และมุมหมุนหน้าปัด ${angle.toFixed(1)}° ฉายเงาสู่แกนหน้าปัดได้ E = ${shadow.dialEast.toFixed(5)} และ N = ${shadow.dialNorth.toFixed(5)} จากนั้น H = atan2(E / sin φ, N) และเวลา = 12 + H°/15 = ${shadow.hour.toFixed(4)} ชั่วโมง หรือ ${formatTimeHM(shadow.hour)}`
+        ? workingLines(
+          `φ = ${province.lat.toFixed(4)}°, h = ${sun.alt.toFixed(2)}°, A = ${sun.az.toFixed(2)}°, θ = ${angle.toFixed(1)}°`,
+          'e = cos φ sin θ − sin φ sin A cot h, n = cos φ cos θ − sin φ cos A cot h',
+          `e ≈ ${shadow.east.toFixed(6)}, n ≈ ${shadow.north.toFixed(6)}`,
+          `E = e cos θ − n sin θ ≈ ${shadow.dialEast.toFixed(6)}, N = e sin θ + n cos θ ≈ ${shadow.dialNorth.toFixed(6)}`,
+          `T = 12 + atan2(E / sin φ, N)/15 ≈ ${shadow.hour.toFixed(5)} h → ${formatTimeHM(shadow.hour)}`,
+        ) + '<p>A เป็นมุมทิศดวงอาทิตย์ θ เป็นมุมหมุนหน้าปัด ใช้ผล atan2 เป็นองศา</p>'
         : 'เมื่อดวงอาทิตย์อยู่ใต้ขอบฟ้า แบบจำลองไม่มีเงาให้ใช้คำนวณเวลา'];
       readings.push(['หน้าปัดคลาดจากเหนือจริง', angle.toFixed(1) + '°'], ['เวลาที่อ่านจากเงา', shadow ? formatTimeHM(shadow.hour) : '—'], ['เวลาสุริยคติอ้างอิง', formatTimeHM(actual.solarHours)]);
       if (shadow) hint = Math.abs(angle) <= 2 ? 'หน้าปัดตรงกับเหนือจริงแล้ว · เวลาสุริยคติอาจต่างจากนาฬิกามาตรฐาน' : 'ลองหมุนหน้าปัดให้ N ตรงกับเหนือจริง แล้วเทียบเวลาอ่านจากเงา';
