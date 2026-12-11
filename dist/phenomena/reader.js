@@ -1,6 +1,7 @@
 const eclipseSafety = 'https://science.nasa.gov/eclipses/safety/';
 const nasaEclipses = 'https://science.nasa.gov/eclipses/types/';
 const nasaEclipseCatalog = 'https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html';
+const phenomenaCalendarDay = time => new Intl.DateTimeFormat('th-TH-u-ca-gregory', {dateStyle: 'medium', timeZone: 'UTC'}).format(time.date);
 const eclipseKinds = {partial: 'บางส่วน', annular: 'วงแหวน', total: 'เต็มดวง', hybrid: 'ผสม', penumbral: 'เงามัว'};
 const phenomenaTime = (time, zone = 'Asia/Bangkok') => new Intl.DateTimeFormat('th-TH-u-ca-gregory', {
   dateStyle: 'medium', timeStyle: 'short', timeZone: zone,
@@ -48,22 +49,26 @@ async function phenomenaCalendar(target) {
     if(!target.isConnected) return;
     const today=new Date(Date.now()+7*3600000);
     const months=Array.from({length:12},(_,index)=>`<option value="${index+1}">${new Intl.DateTimeFormat('th-TH',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2026,index,1)))}</option>`).join('');
+    const sites=THAI_PROVINCES.map(({name,lat,lon})=>new Option(name,`${lat},${lon}`).outerHTML).join('');
     target.innerHTML=`<form class="reader-controls phen-query">
       <label>ปี ค.ศ.<input name="year" type="number" min="1800" max="2199" required value="${today.getUTCFullYear()}"></label>
       <label>เดือน<select name="month"><option value="0">ทั้งปี</option>${months}</select></label>
       <label>ประเภท<select name="type"><option value="">ทั้งหมด</option>${Object.entries(calendarTypes).map(([id,title])=>`<option value="${id}">${title}</option>`).join('')}</select></label>
+      <label>จังหวัดที่ใช้ตรวจขอบฟ้า<select name="site">${sites}</select></label>
       <button class="reader-action" type="submit">แสดงเหตุการณ์</button>
     </form>
     <p class="reader-meta">วันในตัวกรองอิงเวลาไทย (UTC+7) ตารางใช้ Astronomy Engine สำหรับเหตุการณ์ที่มีเวลาคำนวณได้ แผนที่คราสหรือการเห็นในพื้นที่ให้ตรวจจากบทเรียนที่เกี่ยวข้อง</p>
     <div data-phen-events aria-live="polite"></div>`;
     const form=target.querySelector('form'),list=target.querySelector('[data-phen-events]');
     form.elements.month.value=today.getUTCMonth()+1;
+    form.elements.site.value='13.7563,100.5018';
     function refresh() {
       try {
-        const rows=calendarEvents(astronomy,form.elements.year.valueAsNumber,+form.elements.month.value,form.elements.type.value);
+        const [lat,lon]=form.elements.site.value.split(',').map(Number);
+        const rows=calendarEvents(astronomy,form.elements.year.valueAsNumber,+form.elements.month.value,form.elements.type.value,{lat,lon});
         list.innerHTML=rows.length ? `<ol class="phen-calendar-list">${rows.map(event=>`<li>
-          <a href="#phenomena/${event.id}">${event.title}</a> · ICT ${phenomenaTime(event.time)} · UTC ${phenomenaTime(event.time,'UTC')}
-          <small>${event.notes}${event.faith ? ' · '+event.faith:''}</small></li>`).join('')}</ol>` : '<p>ไม่พบเหตุการณ์ที่ตรงกับช่วงและประเภทนี้</p>';
+          <a href="#phenomena/${event.id}">${event.title}</a> · ${event.dateOnly ? phenomenaCalendarDay(event.time) : `ICT ${phenomenaTime(event.time)} · UTC ${phenomenaTime(event.time,'UTC')}`}
+          <small>${event.notes}${event.faith ? ' · '+event.faith:''}${event.source ? ` · <a href="${event.source}">บัญชี IMO</a>`:''}</small></li>`).join('')}</ol>` : '<p>ไม่พบเหตุการณ์ที่ตรงกับช่วงและประเภทนี้</p>';
       } catch { list.textContent='ยังคำนวณปฏิทินไม่ได้สำหรับช่วงเวลานี้'; }
     }
     form.addEventListener('submit',event=>{event.preventDefault();refresh();});

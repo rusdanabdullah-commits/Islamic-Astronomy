@@ -39,6 +39,23 @@ function bindLunarContacts(container) {
   });
 }
 
+function phenomenonPrayerPractice(kind) {
+  if(kind==='twilight') return `<div class="phen-lesson-links">
+    <a class="reader-action" href="#prayer">เปิดเครื่องมือเวลาละหมาดและเปรียบเทียบเกณฑ์</a>
+  </div>`;
+  if(kind!=='lunar-eclipse') return '';
+  return `<details class="reader-disclosure">
+    <summary><strong>ดูลำดับละหมาดคราสตามหะดีษของอาอิชะฮ์</strong></summary>
+    <p>ลำดับต่อไปนี้สรุปวิธีละหมาดคราสในรายงานเศาะฮีห์อัลบุคอรี 1046 มีสองร็อกอะฮ์ แต่ละร็อกอะฮ์มีการยืนอ่านสองช่วง รุกูอ์สองครั้ง และสุญูดสองครั้ง</p>
+    <ol class="phen-prayer-flow">
+      <li><strong>ร็อกอะฮ์ที่ 1</strong><span>ยืนอ่าน → รุกูอ์ → ยืนอ่าน → รุกูอ์ → ยืนขึ้น → สุญูดสองครั้ง</span></li>
+      <li><strong>ร็อกอะฮ์ที่ 2</strong><span>ยืนอ่าน → รุกูอ์ → ยืนอ่าน → รุกูอ์ → ยืนขึ้น → สุญูดสองครั้ง → จบละหมาด</span></li>
+    </ol>
+    <p>รายงานอัลบุคอรี 1043 กล่าวถึงการละหมาดและวิงวอนเมื่อเห็นคราส และรายงาน 1044 กล่าวถึงการระลึกถึงอัลลอฮ์ ตักบีร ละหมาด และให้ทาน การกำหนดช่วงปฏิบัติ รูปแบบญะมาอะฮ์หรือรายบุคคล และรายละเอียดตามมัซฮับให้ตรวจจากมัสยิดหรือผู้รู้ในพื้นที่</p>
+    <ul><li><a href="https://sunnah.com/bukhari:1046">เศาะฮีห์อัลบุคอรี 1046 · รายงานโดยอาอิชะฮ์</a></li><li><a href="https://sunnah.com/bukhari:1044">เศาะฮีห์อัลบุคอรี 1044</a></li></ul>
+  </details>`;
+}
+
 function phenomenonFaith(lesson) {
   if (!lesson.faith) return '';
   const [title,context]=lesson.faith;
@@ -48,6 +65,7 @@ function phenomenonFaith(lesson) {
     <p>${context}</p>
     ${verses.length ? renderCosmologyVerses(verses) : ''}
     ${lesson.verses?.some(([ref])=>ref==='2:187') ? `<figure class="reader-verse"><figcaption>ซูเราะฮ์อัล-บะเกาะเราะฮ์ <bdi lang="ar" dir="rtl">البقرة</bdi> · <a href="https://quran.com/2:187">2:187</a> · คำแปลศูนย์กษัตริย์ฟะฮัด</figcaption><blockquote class="reader-arabic" lang="ar" dir="rtl">${quranText(twilightVerse[0])}</blockquote><p>${quranText(twilightVerse[1])}</p></figure>` : ''}
+    ${phenomenonPrayerPractice(lesson.practice)}
     ${lesson.hadith ? phenomenaEclipseHadith() : ''}
     <p class="reader-meta">ตัวบทและคำแปลอ้างอิงตามที่ระบุประกอบแต่ละรายการ บทอธิบายเรื่องการปฏิบัติในหน้านี้รอการตรวจเฉพาะทางจากผู้รู้ศาสนา</p>
   </section>`;
@@ -80,7 +98,11 @@ function renderExtendedPhenomenon(container,item) {
       ${lesson.mechanism.map(([title,body],index)=>`<details class="reader-disclosure"${index===0?' open':''}><summary><strong>${title}</strong></summary><p>${body}</p></details>`).join('')}
     </section>
     ${gallery.length>1 ? `<section class="reader-prose phen-lesson-section"><h4>ภาพถ่ายเปรียบเทียบ</h4><div class="phen-gallery">${gallery.slice(1).map(id=>phenomenaImage(id,true)).join('')}</div></section>` : ''}
-    <section class="reader-prose phen-lesson-section"><h4>วิธีสังเกต</h4><p>${lesson.observe}</p></section>
+    <section class="reader-prose phen-lesson-section"><h4>วิธีสังเกต</h4>
+      ${item.id==='planetary-transit' ? `<aside class="phen-safety"><strong>ใช้แผ่นกรองที่หน้าช่องรับแสง</strong><p>กล้องโทรทรรศน์ กล้องสองตา และกล้องถ่ายภาพต้องใช้แผ่นกรองแสงอาทิตย์ที่ออกแบบมาสำหรับอุปกรณ์นั้น ติดด้านหน้าตลอดเหตุการณ์</p><a href="${eclipseSafety}">แนวทางความปลอดภัยในการดูดวงอาทิตย์ของ NASA</a></aside>` : ''}
+      <p>${lesson.observe}</p>
+      ${item.id==='lunar-phases' ? '<a class="reader-action" href="#hilal">เปิดเครื่องมือคาดการณ์หิลาล</a>' : ''}
+    </section>
     ${phenomenonFaith(lesson)}
     <section class="reader-prose phen-lesson-section">
       <h4>แหล่งอ้างอิง</h4>

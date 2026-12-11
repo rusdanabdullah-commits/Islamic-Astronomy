@@ -89,3 +89,41 @@ test('a year of full moons occupies plausible distances and calendars filter in 
   const july=calendarEvents(A,2026,7);
   for(const event of july) assert.equal(new Date(+event.time.date+7*3600000).getUTCMonth(),6);
 });
+
+test('the 2020 Jupiter–Saturn closest approach agrees with the NASA image record', async () => {
+  const {nextApparentApproach}=await import('../dist/phenomena/event-geometry.mjs');
+  // https://images.nasa.gov/details/NHQ202012210003 reports 0.1° on December 21.
+  const start=date('2020-12-01T00:00:00Z'), end=date('2021-01-01T00:00:00Z');
+  const event=nextApparentApproach(A,'Jupiter','Saturn',start,end);
+  assert.equal(event.date.toISOString().slice(0,10),'2020-12-21');
+  near(event.separation,.1,.005);
+  assert.equal(nextApparentApproach(A,'Saturn','Saturn',start,end),null);
+});
+
+test('topocentric transit contacts remain ordered and mark daylight independently', async () => {
+  const {transitContacts}=await import('../dist/phenomena/event-geometry.mjs');
+  const transit=A.SearchTransit('Mercury',date('2019-11-01'));
+  const washington=transitContacts(A,'Mercury',transit,{lat:38.9,lon:-77.04});
+  assert.deepEqual(washington.map(row=>row.name),['I','II','สูงสุด','III','IV']);
+  assert.ok(washington.every((row,i)=>row.altitude>0 && (!i || +row.time>+washington[i-1].time)));
+  near(+washington[0].time,+transit.start.date,240000);
+  near(+washington.at(-1).time,+transit.finish.date,240000);
+  const bangkok=transitContacts(A,'Mercury',transit,sample);
+  assert.ok(bangkok.every(row=>row.altitude<0));
+});
+
+test('the calendar distinguishes local solar visibility and reports only sourced meteor dates', () => {
+  const dallas=calendarEvents(A,2024,4,'solar-eclipse',{lat:32.78,lon:-96.8});
+  const thailand=calendarEvents(A,2024,4,'solar-eclipse');
+  assert.match(dallas[0].notes,/ที่พิกัดนี้เห็นคราสเต็มดวง/);
+  assert.match(thailand[0].notes,/อยู่นอกบริเวณ/);
+  const kaaba=calendarEvents(A,2026,5,'sun-over-kaaba',sample);
+  assert.equal(kaaba[0].time.date.toISOString().slice(5,10),'05-28');
+  assert.match(kaaba[0].notes,/เหนือขอบฟ้า/);
+  assert.equal(calendarEvents(A,2025,8,'meteor-shower').length,0);
+  for (const [year,day] of [[2026,'03'],[2027,'04']]) {
+    const events=calendarEvents(A,year,1,'meteor-shower');
+    assert.equal(events[0].time.date.toISOString().slice(8,10),day);
+    assert.ok(events[0].dateOnly && events[0].source.endsWith(`cal${year}.pdf`));
+  }
+});

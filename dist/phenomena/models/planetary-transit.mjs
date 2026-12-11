@@ -1,5 +1,6 @@
+import {transitContacts} from '../event-geometry.mjs';
 import {
-  hypot, n, clock, range, pick, color, scene, views, cached, planetaryView,
+  hypot, n, clock, range, pick, color, scene, views, cached, planetaryView, vec, sin, rad,
 } from '../phenomena-science.mjs';
 
 export default {
@@ -12,12 +13,31 @@ export default {
       m.front=true;
       m.ball([0,1.38,0],1,color.sun,'จานดวงอาทิตย์',{unlit:true,depth:.04});
       m.ball([s.position,1.38+s.impact,.12],Math.max(.04,radius),0x111827,s.body,{unlit:true,depth:.12});
-    } else planetaryView(m,A,state.time,s.body);
+    } else {
+      planetaryView(m,A,state.time,s.body);
+      const tilt=s.body==='Mercury'?7.005:3.395;
+      const ring=s.body==='Mercury'?.76:1.42;
+      const node=s.body==='Mercury'?48.3:76.7;
+      const path=Array.from({length:87},(_,index)=>{
+        const argument=index*360/86;
+        return vec(argument+node,tilt*sin(rad(argument)),ring);
+      });
+      m.line(path,color.gold,.82);
+      for(const bearing of [node,node+180])m.ball(vec(bearing,0,ring),.048,color.axis,'จุดตัดระนาบ',{unlit:true});
+      m.metric('วงโคจรเชิงสาธิต · ความเอียงโดยประมาณ',n(tilt,3)+'°');
+    }
     const r=hypot(s.position,s.impact);
     m.metric('สถานะจาน',r>1+radius?'นอกจาน':r>1-radius?'กำลังสัมผัสขอบ':'อยู่บนจาน');
-    const crossing=level=>level>s.impact?n(Math.sqrt(level**2-s.impact**2),4):'—';
-    m.metric('สัมผัส I / IV · |x|',crossing(1+radius));m.metric('สัมผัส II / III · |x|',crossing(1-radius));
+    const crossing=(level,sign)=>level>=s.impact?n(sign*Math.sqrt(level**2-s.impact**2),4):'—';
+    for(const [name,level,sign] of [['I',1+radius,-1],['II',1-radius,-1],['III',1-radius,1],['IV',1+radius,1]]){
+      m.metric(`สัมผัส ${name} · พิกัด x จำลอง`,crossing(level,sign));
+    }
+    m.metric('ระยะเยื้องที่ใกล้ศูนย์สุด · x = 0',n(s.impact,3));
     const event=cached(['transit',s.body,+state.time].join(':'),()=>A.SearchTransit(s.body,state.time));
-    m.metric('เหตุการณ์จริงถัดไป · เริ่ม / สูงสุด / สิ้นสุด',[event.start,event.peak,event.finish].map(t=>clock(t.date)).join(' / '));return m;
+    m.metric('เหตุการณ์จริงถัดไป · ศูนย์โลก เริ่ม / สูงสุด / สิ้นสุด',[event.start,event.peak,event.finish].map(t=>clock(t.date)).join(' / '));
+    const local=cached(['topotransit',s.body,+event.peak.date,state.lat,state.lon].join(':'),()=>transitContacts(A,s.body,event,state));
+    for(const row of local) m.metric(`ตามพิกัด · ${row.name}`,`${clock(row.time)} · มุมเงย ${n(row.altitude,1)}°${row.altitude<0?' · ใต้ขอบฟ้า':''}`);
+    if(!local.length) m.metric('ตามพิกัด','ไม่พบการซ้อนทับของจานจากค่าที่เลือก');
+    return m;
   },
 };

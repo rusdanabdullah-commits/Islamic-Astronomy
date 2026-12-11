@@ -41,6 +41,15 @@ export function horizontal(A, body, time, lat, lon) {
   const eq=A.Equator(body,time,observer,true,true);
   return {...A.Horizon(time,observer,eq.ra,eq.dec), dec:eq.dec, hour:A.HourAngle(body,time,observer)*15, distance:eq.dist};
 }
+export function brightLimbAngle(object, sun, fallback=0) {
+  const az=rad(object.azimuth), alt=rad(object.altitude);
+  const sunlight=vec(sun.azimuth,sun.altitude);
+  const localRight=[cos(az),0,-sin(az)];
+  const localUp=[-sin(alt)*sin(az),cos(alt),-sin(alt)*cos(az)];
+  const right=dot(sunlight,localRight), up=dot(sunlight,localUp);
+  return hypot(right,up)>1e-7?atan2(up,right):fallback;
+}
+
 export function bearing(lat,lon,lat2,lon2) {
   const a=rad(lat), b=rad(lat2), d=rad(lon2-lon);
   return angle(deg(atan2(sin(d),cos(a)*Math.tan(b)-sin(a)*cos(d))));
@@ -86,26 +95,24 @@ function equatorialBody(A,model,time,observer,name='Moon') {
   const site=horizontal(A,name,time,observer.lat,observer.lon);
   return {geo,ray,sun,info,site};
 }
-function angularDisc(model, title, fraction, sunAngle=0, tint=0xe9e4d7) {
-  const origin=[2.4,1.45,0];
-  const r=.62;
-  model.ball(origin,r,0x243244,title,{unlit:true});
-  // Longitude of the terminator is chosen from the illuminated fraction.
-  const cosine=Math.max(-1,Math.min(1,2*fraction-1));
+function angularDisc(model, title, fraction, angle=0, texture='moon', earthshine=.022) {
+  const origin=[2.05,1.35,.2], r=.73;
+  const tint=texture==='moon'?0xf2eee5:0xf7e0a2;
+  model.ball(origin,r,tint,title,{texture,illumination:{fraction,angle,earthshine}});
+  // Project the lit fraction separately for the WebGL-free diagram.
+  const cosine=2*fraction-1;
   for(let i=0;i<=32;i++){
-    const y=-r+i*2*r/32, m=Math.sqrt(Math.max(0,r*r-y*y));
-    const points=[];
-    for(let j=0;j<=12;j++){
-      const x=-cosine*m+(1+cosine)*m*j/12;
-      const z=Math.sqrt(Math.max(0,r*r-x*x-y*y))+.008;
-      points.push([origin[0]+x*cos(sunAngle)-y*sin(sunAngle),origin[1]+x*sin(sunAngle)+y*cos(sunAngle),z]);
-    }
-    model.line(points,tint,.82);
+    const y=-r+i*2*r/32, radius=Math.sqrt(Math.max(0,r*r-y*y));
+    const left=-cosine*radius,right=radius;
+    const rotate=x=>[origin[0]+x*cos(angle)-y*sin(angle),origin[1]+x*sin(angle)+y*cos(angle),origin[2]+.02];
+    model.line([rotate(left),rotate(right)],tint,.72);
+    model.lines.at(-1).fallback=true;
   }
 }
 function earthGlobe(model, sunDir, marker, target) {
   model.ball([0,0,0],1.15,color.earth,'โลก',{texture:'earth'});
   model.light=sunDir;
+  model.atmosphere={center:[0,0,0],radius:1.205,density:.58};
   model.ball(scale(sunDir,3.6),.42,color.sun,'ดวงอาทิตย์',{unlit:true});
   model.ball(scale(sunDir,1.17),.06,color.gold,'จุดใต้ดวงอาทิตย์',{unlit:true});
   if(marker) model.ball(scale(marker,1.2),.052,0xffffff,'ผู้สังเกต',{unlit:true});
@@ -190,15 +197,6 @@ export function fullMoons(A, year){
   });
 }
 
-const showers = {
-  quadrantids:{label:'ควอดแดรนทิดส์',ra:230,dec:49,velocity:41},
-  lyrids:{label:'ไลริดส์',ra:271,dec:34,velocity:49},
-  etaAquariids:{label:'อีตาอควอริดส์',ra:338,dec:-1,velocity:66},
-  orionids:{label:'โอไรออนิดส์',ra:95,dec:16,velocity:66},
-  perseids:{label:'เพอร์เซอิดส์',ra:48,dec:58,velocity:59},
-  geminids:{label:'เจมินิดส์',ra:112,dec:33,velocity:35},
-  leonids:{label:'ลีโอนิดส์',ra:152,dec:22,velocity:71},
-};
 export function haloMinimum(index, apex=60){
   return 2*deg(asin(index*sin(rad(apex/2))))-apex;
 }
@@ -226,6 +224,6 @@ export {
   AU, MOON, PI, acos, add, altitudeClass, angle, angularDisc, arc, asin,
   cached, clock, color, cos, deg, discOverlap, dot, earthGlobe, equatorialBody, floorPlane,
   horizontalCourse, hypot, instant, labelTime, lunarPhases, n, pick, planetaryView, planets, projectedPlanet,
-  rad, scale, scene, showers, sin, solarDayRange, solarShadow, timeSlide, unit, vector,
+  rad, scale, scene, sin, solarDayRange, solarShadow, timeSlide, unit, vector,
   views, xAt, zAt,
 };

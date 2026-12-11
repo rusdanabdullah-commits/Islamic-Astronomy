@@ -1,13 +1,13 @@
 import {createPhenomenaScene} from './scene.mjs';
+import {discMaterial, atmosphereMaterial} from './phenomena-shaders.mjs';
 
 export function mountModelView(stage, onLoss) {
   let labels=[];
   const annotations=document.createElement('div');
   annotations.className='phen-scene-labels';
   annotations.setAttribute('aria-hidden','true');
-  const engine = createPhenomenaScene(stage, {center:[0,.3,0], radius:11, portraitScale:12, pinch:true,
-    onRender(camera){
-      const width=stage.clientWidth, height=stage.clientHeight;
+  const engine = createPhenomenaScene(stage, {center:[0,.3,0], radius:11, portraitScale:12, pinch:true, smooth:true,
+    onRender(camera,width,height){
       const boxes=[];
       for(const {point,label,extent} of labels){
         const mark=point.clone().project(camera);
@@ -65,7 +65,7 @@ export function mountModelView(stage, onLoss) {
   }
 
   function render(model) {
-    if(current?.front!==model.front) engine.orient(model.front?{yaw:0,pitch:0}:{yaw:-.22,pitch:.48});
+    if(current?.front!==model.front) engine.orient(model.front?{yaw:0,pitch:0,zoom:model.frontZoom}:{yaw:-.22,pitch:.48});
     current = model;
     if(model.marks.length!==labels.length || model.marks.some((mark,index)=>mark[1]!==labels[index].label.textContent)){
       annotations.replaceChildren();
@@ -82,7 +82,7 @@ export function mountModelView(stage, onLoss) {
     for (const spec of model.spheres) {
       const map = surface(spec.texture);
       const Material = spec.unlit ? T.MeshBasicMaterial : T.MeshStandardMaterial;
-      const material = new Material({color:map ? 0xffffff : spec.c, map});
+      const material = spec.illumination||spec.eclipse?discMaterial(T,spec,map):new Material({color:map ? 0xffffff : spec.c, map});
       const ball = new T.Mesh(globe,material);
       ball.position.set(...spec.p);
       ball.rotation.y=spec.rotation || 0;
@@ -90,10 +90,26 @@ export function mountModelView(stage, onLoss) {
       objects.push(ball);
       root.add(ball);
     }
-    for (const line of model.lines) {
-      if (line.points.length < 2) continue;
-      const geometry = new T.BufferGeometry().setFromPoints(line.points.map(point=>new T.Vector3(...point)));
-      const stroke = new T.Line(geometry,new T.LineBasicMaterial({color:line.c,transparent:line.alpha<1,opacity:line.alpha}));
+    if(model.atmosphere){
+      const {center,radius,density}=model.atmosphere;
+      const shell = new T.Mesh(globe,atmosphereMaterial(T,center,model.light??[0,0,1],density));
+      shell.position.set(...center);
+      shell.scale.setScalar(radius);
+      objects.push(shell);
+      root.add(shell);
+    }
+    const segments=new Map();
+    for(const {c,alpha,points,fallback} of model.lines){
+      if(fallback||points.length<2) continue;
+      const opacity=Math.round(alpha*20)/20;
+      const bucket=segments.get(`${c}/${opacity}`)??{points:[],c,opacity};
+      for(let i=1;i<points.length;i++) bucket.points.push(...points[i-1],...points[i]);
+      segments.set(`${c}/${opacity}`,bucket);
+    }
+    for(const {points,c,opacity} of segments.values()){
+      const geometry=new T.BufferGeometry();
+      geometry.setAttribute('position',new T.Float32BufferAttribute(points,3));
+      const stroke=new T.LineSegments(geometry,new T.LineBasicMaterial({color:c,transparent:opacity<1,opacity}));
       objects.push(stroke);
       root.add(stroke);
     }

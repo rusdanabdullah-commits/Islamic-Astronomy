@@ -1,5 +1,5 @@
 import {
-  PI, n, arc, clock, DAY_MS, range, scene, labelTime, instant, lunarPhases, equatorialBody, angularDisc,
+  n, arc, clock, DAY_MS, horizontal, brightLimbAngle, range, scene, labelTime, instant, lunarPhases, equatorialBody, angularDisc,
   views,
 } from '../phenomena-science.mjs';
 
@@ -11,7 +11,11 @@ export default {
     const {info,sun,site}=equatorialBody(A,m,t,state);
     m.light=sun;m.line(arc(2.3));
     const phase=A.MoonPhase(t);
-    if(s.view==='ground')angularDisc(m,'ส่วนสว่างที่เห็นจากโลก',info.phase_fraction,phase>180?PI:0);
+    if(s.view==='ground'){
+      m.front=true;
+      const sunAtSite=horizontal(A,'Sun',t,state.lat,state.lon);
+      angularDisc(m,'ส่วนสว่างที่เห็นจากโลก',info.phase_fraction,brightLimbAngle(site,sunAtSite));
+    }
     labelTime(m,t);
     m.metric('ดิถีตามมุมเฟส',lunarPhases[Math.round(phase/45)%8]);m.metric('มุมเฟส',n(phase)+'°');
     m.metric('ส่วนที่สว่าง',n(info.phase_fraction*100)+'%');m.metric('มุมเงย / มุมทิศ',`${n(site.altitude)}° / ${n(site.azimuth)}°`);
@@ -19,6 +23,15 @@ export default {
     const since=A.SearchMoonPhase(0,t,-31);
     const rises=A.SearchRiseSet('Moon',observer,1,t,2);
     const sets=A.SearchRiseSet('Moon',observer,-1,t,2);
+    const civilDate=new Date(+t+7*3600000).toISOString().slice(0,10);
+    const dayStart=new Date(civilDate+'T00:00:00+07:00');
+    const sunset=A.SearchRiseSet('Sun',observer,-1,dayStart,1);
+    const moonset=A.SearchRiseSet('Moon',observer,-1,dayStart,1);
+    if(sunset){
+      const sky=horizontal(A,'Moon',sunset.date,state.lat,state.lon);
+      m.metric('ขณะดวงอาทิตย์ตก · มุมเงยจันทร์ / มุมห่าง',`${n(sky.altitude)}° / ${n(A.AngleFromSun('Moon',sunset))}°`);
+      if(moonset)m.metric('เวลาจันทร์ตก − เวลาดวงอาทิตย์ตกในวันเดียวกัน',n((moonset.date-sunset.date)/60000,1)+' นาที');
+    }
     m.metric('มุมห่างดวงอาทิตย์',n(A.AngleFromSun('Moon',t))+'°');
     m.metric('อายุจันทร์จากการร่วมทิศ',since?n((+t-+since.date)/DAY_MS)+' วัน':'—');
     m.metric('จันทร์ขึ้น / ตกถัดไป',`${rises?clock(rises.date):'—'} / ${sets?clock(sets.date):'—'}`);

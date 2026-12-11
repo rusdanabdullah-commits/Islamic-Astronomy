@@ -15,17 +15,19 @@ export default {
     const moonColor=c==='เต็มดวง'?0xb34e31:0xd4c5ae;
     if(s.view==='ground'){
       m.front=true;
+      m.frontZoom=.78;
       m.line(arc(penumbra).map(([x,,z])=>[x,z,0]),color.gold);
       m.line(arc(umbra).map(([x,,z])=>[x,z,0]),0xa085e0);
-      m.ball([s.x,y,.05],moonRadius,moonColor,'ดวงจันทร์',{unlit:true,depth:.1});
+      m.marks.push([[0,penumbra+.11,0],'ขอบเงามัว'],[[-.74,-.9,0],'ขอบเงามืด']);
+      m.ball([s.x,y,.05],moonRadius,0xf0e5da,'ดวงจันทร์',{texture:'moon',eclipse:{center:[s.x,y],radii:[umbra,penumbra]}});
       for(let row=-.35;row<=.35;row+=.045) {
         const reach=Math.sqrt(moonRadius**2-row**2);
         let run=[];
         for(let v=-reach;v<=reach;v+=.026){
           if(hypot(s.x+v,y+row)<umbra)run.push([s.x+v,y+row,.09]);
-          else if(run.length){m.line(run,0x733e43);run=[];}
+          else if(run.length){m.line(run,0x733e43);m.lines.at(-1).fallback=true;run=[];}
         }
-        if(run.length)m.line(run,0x733e43);
+        if(run.length){m.line(run,0x733e43);m.lines.at(-1).fallback=true;}
       }
     }else{
       m.light=[-1,0,0];

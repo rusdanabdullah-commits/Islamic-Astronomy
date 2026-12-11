@@ -1,5 +1,6 @@
-import {fullMoons, solarNoonAlignment} from './phenomena-science.mjs';
+import {DAY_MS, fullMoons, solarNoonAlignment} from './phenomena-science.mjs';
 import {loadPhenomenonModel} from './models.mjs';
+import {nextApparentApproach} from './event-geometry.mjs';
 
 const utc = time => time.toISOString().slice(0,16).replace('T',' ')+' UTC';
 const bangkok = time => new Date(+time+7*3600000).toISOString().slice(0,16);
@@ -8,12 +9,15 @@ const project = ([x,y,z]) => [320+64*(x+.21*z),170-63*(y-.23*z)];
 const XY = point => project(point).map(x=>x.toFixed(1)).join(',');
 
 function fallback(model) {
-  return '<svg viewBox="0 0 640 340" aria-hidden="true">'+model.lines.map(line=>
-    `<polyline fill="none" stroke="${hue(line.c)}" opacity="${line.alpha}" points="${line.points.map(XY).join(' ')}"/>`).join('')+
-    [...model.spheres].sort((a,b)=>a.p[2]-b.p[2]).map(ball=>{
-      const [x,y]=project(ball.p);
-      return `<circle cx="${x}" cy="${y}" r="${ball.r*54}" fill="${hue(ball.c)}"/>`;
-    }).join('')+'</svg>';
+  const strokes=lines=>lines.map(line=>
+    `<polyline fill="none" stroke="${hue(line.c)}" opacity="${line.alpha}" points="${line.points.map(XY).join(' ')}"/>`).join('');
+  const balls=[...model.spheres].sort((a,b)=>a.p[2]-b.p[2]).map(ball=>{
+    const [x,y]=project(ball.p);
+    const color=ball.illumination?0x243244:ball.c;
+    return `<circle cx="${x}" cy="${y}" r="${ball.r*64}" fill="${hue(color)}"/>`;
+  }).join('');
+  return '<svg viewBox="0 0 640 340" aria-hidden="true">'+strokes(model.lines.filter(line=>!line.fallback))+balls+
+    strokes(model.lines.filter(line=>line.fallback))+'</svg>';
 }
 
 function graph([title,samples]) {
@@ -50,6 +54,12 @@ const timedControls = (provinceOptions, locate) => `<fieldset class="phen-time">
 function eventDate(A,key,state,values) {
   const t=state.time, year=t.getUTCFullYear();
   if(key==='newMoon') return A.SearchMoonPhase(0,t,31).date;
+  if(key==='closest'){
+    const event=nextApparentApproach(A,values.body,values.other,t,new Date(+t+400*DAY_MS));
+    if(!event) throw new RangeError('No minimum in the search window');
+    values.separation=event.separation;
+    return event.date;
+  }
   if(key==='venusPeak') return A.SearchPeakMagnitude('Venus',t).time.date;
   if(key==='venusElongation') return A.SearchMaxElongation('Venus',t).time.date;
   if(key==='opposition') return A.SearchRelativeLongitude(values.body,0,t).date;
@@ -242,7 +252,8 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
     }
     values=next;
     view?.reset();
-    find('step').textContent=`ขั้น ${step+1}/${count} · ${title} สังเกตฉากและค่าที่เปลี่ยน แล้วเลื่อนตัวควบคุมเพื่อเปรียบเทียบ`;
+    const result=dateKey==='closest'?` · มุมห่างต่ำสุดของรอบนี้ ${next.separation.toFixed(3)}° ณ ${utc(state.time)}`:'';
+    find('step').textContent=`ขั้น ${step+1}/${count} · ${title}${result} สังเกตฉากและค่าที่เปลี่ยน แล้วเลื่อนตัวควบคุมเพื่อเปรียบเทียบ`;
     sync();schedule();
   }
   find('prev').addEventListener('click',()=>guide(step-1),events);
