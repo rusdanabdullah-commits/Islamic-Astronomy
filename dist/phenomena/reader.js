@@ -175,11 +175,8 @@ function renderPhenomenaDirectory(container) {
 function phenomenaEclipseHadith() {
   return ['1043', '1046'].map(id => {
     const source = `https://sunnah.com/bukhari:${id}`;
-    const thai = skyHadithThai[source];
-    return `<details class="reader-disclosure"><summary><strong>อ่านเศาะฮีห์อัลบุคอรี ${id} · ${id === '1043' ? 'อัลมุฆีเราะฮ์ อิบนุ ชุอ์บะฮ์' : 'อาอิชะฮ์'}</strong></summary>
-      <blockquote lang="ar" dir="rtl" class="reader-arabic">${quranText(skyHadithArabic[source])}</blockquote>
-      <p>${quranText(thai.text)}</p>
-      <p class="reader-meta"><a href="${source}">ต้นฉบับภาษาอาหรับ</a> · <a href="${thai.url}">${thai.credit}</a></p>
+    return `<details class="reader-disclosure"><summary><strong>แหล่งหะดีษเศาะฮีห์อัลบุคอรี ${id} · ${id === '1043' ? 'อัลมุฆีเราะฮ์ อิบนุ ชุอ์บะฮ์' : 'อาอิชะฮ์'}</strong></summary>
+      <div class="reader-entry">${renderSkyHadithTexts(source, 'เศาะฮีห์อัลบุคอรี ' + id)}</div>
     </details>`;
   }).join('');
 }

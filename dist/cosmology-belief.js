@@ -195,7 +195,7 @@ function renderCosmologyBelief(container) {
       <div class="reader-prose reader-intro">
         <h3 id="cosmologyBeliefTitle">มุมมองต่อจักรวาลและความเชื่อ</h3>
         <p>เริ่มจากสิ่งที่นักวิชาการเสนอ ดูว่าหลักฐานตอบอย่างไร แล้วอ่านอายัตที่เกี่ยวข้องพร้อมคำแปลไทยในแต่ละบท เนื้อหาใช้เอกสารแปลอัสมาอฺฟิลกุรอานควบคู่กับแหล่งวิชาการและบทความต้นฉบับ</p>
-        <p class="reader-meta">ตัวบทอุษมานีและคำแปลไทยจากคลังเดิม อ้างอิง Quran.com และฉบับศูนย์กษัตริย์ฟะฮัด</p>
+        <p class="reader-meta">${quranSourceCredit}</p>
       </div>
       <div class="reader-controls belief-controls" role="search" aria-label="ค้นบทอ่านเรื่องจักรวาลและความเชื่อ">
         <label>ค้นบทอ่าน <input type="search" id="beliefSearch" placeholder="เช่น ไอน์สไตน์, CMB, 51:47"></label>
@@ -256,7 +256,7 @@ function renderCosmologyBelief(container) {
 
   const images = {
     3: ['cosmology-planck.webp', 'แผนที่รังสีไมโครเวฟพื้นหลังจากข้อมูลดาวเทียม Planck สีแสดงความต่างของอุณหภูมิ · ESA และ Planck Collaboration'],
-    10: ['sky-survey/m1.webp', 'เนบิวลาปู ซากซูเปอร์โนวาของดาวมวลมาก · Digitized Sky Survey 2 (CDS / STScI) ใช้เทียบกับชะตาของดาวคล้ายดวงอาทิตย์'],
+    10: ['cosmology-crab.webp', 'เนบิวลาปู ซากซูเปอร์โนวาของดาวมวลมาก · NASA, ESA และ Allison Loll/Jeff Hester (Arizona State University) · ขอบคุณ Davide De Martin'],
     5: ['webb-deep-field.webp', 'ภาพสนามลึกจริงของกระจุกกาแล็กซี SMACS 0723 · NASA, ESA, CSA, STScI'],
   };
   bindReadingDirectory(container, index => {

@@ -126,7 +126,7 @@ async function mountMoon() {
       const dt = Math.min(elapsed, .05);
       const reduced = reducedMotion.matches;
       motion.step(dt, reduced);
-      if (!drag?.active) idleFor += dt;
+      if (!drag) idleFor += dt;
       moon.quaternion.copy(motion.orientation);
       astronaut.pose(motion, dt, reduced, idleFor);
       render();
@@ -174,13 +174,10 @@ async function mountMoon() {
 
     stage.addEventListener('pointerdown', event => {
       if (!event.isPrimary || event.button !== 0) return;
-      const touch = event.pointerType === 'touch';
-      drag = {id: event.pointerId, x: event.clientX, y: event.clientY, active: !touch};
-      if (!touch) {
-        stage.setPointerCapture(event.pointerId);
-        stage.dataset.dragging = 'true';
-        motion.begin();
-      }
+      drag = {id: event.pointerId, x: event.clientX, y: event.clientY};
+      stage.setPointerCapture(event.pointerId);
+      stage.dataset.dragging = 'true';
+      motion.begin();
       idleFor = 0;
     }, {signal});
 
@@ -188,17 +185,6 @@ async function mountMoon() {
       if (drag?.id !== event.pointerId) return;
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
-      if (!drag.active) {
-        if (Math.abs(dy) > 9 && Math.abs(dy) >= Math.abs(dx)) {
-          finish(event);
-          return;
-        }
-        if (Math.abs(dx) < 8) return;
-        drag.active = true;
-        stage.setPointerCapture(event.pointerId);
-        stage.dataset.dragging = 'true';
-        motion.begin();
-      }
       const scale = 4.4 / Math.max(240, width);
       motion.drag(dx * scale, dy * scale, reducedMotion.matches);
       const sampleTime = Math.max(.012, (event.timeStamp - (drag.sample?.time ?? event.timeStamp - 16)) / 1000);

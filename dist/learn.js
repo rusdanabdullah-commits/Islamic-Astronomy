@@ -15,11 +15,11 @@ const learningActivities = {
       bindTafsirPanels(answer);
       const choose = index => {
         const [, key, topic] = topics[index];
-        const [ref, , arabic, thai] = QURAN_SKY_VERSES.find(verse => verse[0] === key);
+        const [ref, , arabic, thai] = quranVerseByRef.get(key);
         section.querySelectorAll('[data-verse-pick]').forEach(button => {
           button.setAttribute('aria-pressed', String(Number(button.dataset.versePick) === index));
         });
-        answer.innerHTML = `<p class="learn-caption">${quranAyahHeading(ref)}</p><blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote><p>${quranText(thai)}</p>${renderTafsirPanel(ref)}`;
+        answer.innerHTML = `<p class="learn-caption">${quranAyahHeading(ref)}</p><blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote><p>${quranText(thai)}</p><p class="reader-meta">${quranSourceCredit}</p>${renderTafsirPanel(ref)}`;
         const select = document.getElementById('verseTopic');
         select.value = String(topic);
         select.dispatchEvent(new Event('change'));

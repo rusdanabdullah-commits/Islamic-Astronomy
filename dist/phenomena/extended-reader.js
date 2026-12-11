@@ -65,12 +65,11 @@ function phenomenonPrayerPractice(kind) {
 function phenomenonFaith(lesson) {
   if (!lesson.faith) return '';
   const [title,context]=lesson.faith;
-  const verses=lesson.verses?.filter(([ref])=>ref!=='2:187') || [];
+  const verses=lesson.verses || [];
   return `<section class="reader-prose phen-lesson-section">
     <h4>ดาราศาสตร์อิสลาม · ${title}</h4>
     <p>${context}</p>
     ${verses.length ? renderCosmologyVerses(verses) : ''}
-    ${lesson.verses?.some(([ref])=>ref==='2:187') ? `<figure class="reader-verse"><figcaption>ซูเราะฮ์อัล-บะเกาะเราะฮ์ <bdi lang="ar" dir="rtl">البقرة</bdi> · <a href="https://quran.com/2:187">2:187</a> · คำแปลศูนย์กษัตริย์ฟะฮัด</figcaption><blockquote class="reader-arabic" lang="ar" dir="rtl">${quranText(twilightVerse[0])}</blockquote><p>${quranText(twilightVerse[1])}</p></figure>` : ''}
     ${phenomenonPrayerPractice(lesson.practice)}
     ${lesson.hadith ? phenomenaEclipseHadith() : ''}
     <p class="reader-meta">ตัวบทและคำแปลอ้างอิงตามที่ระบุประกอบแต่ละรายการ บทอธิบายเรื่องการปฏิบัติในหน้านี้รอการตรวจเฉพาะทางจากผู้รู้ศาสนา</p>

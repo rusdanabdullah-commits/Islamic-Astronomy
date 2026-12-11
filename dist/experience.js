@@ -31,19 +31,6 @@ function logicalCanvas(canvas, width, height, enlargement = 1) {
 
 let atlasRequest;
 let skyFieldRequest;
-const skySurveys = {
-  Orion: [['m42', 'เนบิวลานายพราน (M42)', 83.822, -5.39, 2.5]],
-  Cygnus: [['ngc7000', 'เนบิวลาอเมริกาเหนือ (NGC 7000)', 314.8, 44.35, 4]],
-  Sagittarius: [['m8', 'เนบิวลาทะเลสาบ (M8)', 270.90, -24.38, 3],
-    ['m20', 'เนบิวลาสามแฉก (M20)', 270.62, -23.02, 1.4]],
-  Serpens: [['m16', 'เนบิวลานกอินทรี (M16)', 274.70, -13.81, 1.6]],
-  Carina: [['ngc3372', 'เนบิวลากระดูกงูเรือ (NGC 3372)', 161.25, -59.86, 4]],
-  Taurus: [['m1', 'เนบิวลาปู (M1)', 83.63, 22.01, .55],
-    ['sh2-240', 'เนบิวลาสปาเกตตี (Sh2-240)', 84.65, 27.82, 4]],
-  Auriga: [['sh2-240', 'เนบิวลาสปาเกตตี (Sh2-240)', 84.65, 27.82, 4]],
-  Monoceros: [['ngc2237', 'เนบิวลาดอกกุหลาบ (NGC 2237)', 98.25, 4.95, 3]],
-  Perseus: [['ngc1499', 'เนบิวลาแคลิฟอร์เนีย (NGC 1499)', 60, 36.35, 4]]
-};
 const starNameMeanings = {
   Polaris: 'ดาวขั้วฟ้าเหนือ',
   Aldebaran: 'ผู้ติดตามกระจุกดาวลูกไก่',
@@ -91,7 +78,6 @@ async function openConstellationChart(disclosure, index) {
     if (!data) throw new Error('Group missing');
     const field = await loadSkyField();
     if (!disclosure.isConnected) return;
-    const surveys = skySurveys[group.en] ?? [];
     const names = data.stars.map((star, i) => star[2] || 'จุดดาว ' + (i + 1));
     content.innerHTML = `
       <canvas width="640" height="380" role="img" aria-label="เส้นเชื่อมดาวใน${group.th}"></canvas>
@@ -106,7 +92,6 @@ async function openConstellationChart(disclosure, index) {
       </div>
       <p class="star-chart-reading" aria-live="polite"></p>
       <details><summary>รายชื่อคู่ดาวที่เชื่อมกัน</summary><ul class="star-edge-list"></ul></details>
-      ${surveys.length ? `<p class="reader-meta">ภาพสำรวจ ${surveys.map(([, name]) => name).join(' · ')} จาก <a href="https://aladin.cds.unistra.fr/hips/">DSS2 สี / CDS</a> สีจากภาพถ่ายสำรวจ</p>` : ''}
       <p class="reader-meta">ตำแหน่งดาวและอันดับความสว่างปรากฏจากแค็ตตาล็อก · แสงวิบวับเป็นภาพจำลอง ·
         <a href="https://astronomycenter.net/pdf/polasik.pdf">ที่มาชื่อดาวเข็มขัดนายพราน</a> ·
         <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">D3-Celestial</a> ·
@@ -124,7 +109,6 @@ async function openConstellationChart(disclosure, index) {
       const [x, y] = project(ra, dec);
       return x >= 0 && x <= 640 && y >= 0 && y <= 380 ? [[x, y, magnitude, color]] : [];
     });
-    const surveyImages = [];
     let active = null;
     let neighbors = new Set();
     let frame = 0;
@@ -132,7 +116,7 @@ async function openConstellationChart(disclosure, index) {
     let inView = true;
     function draw(time = 0) {
       drawConstellationChart(canvas, data, points, edges, names, active, neighbors,
-        lines.checked, labels.checked, fieldPoints, surveyImages, time);
+        lines.checked, labels.checked, fieldPoints, time);
     }
     function animate(time) {
       frame = 0;
@@ -164,17 +148,6 @@ async function openConstellationChart(disclosure, index) {
         else if (inView) sync();
       });
       observer.observe(canvas);
-    }
-    for (const [file, , ra, dec, fov] of surveys) {
-      const image = new Image();
-      image.onload = () => {
-        const [x, y] = project(ra, dec);
-        const [ex, ey] = project(ra - fov / (2 * Math.cos(dec * Math.PI / 180)), dec);
-        const [sx, sy] = project(ra, dec - fov / 2);
-        surveyImages.push({image, x, y, ex: ex - x, ey: ey - y, sx: sx - x, sy: sy - y});
-        if (disclosure.isConnected) draw();
-      };
-      image.src = `sky-survey/${file}.webp`;
     }
     const edges = [];
     const seen = new Set();
@@ -245,19 +218,11 @@ function constellationProjection(stars) {
   };
 }
 
-function drawConstellationChart(canvas, data, points, edges, names, active, neighbors, showLines, showNames, field, surveys, time) {
+function drawConstellationChart(canvas, data, points, edges, names, active, neighbors, showLines, showNames, field, time) {
   const ctx = logicalCanvas(canvas, 640, 380);
   if (!ctx) return;
   ctx.fillStyle = '#060a13';
   ctx.fillRect(0, 0, 640, 380);
-  for (const {image, x, y, ex, ey, sx, sy} of surveys) {
-    ctx.save();
-    ctx.globalCompositeOperation = 'screen';
-    ctx.globalAlpha = .63;
-    ctx.transform(ex * 2, ey * 2, sx * 2, sy * 2, x, y);
-    ctx.drawImage(image, -.5, -.5, 1, 1);
-    ctx.restore();
-  }
   for (const [x, y, mag, bv] of field) {
     const flux = Math.pow(10, -.4 * mag);
     const pulse = time ? 1 + .14 * Math.sin(time * 2.4 + x * .71 + y) : 1;
