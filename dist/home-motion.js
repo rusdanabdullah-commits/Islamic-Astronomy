@@ -162,7 +162,7 @@ export function startHomeMotion() {
   const priority = new Set([subtitle, ...libraryCards]);
   const content = [
     heading, subtitle, ...libraryCards,
-    ...document.querySelectorAll('#tools h2, #tools .tool-card, #observation h2, #observation article, #about h2'),
+    ...document.querySelectorAll('#featured-phenomena-title, .sky-exhibit, #tools h2, #tools .tool-card, #observation h2, #observation article, #about h2'),
   ];
   const items = new Map(content.map(node => [node, {phase: READY, visible: false}]));
   const waiting = new Set();

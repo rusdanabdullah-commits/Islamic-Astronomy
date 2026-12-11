@@ -93,7 +93,10 @@ function renderPhenomenaDirectory(container) {
     })}
     <div class="reader-controls phen-search" role="search" aria-label="ค้นหาปรากฏการณ์">
       <label>ค้นหาปรากฏการณ์<input type="search" data-phen-query placeholder="เช่น สุริยุปราคา, eclipse, كسوف"></label>
-      <label>หมวดหมู่<select data-phen-category><option value="">ทั้งหมด</option>${Object.entries(PHENOMENON_CATEGORIES).map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></label>
+      <label class="phen-category-select">หมวดหมู่<select data-phen-category><option value="">ทั้งหมด</option>${Object.entries(PHENOMENON_CATEGORIES).map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></label>
+    </div>
+    <div class="phen-category-bar" role="group" aria-label="หมวดหมู่ปรากฏการณ์">
+      ${Object.entries({'':'ทั้งหมด', ...PHENOMENON_CATEGORIES}).map(([id, name]) => `<button type="button" data-phen-filter="${id}" aria-pressed="false">${name}</button>`).join('')}
     </div>
     <p class="reader-meta" role="status" data-phen-count></p>
     <div class="phen-grid">${PHENOMENA.map(phenomenaLinkCard).join('')}</div>
@@ -101,6 +104,7 @@ function renderPhenomenaDirectory(container) {
   </section>`;
   const query = container.querySelector('[data-phen-query]');
   const category = container.querySelector('[data-phen-category]');
+  const categories = [...container.querySelectorAll('[data-phen-filter]')];
   const cards = [...container.querySelectorAll('[data-phen-card]')];
   const normalized = string => normalizeQuranArabic(string.normalize('NFKC').toLowerCase().trim());
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -123,6 +127,7 @@ function renderPhenomenaDirectory(container) {
 
   function filter() {
     lastPhenomenaFilter = {query: query.value, category: category.value};
+    for (const button of categories) button.setAttribute('aria-pressed', String(button.dataset.phenFilter === category.value));
     const term = normalized(query.value);
     const previous = new Map(cards.filter(card => !card.hidden).map(card => [card, card.getBoundingClientRect()]));
     let shown = 0;
@@ -153,6 +158,10 @@ function renderPhenomenaDirectory(container) {
   category.value = lastPhenomenaFilter.category;
   query.addEventListener('input', filter);
   category.addEventListener('change', filter);
+  for (const button of categories) button.addEventListener('click', () => {
+    category.value = button.dataset.phenFilter;
+    filter();
+  });
   const calendar = container.querySelector('.phen-calendar');
   calendar.addEventListener('toggle', () => { if (calendar.open) phenomenaCalendar(calendar.querySelector('[data-phen-calendar]')); });
   container.firstElementChild.addEventListener('phenomena-close', () => {
@@ -322,4 +331,21 @@ function renderPhenomenaModal(container, slug) {
   if (item?.id === 'solar-eclipse') renderSolarEclipseArticle(container, item);
   else if (item) renderExtendedPhenomenon(container,item);
   else renderPhenomenaDirectory(container);
+  if (!item) return;
+  const article = container.querySelector('.phen-article');
+  const index = document.createElement('nav');
+  index.className = 'phen-lesson-index';
+  index.setAttribute('aria-label', 'หัวข้อในบทเรียน');
+  for (const heading of article.querySelectorAll(':scope > section > h4')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = heading.textContent;
+    button.addEventListener('click', () => {
+      heading.tabIndex = -1;
+      heading.focus({preventScroll: true});
+      heading.scrollIntoView({block: 'start'});
+    });
+    index.append(button);
+  }
+  article.querySelector('.phen-article-cover').after(index);
 }
