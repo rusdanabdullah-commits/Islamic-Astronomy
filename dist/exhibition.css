@@ -136,7 +136,14 @@
 .sky-exhibit > a .exhibit-arrow { position: absolute; inset: .85rem .85rem auto auto; background: #09131be6; width: 2rem; height: 2rem; border-radius: 100%; }
 .sky-exhibit figcaption { color: #3e534d; font-size: .76rem; overflow-wrap: anywhere; }
 .category-grid[data-knowledge-exhibits] { grid-template-columns: 1.2fr .8fr; gap: .85rem; }
-[data-knowledge-exhibits] .category-panel { border: 1px solid #baccc0; border-radius: var(--exhibit-radius); background: #e9eee1; padding: clamp(1rem,3vw,2rem); min-width: 0; }
+[data-knowledge-exhibits] .category-panel { border: 1px solid #baccc0; border-radius: var(--exhibit-radius); background: #e9eee1; padding: 0; min-width: 0; overflow: clip; }
+[data-knowledge-exhibits] .category-copy { padding: clamp(1rem, 2.6vw, 1.75rem); }
+[data-knowledge-exhibits] figure, .about-photo { margin: 0; }
+[data-knowledge-exhibits] img { display: block; width: 100%; height: clamp(12rem, 22vw, 19rem); object-fit: cover; background: var(--exhibit-night); }
+[data-knowledge-exhibits] :is(#astronomy,#universe) img { object-position: center 47%; }
+[data-knowledge-exhibits] #heritage img { object-fit: contain; padding-block: .6rem; background: #c1b29a; }
+[data-knowledge-exhibits] figcaption, .about-photo figcaption { font-size: .78rem; line-height: 1.55; padding: .55rem clamp(1rem,2.6vw,1.75rem) 0; }
+[data-knowledge-exhibits] figcaption a, .about-photo figcaption a { display: inline; }
 [data-knowledge-exhibits] .category-panel:nth-child(2) { background: #f2e6cb; border-color: #d6c6a7; }
 [data-knowledge-exhibits] .category-panel:nth-child(3) { background: #172a36; color: #fff7e7; border-color: #172a36; }
 [data-knowledge-exhibits] .category-panel:nth-child(3) :is(p,a) { color: #e2eee6; }
@@ -149,6 +156,16 @@
 #observation .observation-feature img { border-radius: var(--exhibit-radius); }
 #observation .observation-list > article + article { background: #e9eee5; padding-inline: clamp(1rem,3vw,2rem); }
 .about-section { background: #e5ebdf; }
+.about-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(1.4rem, 5vw, 4.5rem); align-items: center; }
+.about-layout h2 { margin-block-end: .8rem; }
+.about-layout p + p { margin-block-start: .85rem; }
+.about-photo img { display: block; width: 100%; aspect-ratio: 16 / 11; object-fit: cover; background: var(--exhibit-night); border-radius: var(--exhibit-radius); }
+.about-photo figcaption { padding-inline: 0; }
+.about-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-block-start: clamp(1.5rem, 4vw, 3rem); }
+.about-paths a { display: grid; gap: .25rem; padding: .95rem 1.15rem; min-width: 0; background: #f6f5ec; border: 1px solid #bdcec0; border-radius: .75rem; text-decoration: none; }
+.about-paths strong { text-decoration: underline; text-underline-offset: .15em; }
+.about-paths a:is(:hover, :focus-visible) { background: #fffdf7; border-color: #638775; }
+.about-paths span { font-size: .9rem; }
 #sources.editorial-footer { background: var(--exhibit-night); }
 #sources .sources-index { border-block-start: 1px solid var(--exhibit-line); padding-block-start: 1.45rem; }
 .site-contact { margin-block-end: 2rem; }
@@ -163,6 +180,16 @@
 #modalBodyContent .contact-channels a { background: #e8f0e8; color: #224b40; }
 .site-contact .contact-channels a { background: #13252d; color: #fff8e8; }
 .contact-channels a:is(:hover,:focus-visible) strong { text-decoration: underline; }
+.contact-directory { display: grid; gap: 1.4rem; max-width: 54rem; }
+.contact-directory header { padding: clamp(1rem, 4vw, 2.4rem); background: #e5eee6; border-inline-start: 3px solid #638775; border-radius: .35rem .8rem .8rem .35rem; }
+.library-overlay .contact-directory h3 { font-size: clamp(1.6rem, 3.6vw, 2.5rem); margin: 0 0 .4rem; }
+.contact-directory header p { max-width: 66ch; }
+.contact-directory .contact-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.contact-directory .contact-channels li:first-child { grid-column: 1 / -1; }
+#modalBodyContent .contact-directory .contact-channels li:first-child a { background: #1b4439; color: #fff8eb; }
+.contact-directory .contact-channels a { text-decoration: none; }
+.contact-directory .contact-channels strong { text-decoration: underline; text-underline-offset: .16em; }
+.contact-related { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; }
 .local-notes { margin-top: 2rem; }
 .library-overlay .local-notes summary { color: var(--reader-ink); }
 .local-notes .reader-discussion { margin-block: 1rem; }
@@ -230,6 +257,7 @@
   .sky-exhibit:first-child { grid-row: auto; }
   .tools-section .tool-card:last-child { grid-column: auto; }
   .sky-exhibit:first-child > a { min-height: 17rem; }
+  .about-layout, .about-paths, .contact-directory .contact-channels { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 561px) {
   .phen-search .phen-category-select { display: none; }

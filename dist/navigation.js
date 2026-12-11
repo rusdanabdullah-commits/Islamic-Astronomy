@@ -25,7 +25,13 @@
   updateActiveRoute();
   document.fonts?.ready.then(updateActiveRoute);
   window.addEventListener('resize', updateActiveRoute, {passive: true});
-  document.addEventListener('alfalak-routechange', updateActiveRoute);
+  document.addEventListener('alfalak-routechange', () => {
+    if (location.hash === '#menu' || modalRoute(location.hash.slice(1))) {
+      closeDisclosures(desktop);
+      if (drawer.open) drawer.close();
+    }
+    updateActiveRoute();
+  });
 
   function closeDisclosures(scope, except) {
     scope.querySelectorAll('details[open]').forEach(item => {
@@ -46,16 +52,29 @@
       });
     });
     nav.addEventListener('click', event => {
-      if (!event.target.closest('a[href]') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (modalRoute(link.hash.slice(1)) || link.hash === '#menu') return;
       closeDisclosures(nav);
       if (drawer.open) drawer.close();
     });
   }
 
-  menuButton.addEventListener('click', () => {
+  function openDrawer() {
     if (drawer.open) return;
     drawer.showModal();
     menuButton.setAttribute('aria-expanded', 'true');
+  }
+  menuButton.addEventListener('click', openDrawer);
+  document.addEventListener('alfalak-restore-navigation', ({detail: origin}) => {
+    if (origin.nav !== 'desktop' && origin.nav !== 'mobile') return;
+    const nav = narrow.matches ? mobile : desktop;
+    if (nav === mobile) openDrawer();
+    const group = [...nav.querySelectorAll('[data-nav-group]')].find(item => item.dataset.navGroup === origin.group);
+    if (group) group.open = true;
+    const link = [...(group || nav).querySelectorAll('a')].find(item => item.getAttribute('href') === origin.href);
+    link?.focus({preventScroll: true});
+    if (nav === mobile) link?.scrollIntoView({block: 'nearest', behavior: 'instant'});
   });
   document.getElementById('close-navigation').addEventListener('click', () => drawer.close());
   drawer.addEventListener('click', event => {

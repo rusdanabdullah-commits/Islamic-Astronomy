@@ -123,6 +123,9 @@
     query.focus();
   }
   trigger.addEventListener('click', openSearch);
+  document.addEventListener('alfalak-restore-navigation', ({detail}) => {
+    if (detail.nav === 'search') openSearch();
+  });
   dialog.addEventListener('click', event => {
     if (event.target === dialog) {
       const {left, right, top, bottom} = dialog.getBoundingClientRect();
@@ -133,7 +136,7 @@
     dialog.close();
     if (!anchor.dataset.openResult) return;
     event.preventDefault();
-    openModal(anchor.hash.slice(1));
+    openModal(anchor.hash.slice(1), '', anchor);
     document.getElementById('modalBodyContent').querySelector(anchor.dataset.openResult)?.click();
   });
   query.addEventListener('input', paint);

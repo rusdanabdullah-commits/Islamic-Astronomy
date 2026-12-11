@@ -18,7 +18,6 @@ const hubCovers = {
   prayer: ['twilight','ดูเวลาแต่ละละหมาดตามวัน พิกัด และเกณฑ์ที่เลือก'],
   hijri: ['earthshine','เปิดปฏิทินและเปรียบเทียบวันเดือนฮิจเราะห์จากหลายเกณฑ์'],
   apologetics: ['hubWebb','อ่านอายัตประกอบบทสนทนาเรื่องจักรวาล หลักฐาน และความเชื่อ'],
-  contact: ['seasons','ติดตามกิจกรรม สอบถาม หรือส่งข้อเสนอแนะเกี่ยวกับ Al-Falak'],
 };
 
 function astronomyCover({title, image, english, arabic, summary, photoId, variant='', focus='center'}) {
