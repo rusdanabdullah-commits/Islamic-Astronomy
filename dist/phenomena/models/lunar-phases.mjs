@@ -1,5 +1,5 @@
 import {
-  n, arc, clock, DAY_MS, horizontal, brightLimbAngle, range, scene, labelTime, instant, lunarPhases, equatorialBody, angularDisc,
+  n, clock, DAY_MS, horizontal, brightLimbAngle, range, color, scene, labelTime, instant, lunarPhases, equatorialBody, angularDisc, lunarTrack,
   views,
 } from '../phenomena-science.mjs';
 
@@ -9,12 +9,15 @@ export default {
   build(s,state,A) {
     const t=instant(state,s),m=scene('แสงของดวงอาทิตย์ส่องครึ่งดวงจันทร์เสมอในแบบจำลอง ส่วนสว่างที่เห็นขึ้นกับมุมมองจากโลก');
     const {info,sun,site}=equatorialBody(A,m,t,state);
-    m.light=sun;m.line(arc(2.3));
+    m.light=sun;
     const phase=A.MoonPhase(t);
     if(s.view==='ground'){
       m.front=true;
       const sunAtSite=horizontal(A,'Sun',t,state.lat,state.lon);
-      angularDisc(m,'ส่วนสว่างที่เห็นจากโลก',info.phase_fraction,brightLimbAngle(site,sunAtSite));
+      m.spheres.length=0;m.lines.length=0;m.marks.length=0;
+      angularDisc(m,'ส่วนสว่างที่เห็นจากโลก',info.phase_fraction,brightLimbAngle(site,sunAtSite),'moon',.011,[0,0,0],.99);
+    } else {
+      m.line(lunarTrack(A,t),color.axis,.53);
     }
     labelTime(m,t);
     m.metric('ดิถีตามมุมเฟส',lunarPhases[Math.round(phase/45)%8]);m.metric('มุมเฟส',n(phase)+'°');

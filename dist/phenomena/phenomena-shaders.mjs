@@ -19,6 +19,7 @@ export function discMaterial(T, spec, map) {
     uniforms:{
       surfaceMap:{value:map},
       mapped:{value:Boolean(map)},
+      projected:{value:Boolean(spec.disc)},
       color:{value:new T.Color(spec.c)},
       sunDir:{value:new T.Vector3(phaseSin*Math.cos(angle),phaseSin*Math.sin(angle),phaseCos)},
       darkFloor:{value:physical?.earthshine ?? .023},
@@ -26,11 +27,13 @@ export function discMaterial(T, spec, map) {
       shadowRadii:{value:new T.Vector2(...(eclipse?.radii??[0,0]))},
       discRadius:{value:spec.r},
     },
+    transparent:Boolean(spec.disc),
     fragmentShader:`
       varying vec3 surfacePoint;
       varying vec2 surfaceUv;
       uniform sampler2D surfaceMap;
       uniform bool mapped;
+      uniform bool projected;
       uniform vec3 color;
       uniform vec3 sunDir;
       uniform float darkFloor;
@@ -39,17 +42,27 @@ export function discMaterial(T, spec, map) {
       uniform float discRadius;
       void main(){
         vec3 normal=normalize(surfacePoint);
-        vec3 base=mapped?texture2D(surfaceMap,surfaceUv).rgb*color:color;
+        vec2 mapUV=surfaceUv;
+        float coverage=1.0;
+        if(projected){
+          vec2 xy=surfaceUv*2.0-1.0;
+          float radial=length(xy);
+          if(radial>1.0) discard;
+          normal=vec3(xy,sqrt(max(0.0,1.0-dot(xy,xy))));
+          mapUV=vec2(.5+atan(normal.x,normal.z)/6.2831853,.5+asin(clamp(normal.y,-1.0,1.0))/3.14159265);
+          coverage=1.0-smoothstep(.995,1.0,radial);
+        }
+        vec3 base=mapped?texture2D(surfaceMap,mapUV).rgb*color:color;
         float incident=max(dot(normal,sunDir),0.0);
         vec3 light=vec3(darkFloor+0.92*pow(incident,0.43));
         if(shadowRadii.y>0.0){
-          float r=length(shadowCenter+surfacePoint.xy*discRadius);
+          float r=length(shadowCenter+normal.xy*discRadius);
           float partial=smoothstep(shadowRadii.x,shadowRadii.y,r);
           float total=1.0-smoothstep(shadowRadii.x-0.035,shadowRadii.x+0.045,r);
           vec3 refracted=vec3(.44,.104,.057);
           light*=mix(mix(vec3(.27),vec3(1),partial),refracted,total);
         }
-        gl_FragColor=vec4(base*light,1.0);
+        gl_FragColor=vec4(base*light,coverage);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
@@ -85,5 +98,31 @@ export function atmosphereMaterial(T, center, sunDir, density) {
       }`,
     transparent: true,
     depthWrite: false,
+  });
+}
+
+export function sunMaterial(T, map) {
+  return new T.ShaderMaterial({
+    vertexShader:`
+      varying vec2 surfaceUv; varying float incidence;
+      void main(){
+        vec4 vertex=modelViewMatrix*vec4(position,1.0);
+        surfaceUv=uv;
+        incidence=max(.0,dot(normalize(normalMatrix*normal),normalize(-vertex.xyz)));
+        gl_Position=projectionMatrix*vertex;
+      }`,
+    uniforms:{surfaceMap:{value:map},mapped:{value:Boolean(map)}},
+    fragmentShader:`
+      varying float incidence;
+      varying vec2 surfaceUv;
+      uniform sampler2D surfaceMap;
+      uniform bool mapped;
+      void main(){
+        float mu=clamp(incidence,0.0,1.0);
+        vec3 detail=mapped?texture2D(surfaceMap,surfaceUv).rgb:vec3(.94,.52,.20);
+        vec3 solarColor=mix(vec3(.99,.48,.13),vec3(1.0,.84,.49),pow(mu,.48));
+        gl_FragColor=vec4(solarColor*(.54+.48*detail.r),1.0);
+        #include <colorspace_fragment>
+      }`,
   });
 }

@@ -1,6 +1,6 @@
 import {
   sin, add, scale, vec, n, arc, range, pick, color, scene,
-  labelTime, views,
+  labelTime, views, horizonDome,
 } from '../phenomena-science.mjs';
 import {meteorCalendar, showers} from '../meteor-catalog.mjs';
 
@@ -18,17 +18,17 @@ export default {
     const equator=A.EquatorFromVector(A.RotateVector(A.Rotation_EQJ_EQD(t),reference));
     const h=A.Horizon(t,site,equator.ra,equator.dec);
     if(s.view==='space') {
-      m.ball([0,0,0],.5,color.sun,'ดวงอาทิตย์',{unlit:true});m.line(arc(2.2));
+      m.ball([0,0,0],.5,color.sun,'ดวงอาทิตย์',{unlit:true,texture:'sun'});m.line(arc(2.2));
       const earth=vec(s.position*3.6,0,2.2);
       m.ball(earth,.32,color.earth,'โลก',{texture:'earth'});
       m.atmosphere={center:earth,radius:.35,density:.65};
       m.light=scale(earth,-1);
       const trail=Array.from({length:100},(_,i)=>{
         const f=i/99*2*Math.PI;
-        return [2.5*Math.cos(f)-.7,.9*sin(f),.8*sin(f)];
+        return [1+1.2*Math.cos(f),.78*sin(f),2.78*sin(f)];
       });
       m.line(trail,color.gold,.72);
-      m.marks.push([[-1,1,.8],'แนววงโคจรต้นกำเนิด · เชิงสาธิต']);
+      m.marks.push([[1.2,.65,2.2],'แนวธารสะเก็ด'],[[2.2,0,0],'จุดตัดวงโคจรจำลอง']);
       const grains=Array.from({length:130},(_,i)=>{
         const point=trail[(i*13+Math.round(s.position))%trail.length];
         return add(point,[.13*sin(i*2.3),.13*sin(i*7.1),.12*sin(i*4.1)]);
@@ -37,16 +37,19 @@ export default {
     }else{
       const radiant=vec(h.azimuth,h.altitude,2.2);
       m.ball(radiant,.06,color.axis,'จุดกระจาย',{unlit:true});
-      m.line(arc(2.2));
+      horizonDome(m,2.45);
       const glare=Math.min(.93,s.light*.065+s.moonlight*.004);
-      m.sky=glare*.63;
+      m.sky=glare*.63;m.skyStyle='horizon';
       if(h.altitude>0)for(let i=0;i<18;i++){
         const dest=vec(i*137.5,8+i*4,2.48);
         const contrast=(1-i/25)*(1-glare);
         if(contrast<.15) continue;
         const start=.28+s.position*.004;
         const delta=add(dest,scale(radiant,-1));
-        m.line([add(radiant,scale(delta,start)),add(radiant,scale(delta,Math.min(1,start+.28)))],color.gold,contrast);
+        const a=add(radiant,scale(delta,start)), b=add(radiant,scale(delta,Math.min(1,start+.28)));
+        m.line([a,b],color.gold,contrast*.66);
+        m.line([add(a,scale(add(b,scale(a,-1)),.7)),b],0xfff4da,contrast);
+        (m.particles??=[{points:[],color:0xffecbe,size:.042}])[0].points.push(b);
       }
     }
     labelTime(m,state.time);m.metric('มุมเงยจุดกระจาย',n(h.altitude)+'°');

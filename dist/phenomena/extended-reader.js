@@ -114,7 +114,9 @@ function renderExtendedPhenomenon(container,item) {
       <h4>แหล่งอ้างอิง</h4>
       <ul>${item.references.map(reference=>`<li><a href="${reference.url}#page=${Number(reference.pages.split('–')[0])+2}">สถาบันวิจัยดาราศาสตร์แห่งชาติ · คู่มือปรากฏการณ์ทางดาราศาสตร์ หน้า ${reference.pages}</a> (เลขหน้าพิมพ์)</li>`).join('')}
       ${lesson.sources.map(([label,url])=>`<li><a href="${url}">${label}</a></li>`).join('')}
-      <li><a href="https://github.com/cosinekitty/astronomy">Astronomy Engine · สมการตำแหน่งและเวลาเหตุการณ์</a></li></ul>
+      <li><a href="https://github.com/cosinekitty/astronomy">Astronomy Engine · สมการตำแหน่งและเวลาเหตุการณ์</a></li>
+      ${phenomenaSurfaceSources()}
+      </ul>
     </section>
     <section class="reader-prose phen-lesson-section"><h4>เรียนรู้ต่อ</h4><ul>
       ${related.map(other=>`<li><a href="#phenomena/${other.id}">${other.title}</a></li>`).join('')}

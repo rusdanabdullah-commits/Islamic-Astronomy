@@ -12,10 +12,12 @@ const platePoints=(slope,height)=>Array.from({length:7},(_,i)=>{
 
 function drawSky(model,s,min) {
   model.front=true;
+  model.skyStyle='horizon';
+  model.sky=s.type==='moon'?.06:.78;
   const point=[0,0,.06];
   const radius=2.30*Math.tan(rad(Math.min(52,min)));
   const moon=s.type==='moon';
-  model.ball(point,.23,moon?0xe4edf6:color.sun,moon?'ดวงจันทร์':'ดวงอาทิตย์',{unlit:true,texture:moon?'moon':undefined});
+  model.ball(point,.23,moon?0xe4edf6:color.sun,moon?'ดวงจันทร์':'ดวงอาทิตย์',{unlit:true,texture:moon?'moon':'sun'});
   if(s.type==='pillar'){
     for(const dir of [-1,1])for(let i=0;i<21;i++){
       const y=dir*i/29, r=.12*(1-i/33);
@@ -39,7 +41,9 @@ function drawSky(model,s,min) {
     const r=radius*(1+i*.013);
     model.line(arc(r).map(([x,,z])=>[x,z,0]),moon?0xdce7f5:colorBands[i],.9-i*.16);
   }
-  model.marks.push([[radius*.73,radius*.73,0],n(min,1)+'° จากศูนย์กลาง']);
+  const edge=[radius*.69,radius*.69,.01];
+  model.line([[0,0,0],edge],0xf4d49f,.45);
+  model.marks.push([edge,n(min,1)+'° จากศูนย์กลาง']);
 }
 
 function drawCrystal(model,s,apex,inside,exit){
@@ -56,7 +60,11 @@ function drawCrystal(model,s,apex,inside,exit){
   const contact=[-1,0,-.20];
   const q=[1.35,0,1-2.35*cos(inclination)/sin(inclination)];
   const outline=[[-1,0,-1],[q[0],0,-1],q,[-1,0,1],[-1,0,-1]];
-  for(const height of [-.62,.62]) model.line(outline.map(([x,,z])=>rotate([x,height,z])),color.axis,.85);
+  for(const height of [-.62,.62]){
+    const rim=outline.map(([x,,z])=>rotate([x,height,z]));
+    model.line(rim,color.axis,.85);
+    (model.patches??=[]).push({vertices:rim.slice(0,4),color:0x42748a, opacity:.16});
+  }
   for(const [x,,z] of outline.slice(0,4)) model.line([rotate([x,-.62,z]),rotate([x,.62,z])],color.axis,.8);
   const incoming=rad(s.incidence);
   const inc=rotate(add(contact,[-1.9*cos(incoming),0,-1.9*sin(incoming)]));

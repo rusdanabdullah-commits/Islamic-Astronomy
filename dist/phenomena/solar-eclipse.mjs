@@ -22,10 +22,12 @@ const guide = [
 
 function labMarkup() {
   return `<div class="phen-lab">
-    <p class="reader-meta">แบบจำลองเพื่อการเรียนรู้ · ย่อระยะตามแนวดวงอาทิตย์และขยายขนาดดวงอาทิตย์ในมุมมองอวกาศ มุมมองพื้นโลกคำนวณตามเรขาคณิตจากค่าที่เลือก</p>
+    <div class="phen-scene-heading"><div><strong data-eclipse-title>เงาดวงจันทร์ที่พาดโลก</strong>
+    <p data-eclipse-cue>ลองเลื่อนจุดสังเกตบนโลกตามรอยเงา แล้วสลับไปดูว่าจานดวงอาทิตย์ถูกบังแค่ไหน</p></div></div>
+    <p class="reader-meta">ฉากอวกาศย่อระยะและขยายดวงอาทิตย์ ส่วนขนาดจานในภาพจากผู้สังเกตคำนวณตามมุมที่เห็น</p>
     <div class="phen-controls" aria-label="มุมมอง">
-      <button type="button" class="reader-action" data-view="space" aria-pressed="true">อวกาศ</button>
-      <button type="button" class="reader-action" data-view="ground" aria-pressed="false">พื้นโลก</button>
+      <button type="button" class="reader-action" data-view="space" aria-pressed="true">เงาจากอวกาศ</button>
+      <button type="button" class="reader-action" data-view="ground" aria-pressed="false">จานอาทิตย์จากพื้นโลก</button>
       <label><input type="checkbox" data-shadow checked> แสดงเงา</label>
       <label><input type="checkbox" data-labels checked> แสดงป้าย</label>
     </div>
@@ -33,14 +35,18 @@ function labMarkup() {
       <div class="phen-space" data-space tabindex="0" aria-label="ฉากสามมิติ ลากหรือกดลูกศรเพื่อหมุน"></div>
       <div class="phen-ground" data-ground hidden>
         <svg viewBox="0 0 320 210" role="img" aria-label="จานดวงอาทิตย์และดวงจันทร์ที่เห็นจากพื้นโลก">
-          <defs><radialGradient id="phen-sun-disc"><stop stop-color="#ffffd1"/><stop offset="1" stop-color="#e58131"/></radialGradient></defs>
-          <circle cx="160" cy="105" r="67" fill="none" stroke="#ffeab3" stroke-opacity=".65" stroke-width="4" data-corona hidden/>
+          <defs>
+            <radialGradient id="phen-sun-disc"><stop stop-color="#fff1c5"/><stop offset=".72" stop-color="#f6b66e"/><stop offset="1" stop-color="#d77c37"/></radialGradient>
+            <radialGradient id="phen-sun-corona"><stop offset=".45" stop-color="#fff3d6"/><stop offset=".57" stop-color="#eddbc9" stop-opacity=".86"/><stop offset=".82" stop-color="#aeadbe" stop-opacity=".27"/><stop offset="1" stop-color="#a2a6bd" stop-opacity="0"/></radialGradient>
+            <linearGradient id="phen-moon-shadow" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#0a0e18"/><stop offset="1" stop-color="#020409"/></linearGradient>
+          </defs>
+          <ellipse cx="160" cy="105" rx="112" ry="84" fill="url(#phen-sun-corona)" data-corona hidden/>
           <circle cx="160" cy="105" r="64" fill="url(#phen-sun-disc)"/>
-          <circle fill="#070e1a" stroke="#afc7df" stroke-width=".55" data-moon-disc/>
+          <circle fill="url(#phen-moon-shadow)" stroke="#455165" stroke-width=".38" data-moon-disc/>
         </svg>
       </div>
     </div>
-    <p class="phen-legend" data-legend>โลกสีน้ำเงิน · ดวงจันทร์สีเทา · ดวงอาทิตย์สีทอง · จุดขาวแทนผู้สังเกต</p>
+    <p class="phen-legend" data-legend>เส้นฟ้าคือแนวสายตา จุดขาวคือผู้สังเกต รอยมืดบนโลกคือบริเวณที่ดวงอาทิตย์ถูกบัง</p>
     <p class="reader-meta" data-shadow-legend>เงามืดสีฟ้า · เงามัวสีทองจาง · ส่วนต่อเงามืดสีส้ม</p>
     <p class="reader-meta" data-hint>ลากเพื่อหมุนฉาก หรือโฟกัสฉากแล้วใช้ปุ่มลูกศร</p>
     <div class="phen-controls">
@@ -92,6 +98,8 @@ export function mountSolarEclipse(host) {
     useGround = value === 'ground';
     space.hidden = useGround;
     ground.hidden = !useGround;
+    query('[data-eclipse-title]').textContent=useGround?'จานอาทิตย์จากตำแหน่งผู้สังเกต':'เงาดวงจันทร์ที่พาดโลก';
+    query('[data-eclipse-cue]').textContent=useGround?'เทียบจานทั้งสองและเปอร์เซ็นต์ที่ถูกบัง ลองเลือกเต็มดวง วงแหวน และบางส่วนสลับกัน':'ลองเลื่อนจุดสังเกตบนโลกตามรอยเงา แล้วสลับไปดูว่าจานดวงอาทิตย์ถูกบังแค่ไหน';
     for (const button of lab.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed', String(button.dataset.view === value));
     update();
   }
@@ -115,7 +123,7 @@ export function mountSolarEclipse(host) {
     query('[data-corona]').removeAttribute('hidden');
     query('[data-legend]').hidden = !query('[data-labels]').checked || useGround;
     query('[data-shadow-legend]').hidden = !query('[data-shadow]').checked || !query('[data-labels]').checked || useGround;
-    if (!useGround) view?.update(moon, params.observer, query('[data-shadow]').checked);
+    if (!useGround) view?.update(moon,params.observer,query('[data-shadow]').checked,query('[data-labels]').checked);
   }
 
   function stop() {
@@ -211,14 +219,16 @@ export function mountSolarEclipse(host) {
     view?.dispose();
   }, {once: true});
   update();
+  function useSkyFallback() {
+    if(signal.aborted||!host.isConnected)return;
+    view=undefined;
+    query('[data-view="space"]').disabled=true;
+    query('[data-hint]').textContent='แสดงภาพจากพื้นโลกเมื่อเปิดฉากสามมิติไม่ได้';
+    setView('ground');
+  }
   import('./eclipse-scene.mjs').then(({createEclipseView}) => {
     if (signal.aborted || !host.isConnected) return;
-    view = createEclipseView(space);
+    view = createEclipseView(space,useSkyFallback);
     update();
-  }).catch(() => {
-    if (signal.aborted || !host.isConnected) return;
-    query('[data-view="space"]').disabled = true;
-    query('[data-hint]').textContent = 'เครื่องนี้เปิด WebGL ไม่ได้ จึงแสดงภาพจากพื้นโลกที่คำนวณจากแบบจำลองเดียวกัน';
-    setView('ground');
-  });
+  }).catch(useSkyFallback);
 }

@@ -20,8 +20,9 @@ export default {
     const size=e=>deg(2*asin(MOON/e.km))*60;
     if(s.view==='ground'){
       m.front=true;
-      m.ball([-1.35,0,0],.85*size(near)/size(far),0xe5dece,'ใกล้ที่สุด',{unlit:true,texture:'moon'});
-      m.ball([1.35,0,0],.85,0xc1c4cf,'ไกลที่สุด',{unlit:true,texture:'moon'});
+      m.line([[-2.35,-1.06,0],[2.35,-1.06,0]],color.guide,.43);
+      m.ball([-1.35,0,0],.85*size(near)/size(far),0xe5dece,'ใกล้ที่สุด',{texture:'moon',disc:true,illumination:{fraction:1,angle:0,earthshine:.028}});
+      m.ball([1.35,0,0],.85,0xc1c4cf,'ไกลที่สุด',{texture:'moon',disc:true,illumination:{fraction:1,angle:0,earthshine:.028}});
     }else{
       m.ball([0,0,0],.55,color.earth,'โลก',{texture:'earth'});
       const [perigee,apogee]=apsides.map(event=>event.dist_km);

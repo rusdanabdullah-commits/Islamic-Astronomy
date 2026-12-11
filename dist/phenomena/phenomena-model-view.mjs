@@ -1,31 +1,43 @@
 import {createPhenomenaScene} from './scene.mjs';
-import {discMaterial, atmosphereMaterial} from './phenomena-shaders.mjs';
+import {discMaterial, atmosphereMaterial, sunMaterial} from './phenomena-shaders.mjs';
+import {createSurfaceLibrary} from './surfaces.mjs';
 
 export function mountModelView(stage, onLoss) {
   let labels=[];
+  const retiredMaterials=[];
   const annotations=document.createElement('div');
   annotations.className='phen-scene-labels';
   annotations.setAttribute('aria-hidden','true');
+  const leaders=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  leaders.setAttribute('focusable','false');
+  leaders.classList.add('phen-label-leaders');
+  annotations.append(leaders);
+  const projectPoint=new Float32Array(2);
   const engine = createPhenomenaScene(stage, {center:[0,.3,0], radius:11, portraitScale:12, pinch:true, smooth:true,
     onRender(camera,width,height){
+      for(const material of retiredMaterials.splice(0)) material.dispose();
       const boxes=[];
-      for(const {point,label,extent} of labels){
+      for(const {point,label,leader,extent} of labels){
         const mark=point.clone().project(camera);
         const x=(1+mark.x)*width/2, y=(1-mark.y)*height/2;
         const center=Math.max(extent+4, Math.min(width-extent-4,x));
         const box=[center-extent,0,center+extent,0];
         const offscreen=x<0||x>width||y<0||y>height||Math.abs(mark.z)>1;
         let placed=false;
-        if(!offscreen)for(const offset of [12,-30,34,-52]){
+        if(!offscreen)for(const offset of [-32,17,-56,39]){
           box[1]=y+offset;box[3]=box[1]+19;
           if(box[1]<2||box[3]>height-2||boxes.some(b=>b[0]<box[2]&&b[2]>box[0]&&b[1]<box[3]&&b[3]>box[1]))continue;
           boxes.push(box);
           label.style.left=center+'px';
           label.style.top=box[1]+'px';
+          projectPoint[0]=Math.max(box[0]+7,Math.min(box[2]-7,x));
+          projectPoint[1]=offset<0?box[3]:box[1];
+          leader.setAttribute('d',`M ${x.toFixed(1)} ${y.toFixed(1)} L ${projectPoint[0].toFixed(1)} ${projectPoint[1].toFixed(1)}`);
           placed=true;
           break;
         }
         label.hidden=!placed;
+        leader.style.display=placed?'':'none';
       }
     },
   });
@@ -34,61 +46,138 @@ export function mountModelView(stage, onLoss) {
   const root = new T.Group();
   scene.add(root);
   const globe = new T.SphereGeometry(1, 56, 32);
-  const textures = new Map();
-  const loader = new T.TextureLoader();
-  const mapUrl = key => new URL(key === 'earth' ? './assets/earth.webp' : '../moon-lroc-2k.webp', import.meta.url).href;
+  const quad = new T.PlaneGeometry(2,2);
+  const ring = new T.RingGeometry(1.28,2.32,96);
+  const ringUv=ring.getAttribute('uv'), ringPosition=ring.getAttribute('position');
+  for(let i=0;i<ringUv.count;i++)ringUv.setXY(i,(Math.hypot(ringPosition.getX(i),ringPosition.getY(i))-1.28)/1.04,.5);
   let objects = [];
-  let current;
+  let current, currentFrame;
   let disposed = false;
-
-  function surface(key) {
-    if (key!=='earth' && key!=='moon') return null;
-    if (!textures.has(key)) {
-      textures.set(key, null);
-      loader.load(mapUrl(key), map => {
-        if (disposed) {map.dispose();return;}
-        map.colorSpace = T.SRGBColorSpace;
-        textures.set(key,map);
-        if (current) render(current);
-      });
-    }
-    return textures.get(key);
-  }
+  const textures=createSurfaceLibrary(T,()=>{if(current)render(current,currentFrame);});
 
   function clear() {
     for (const item of objects) {
       root.remove(item);
-      item.material.dispose();
-      if (item.geometry !== globe) item.geometry.dispose();
+      retiredMaterials.push(item.material);
+      if (item.geometry !== globe && item.geometry !== ring && item.geometry !== quad) item.geometry.dispose();
     }
     objects = [];
+    if(retiredMaterials.length>256)for(const material of retiredMaterials.splice(0)) material.dispose();
   }
 
-  function render(model) {
-    if(current?.front!==model.front) engine.orient(model.front?{yaw:0,pitch:0,zoom:model.frontZoom}:{yaw:-.22,pitch:.48});
+  function render(model, frame) {
+    if(frame!==currentFrame) engine.orient(frame);
     current = model;
+    currentFrame = frame;
     if(model.marks.length!==labels.length || model.marks.some((mark,index)=>mark[1]!==labels[index].label.textContent)){
-      annotations.replaceChildren();
+      annotations.replaceChildren(leaders);
+      leaders.replaceChildren();
       labels=model.marks.map(([point,text])=>{
         const label=document.createElement('span');
         label.textContent=text;
+        const leader=document.createElementNS(leaders.namespaceURI,'path');
+        leaders.append(leader);
         annotations.append(label);
-        return {point:new T.Vector3(...point),label,extent:(Array.from(text).length*6+14)/2};
+        return {point:new T.Vector3(...point),label,leader,extent:(Array.from(text).length*6+14)/2};
       });
     }else model.marks.forEach(([point],index)=>labels[index].point.set(...point));
     clear();
     if (model.light?.some(value => value !== 0)) lighting.position.set(...model.light).normalize().multiplyScalar(10);
     else lighting.position.set(3,4,8);
     for (const spec of model.spheres) {
-      const map = surface(spec.texture);
+      const map = textures.get(spec.texture);
       const Material = spec.unlit ? T.MeshBasicMaterial : T.MeshStandardMaterial;
-      const material = spec.illumination||spec.eclipse?discMaterial(T,spec,map):new Material({color:map ? 0xffffff : spec.c, map});
-      const ball = new T.Mesh(globe,material);
+      const material = spec.texture==='sun' ? sunMaterial(T,map)
+        : spec.illumination||spec.eclipse ? discMaterial(T,spec,map)
+        : new Material({color:map ? spec.shade??0xffffff : spec.c,map});
+      if(spec.light&&material.isMeshStandardMaterial){
+        const vector=new T.Vector3(...spec.light);
+        material.onBeforeCompile=shader=>{
+          shader.uniforms.phenBodySun={value:vector};
+          shader.vertexShader='varying vec3 globeNormal;\n'+shader.vertexShader.replace('#include <defaultnormal_vertex>',
+            '#include <defaultnormal_vertex>\nglobeNormal=mat3(modelMatrix)*objectNormal;');
+          shader.fragmentShader='uniform vec3 phenBodySun; varying vec3 globeNormal;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',
+            'outgoingLight=diffuseColor.rgb*(.075+1.27*max(0.0,dot(normalize(globeNormal),phenBodySun)));\n#include <opaque_fragment>');
+        };
+        material.customProgramCacheKey=()=> 'phenomena-local-sun';
+      }
+      if(material.isMeshStandardMaterial) material.roughness=.85;
+      const ball = new T.Mesh(spec.disc?quad:globe,material);
       ball.position.set(...spec.p);
-      ball.rotation.y=spec.rotation || 0;
+      ball.rotation.set(0,(spec.texture==='earth'?-Math.PI/2:0)+(spec.rotation||0),spec.tilt||0,'ZYX');
       ball.scale.set(spec.r,spec.r,spec.r*(spec.depth??1));
       objects.push(ball);
       root.add(ball);
+      if(spec.texture==='saturn'){
+        const ringMap=textures.get('rings');
+        const bands=new T.Mesh(ring,new T.MeshBasicMaterial({map:ringMap,color:ringMap?0xffffff:0xcbba9c,transparent:true,opacity:ringMap ? .82 : .27,side:T.DoubleSide,depthWrite:false}));
+        bands.position.set(...spec.p);
+        bands.rotation.set(-Math.PI/2+.41,0,.18);
+        bands.scale.setScalar(spec.r);
+        objects.push(bands);root.add(bands);
+      }
+    }
+    if(model.ground){
+      const floor=new T.Mesh(new T.CircleGeometry(model.ground.radius,80),new T.MeshStandardMaterial({color:model.ground.color,roughness:1}));
+      floor.rotation.x=-Math.PI/2;
+      floor.position.y=-.023;
+      objects.push(floor);root.add(floor);
+    }
+    for(const object of model.cylinders || []){
+      const geometry=new T.CylinderGeometry(object.radius,object.radius,object.height,24);
+      const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({color:object.color,roughness:.8}));
+      mesh.position.set(...object.center);
+      objects.push(mesh);root.add(mesh);
+    }
+    for(const patch of model.patches||[]){
+      const [a,b,c,d]=patch.vertices;
+      const geometry=new T.BufferGeometry();
+      geometry.setAttribute('position',new T.Float32BufferAttribute([...a,...b,...c,...a,...c,...d],3));
+      const mesh=new T.Mesh(geometry,new T.MeshBasicMaterial({color:patch.color,side:T.DoubleSide,transparent:true,opacity:patch.opacity??.82}));
+      objects.push(mesh);root.add(mesh);
+    }
+    if(model.tidalSurface){
+      const spec=model.tidalSurface;
+      const geometry=new T.SphereGeometry(1,64,36);
+      const position=geometry.attributes.position;
+      for(let i=0;i<position.count;i++){
+        const p=[position.getX(i),position.getY(i),position.getZ(i)];
+        const harmonic=axis=>(3*p.reduce((n,x,j)=>n+x*axis[j],0)**2-1)/2;
+        const radius=spec.base+spec.amplitude*(spec.moonWeight*harmonic(spec.moon)+spec.sunWeight*harmonic(spec.sun));
+        position.setXYZ(i,...p.map(x=>x*radius));
+      }
+      geometry.computeVertexNormals();
+      const material=new T.MeshPhongMaterial({color:0x3bbbd8,shininess:70,transparent:true,opacity:.26,depthWrite:false});
+      const mesh=new T.Mesh(geometry,material);
+      objects.push(mesh);root.add(mesh);
+    }
+    for(const ribbon of model.ribbons || []){
+      const positions=[], opacity=[], indices=[];
+      const rows=17;
+      for(let i=0;i<ribbon.bottom.length;i++){
+        const a=ribbon.bottom[i], b=ribbon.top[i];
+        for(let j=0;j<rows;j++){
+          const t=j/(rows-1);
+          positions.push(...a.map((v,k)=>v+(b[k]-v)*t));
+          opacity.push((1-t)**1.75*ribbon.strength[i]*Math.min(1,t*11+.15));
+          if(i&&j){
+            const id=i*rows+j;
+            indices.push(id-rows-1,id-1,id,id-rows-1,id,id-rows);
+          }
+        }
+      }
+      const geometry=new T.BufferGeometry();
+      geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+      geometry.setAttribute('strength',new T.Float32BufferAttribute(opacity,1));
+      geometry.setIndex(indices);
+      const material=new T.ShaderMaterial({
+        transparent:true,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending,
+        uniforms:{tint:{value:new T.Color(ribbon.color)}},
+        vertexShader:'attribute float strength; varying float s; void main(){s=strength; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+        fragmentShader:'uniform vec3 tint; varying float s; void main(){gl_FragColor=vec4(tint,s);}',
+      });
+      const mesh=new T.Mesh(geometry,material);
+      objects.push(mesh);root.add(mesh);
     }
     if(model.atmosphere){
       const {center,radius,density}=model.atmosphere;
@@ -127,8 +216,11 @@ export function mountModelView(stage, onLoss) {
     disposed = true;
     canvas.removeEventListener('webglcontextlost',lost);
     clear();
+    for(const material of retiredMaterials.splice(0))material.dispose();
     globe.dispose();
-    for (const map of textures.values()) map?.dispose();
+    ring.dispose();
+    quad.dispose();
+    textures.dispose();
     engine.dispose();
     annotations.remove();
   }

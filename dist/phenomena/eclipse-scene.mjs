@@ -1,11 +1,14 @@
 import {createPhenomenaScene} from './scene.mjs';
+import {createSurfaceLibrary} from './surfaces.mjs';
+import {sunMaterial, atmosphereMaterial} from './phenomena-shaders.mjs';
 import {AU, EARTH, MOON, eclipseAt, shadowGeometry, surfacePoint} from './eclipse-math.mjs';
 
-export function createEclipseView(host) {
-  const view = createPhenomenaScene(host);
+export function createEclipseView(host,onLoss) {
+  const view = createPhenomenaScene(host,{pinch:true,smooth:true});
+  view.orient({center:[4.37,0,0],yaw:-.12,pitch:.33,halfWidth:6.48,halfHeight:2});
   const {T, scene, draw} = view;
   const earthScale = 1.25 / EARTH;
-  const textures = new T.TextureLoader();
+
 
   function body(radius, color, unlit = false) {
     const Material = unlit ? T.MeshBasicMaterial : T.MeshStandardMaterial;
@@ -13,26 +16,32 @@ export function createEclipseView(host) {
     scene.add(mesh);
     return mesh;
   }
-  function addMap(mesh, url) {
-    textures.load(url, image => {
-      if (!view.alive) {
-        image.dispose();
-        return;
-      }
-      image.colorSpace = T.SRGBColorSpace;
-      mesh.material.map = image;
-      mesh.material.color.set(0xffffff);
-      mesh.material.needsUpdate = true;
-      draw();
-    }, undefined, () => {});
-  }
-
   const earth = body(1.25, '#3e85be');
-  addMap(earth, './phenomena/assets/earth.webp');
   const moonSurface = body(MOON * earthScale, '#a5a3a0');
-  addMap(moonSurface, './moon-lroc-2k.webp');
   const sun = body(1.02, '#ffca70', true);
-  sun.position.x = 9.1;
+  sun.position.x=9.1;
+  sun.material.dispose();
+  sun.material=sunMaterial(T,null);
+  const surfaces=createSurfaceLibrary(T,(key,texture)=>{
+    if(key==='sun'){
+      sun.material.uniforms.surfaceMap.value=texture;
+      sun.material.uniforms.mapped.value=true;
+    } else {
+      const mesh=key==='earth'?earth:moonSurface;
+      mesh.material.map=texture;
+      mesh.material.color.set(0xffffff);
+      mesh.material.needsUpdate=true;
+    }
+    draw();
+  });
+  for(const key of ['earth','moon','sun']) surfaces.get(key);
+  const air=new T.Mesh(new T.SphereGeometry(1.295,52,32),atmosphereMaterial(T,[0,0,0],[1,0,0],.53));
+  scene.add(air);
+  const sightGeometry=new T.BufferGeometry();
+  sightGeometry.setAttribute('position',new T.BufferAttribute(new Float32Array(6),3).setUsage(T.DynamicDrawUsage));
+  const sight=new T.Line(sightGeometry,new T.LineBasicMaterial({color:0x91cde4,transparent:true,opacity:.49}));
+  sight.frustumCulled=false;
+  scene.add(sight);
   const marker = body(.067, '#fff5dc', true);
   const worldX = (x, lunarX) => {
     if (x <= EARTH) return x * earthScale;
@@ -41,9 +50,9 @@ export function createEclipseView(host) {
   };
   const toWorld = ([x, y, z], lunarX) => [worldX(x, lunarX), z * earthScale, y * earthScale];
   const coneMaterials = [
-    new T.MeshBasicMaterial({color: 0xdca963, side: T.DoubleSide, transparent: true, opacity: .11, depthWrite: false}),
-    new T.MeshBasicMaterial({color: 0x607fd1, side: T.DoubleSide, transparent: true, opacity: .30, depthWrite: false}),
-    new T.MeshBasicMaterial({color: 0xe89c48, side: T.DoubleSide, transparent: true, opacity: .30, depthWrite: false}),
+    new T.MeshBasicMaterial({color: 0xdca963, side: T.DoubleSide, transparent: true, opacity: .07, depthWrite: false}),
+    new T.MeshBasicMaterial({color: 0x607fd1, side: T.DoubleSide, transparent: true, opacity: .24, depthWrite: false}),
+    new T.MeshBasicMaterial({color: 0xe89c48, side: T.DoubleSide, transparent: true, opacity: .24, depthWrite: false}),
   ];
   const ring = 36;
   const coneIndices = [];
@@ -86,16 +95,22 @@ export function createEclipseView(host) {
   }
 
   const footprint = new T.Points(new T.BufferGeometry(),
-    new T.PointsMaterial({vertexColors: true, size: .034, transparent: true, opacity: .85}));
+    new T.PointsMaterial({vertexColors: true, size: .044, transparent: true, opacity: .86}));
   footprint.frustumCulled = false;
   for (const attr of ['position', 'color']) {
     footprint.geometry.setAttribute(attr, new T.BufferAttribute(new Float32Array((fineFootprint.length + 500) * 3), 3).setUsage(T.DynamicDrawUsage));
   }
   scene.add(footprint);
 
-  function update(lunar, observerAngle, showShadow) {
+  function update(lunar, observerAngle, showShadow, showLabels) {
     moonSurface.position.set(...toWorld(lunar, lunar[0]));
     marker.position.set(...toWorld(surfacePoint(observerAngle), lunar[0]).map(v => v * 1.035));
+    marker.visible=!!showLabels;
+    sight.visible=!!showLabels&&Math.abs(observerAngle)<79;
+    const line=sightGeometry.getAttribute('position');
+    line.setXYZ(0,marker.position.x,marker.position.y,marker.position.z);
+    line.setXYZ(1,sun.position.x,0,0);
+    line.needsUpdate=true;
     for (const mesh of [...cones, footprint]) mesh.visible = showShadow;
     if (showShadow) {
       const {axis, inner, outer, tip} = shadowGeometry(lunar);
@@ -114,7 +129,7 @@ export function createEclipseView(host) {
         const {kind, covered} = eclipseAt(point, lunar);
         if (kind === 'none') continue;
         position.setXYZ(i, ...toWorld(point, lunar[0]).map(v => v * 1.009));
-        color.setXYZ(i++, ...(kind === 'total' ? [.20, .35, .78] : kind === 'annular' ? [1, .57, .24] : [.68 * covered, .4 * covered, .19 * covered]));
+        color.setXYZ(i++, ...(kind === 'total' ? [.05, .10, .18] : kind === 'annular' ? [1, .57, .24] : [.11+.14*(1-covered), .13+.16*(1-covered), .18+.19*(1-covered)]));
       }
       // For very narrow central zones, sample along the axis as well as the grid.
       const projectedY = lunar[1] + axis[1] * surfaceJoin;
@@ -127,7 +142,7 @@ export function createEclipseView(host) {
           const {kind} = eclipseAt([x, y, z], lunar);
           if (kind !== 'total' && kind !== 'annular') continue;
           position.setXYZ(i, ...toWorld([x, y, z], lunar[0]).map(v => v * 1.012));
-          color.setXYZ(i++, ...(kind === 'total' ? [.35, .55, .95] : [1, .65, .25]));
+          color.setXYZ(i++, ...(kind === 'total' ? [.025, .06, .11] : [1, .65, .25]));
         }
       }
       position.needsUpdate = color.needsUpdate = true;
@@ -135,5 +150,17 @@ export function createEclipseView(host) {
     }
     draw();
   }
-  return {update, zoom: view.changeZoom, reset: view.reset, dispose: view.dispose};
+  function dispose(){
+    view.canvas.removeEventListener('webglcontextlost',lost);
+    surfaces.dispose();
+    // The surface library owns the shared textures.
+    earth.material.map=moonSurface.material.map=null;
+    view.dispose();
+  }
+  function lost(){
+    dispose();
+    onLoss?.();
+  }
+  view.canvas.addEventListener('webglcontextlost',lost);
+  return {update, zoom: view.changeZoom, reset: view.reset, dispose};
 }

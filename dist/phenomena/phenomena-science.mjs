@@ -18,18 +18,35 @@ export const range = (key,label,min,max,value,step=1) => ({key,label,min,max,val
 const pick = (key,label,values,value=values[0][0]) => ({key,label,values,value});
 const planets = [['Mars','ดาวอังคาร'],['Jupiter','ดาวพฤหัสบดี'],['Saturn','ดาวเสาร์'],['Uranus','ดาวยูเรนัส'],['Neptune','ดาวเนปจูน']];
 const planetRadius = {Mercury:2439.7,Venus:6051.8,Mars:3389.5,Jupiter:69911,Saturn:58232,Uranus:25362,Neptune:24622};
+export const bodyNames = {Sun:'ดวงอาทิตย์',Moon:'ดวงจันทร์',Earth:'โลก',Mercury:'ดาวพุธ',Venus:'ดาวศุกร์',...Object.fromEntries(planets)};
 const color = {sun:0xffbd67,earth:0x4d91bf,moon:0xbac2cb,planet:0xdd9062,axis:0x85e2cf,guide:0xa0aed2,gold:0xfdc477};
 function scene(hint) {
   const spheres=[], lines=[], marks=[];
   return {
     spheres,lines,marks,hint,metrics:[],
-    ball(p,r,c,label='', options={}) {spheres.push({p,r,c,label,...options}); if(label) marks.push([p,label]);return p;},
+    ball(p,r,c,label='', options={}) {spheres.push({p,r,c,label,...options}); if(label) marks.push([[p[0],p[1]+Math.min(.64,r*.82),p[2]],label]);return p;},
     line(points,c=color.guide,alpha=.65) {lines.push({points,c,alpha});},
     metric(title,value) {this.metrics.push([title,value]);},
   };
 }
 function labelTime(model,time) {model.metric('วันที่และเวลา',clock(time));}
 const instant = (state, s) => new Date(+state.time + (s.offset || 0)*DAY_MS);
+export function horizonDome(model,r=2.45){
+  model.line(arc(r),color.axis,.8);
+  for(const [az,label] of [[0,'เหนือ'],[90,'ตะวันออก'],[180,'ใต้'],[270,'ตะวันตก']]){
+    const p=vec(az,0,r);
+    model.line([vec(az,0,r-.12),vec(az,0,r+.08)],color.guide,.64);
+    model.marks.push([p,label]);
+  }
+  for(const alt of [30,60]) model.line(arc(r*cos(rad(alt)),r*sin(rad(alt))),color.guide,.27);
+}
+export function traceHorizon(model, positions, radius){
+  for(let i=1;i<positions.length;i++){
+    const a=positions[i-1], b=positions[i];
+    const lit=a.altitude>=0&&b.altitude>=0;
+    model.line([vec(a.azimuth,a.altitude,radius),vec(b.azimuth,b.altitude,radius)],lit?color.gold:color.guide,lit?1:.22);
+  }
+}
 const floorPlane = model => {
   for (let i=-3;i<=3;i++) {
     model.line([[i,0,-3],[i,0,3]],0x254e62,.5);
@@ -82,23 +99,29 @@ export function solarNoonAlignment(A, year, lat, lon) {
   return roots;
 }
 const lunarPhases = ['จันทร์ดับ','เสี้ยวข้างขึ้น','ครึ่งดวงข้างขึ้น','ค่อนดวงข้างขึ้น','เต็มดวง','ค่อนดวงข้างแรม','ครึ่งดวงข้างแรม','เสี้ยวข้างแรม'];
+export function lunarTrack(A,time){
+  const start=Math.floor(+time/DAY_MS)*DAY_MS;
+  return cached('lunar-track:'+start,()=>Array.from({length:81},(_,i)=>{
+    const t=new Date(start+(i/80-.5)*27.32*DAY_MS);
+    return scale(unit(vector(A.GeoMoon(t))),2.3);
+  }));
+}
 function equatorialBody(A,model,time,observer,name='Moon') {
   const geo=A.GeoVector(name,time,true);
   const ray=scale(unit(vector(geo)),2.3);
   model.ball([0,0,0],.58,color.earth,'โลก',{texture:'earth'});
-  model.ball(ray,.21,color.moon,name==='Moon'?'ดวงจันทร์':name,{texture:name==='Moon'?'moon':undefined});
+  model.ball(ray,.235,color.moon,bodyNames[name]||name,{texture:name.toLowerCase()});
   model.line([[0,0,0],ray],color.axis);
   const sun=scale(unit(vector(A.GeoVector('Sun',time,true))),3.55);
-  model.ball(sun,.39,color.sun,'ดวงอาทิตย์',{unlit:true});
+  model.ball(sun,.39,color.sun,'ดวงอาทิตย์',{unlit:true,texture:'sun'});
   model.line([sun,ray],color.gold,.4);
   const info=A.Illumination(name,time);
   const site=horizontal(A,name,time,observer.lat,observer.lon);
   return {geo,ray,sun,info,site};
 }
-function angularDisc(model, title, fraction, angle=0, texture='moon', earthshine=.022) {
-  const origin=[2.05,1.35,.2], r=.73;
+function angularDisc(model, title, fraction, angle=0, texture='moon', earthshine=.022, origin=[2.05,1.35,.2], r=.73) {
   const tint=texture==='moon'?0xf2eee5:0xf7e0a2;
-  model.ball(origin,r,tint,title,{texture,illumination:{fraction,angle,earthshine}});
+  model.ball(origin,r,tint,title,{texture,disc:true,illumination:{fraction,angle,earthshine}});
   // Project the lit fraction separately for the WebGL-free diagram.
   const cosine=2*fraction-1;
   for(let i=0;i<=32;i++){
@@ -113,7 +136,7 @@ function earthGlobe(model, sunDir, marker, target) {
   model.ball([0,0,0],1.15,color.earth,'โลก',{texture:'earth'});
   model.light=sunDir;
   model.atmosphere={center:[0,0,0],radius:1.205,density:.58};
-  model.ball(scale(sunDir,3.6),.42,color.sun,'ดวงอาทิตย์',{unlit:true});
+  model.ball(scale(sunDir,3.28),.43,color.sun,'ดวงอาทิตย์',{unlit:true,texture:'sun'});
   model.ball(scale(sunDir,1.17),.06,color.gold,'จุดใต้ดวงอาทิตย์',{unlit:true});
   if(marker) model.ball(scale(marker,1.2),.052,0xffffff,'ผู้สังเกต',{unlit:true});
   if(target) {
@@ -139,14 +162,23 @@ function solarShadow(A,s,state,isKaaba) {
   const length=h.altitude>0?pole/Math.tan(rad(h.altitude)):null;
   if(s.view==='ground') {
     floorPlane(m);
-    m.ball([0,0,0],.08,color.moon,'โคนแท่ง');
-    m.line([[0,0,0],[0,pole,0]],0xffffff,1);
+    m.ground={radius:3.2,color:0x39464b};
+    m.cylinders=[{center:[0,pole*.5,0], height:pole, radius:.065, color:0xd1b497}];
+    m.marks.push([[0,pole,0],'แท่งแนวดิ่ง']);
     m.line([[0,0,0],vec(0,0,2)],color.guide,1);
     m.marks.push([vec(0,0,2),'เหนือ']);
-    m.line([[0,pole,0],add([0,pole,0],vec(h.azimuth,h.altitude,3))],color.sun,.8);
+    m.light=vec(h.azimuth,Math.max(-4,h.altitude));
+    if(h.altitude>0){
+      const ray=add([0,pole,0],vec(h.azimuth,h.altitude,Math.max(.65,2.72-pole)));
+      m.line([[0,pole,0],ray],color.sun,.65);
+      m.ball(ray,.13,color.sun,'ทิศแสงอาทิตย์',{texture:'sun',unlit:true});
+    }
     if(h.altitude>0) {
       const end=vec(h.azimuth+180,0,Math.min(3,length));
-      m.line([[0,.02,0],add(end,[0,.02,0])],color.gold,1);
+      const wing=vec(h.azimuth+90,0,.071);
+      const endpoint=add(end,[0,.014,0]), origin=[0,.014,0];
+      m.patches=[{vertices:[add(origin,wing),add(origin,scale(wing,-1)),add(endpoint,scale(wing,-.82)),add(endpoint,scale(wing,.82))],color:0x07111c}];
+      m.line([[0,.024,0],add(end,[0,.024,0])],color.gold,.63);
       m.ball(end,.045,color.gold,'ปลายเงา',{unlit:true});
       if(isKaaba) m.line([add(end,[0,.13,0]),[0,.13,0]],0xf7d69e,1);
     }
@@ -211,12 +243,14 @@ function planetaryView(m,A,t,name,pickPlanet=true){
   const ep=A.RotateVector(frame,A.HelioVector('Earth',t)), pp=A.RotateVector(frame,A.HelioVector(name,t));
   const constant=2.75/Math.max(1.4,rp[name]);
   const earth=scale(vector(ep),constant), planet=scale(vector(pp),constant);
-  m.ball([0,0,0],.37,color.sun,'ดวงอาทิตย์',{unlit:true});
-  m.ball(earth,.18,color.earth,'โลก');
-  m.ball(planet,.16,color.planet,pickPlanet?'ดาวเคราะห์':name);
+  m.ball([0,0,0],.33,color.sun,'ดวงอาทิตย์',{unlit:true,texture:'sun'});
+  m.ball(earth,.16,color.earth,'โลก',{texture:'earth'});
+  const r={Mercury:.086,Venus:.13,Mars:.13,Jupiter:.28,Saturn:.24,Uranus:.19,Neptune:.19}[name]||.16;
+  m.ball(planet,r,color.planet,bodyNames[name]||name,{texture:name.toLowerCase(),light:scale(unit(planet),-1)});
   m.line(arc(constant),color.guide,.45);
   m.line(arc(constant*rp[name]),color.guide,.45);
-  m.line([planet,earth,[0,0,0]],color.axis,.8);
+  m.line([planet,earth,[0,0,0]],color.axis,.82);
+  m.light=scale(unit(earth),-1);
   return {earth,planet};
 }
 

@@ -12,14 +12,14 @@ export default {
     const y=s.node+s.x*Math.tan(rad(s.tilt));
     const r=hypot(s.x,y);
     const c=r+moonRadius<=umbra?'เต็มดวง':r<umbra+moonRadius?'บางส่วน':r<penumbra+moonRadius?'เงามัว':'พ้นเงา';
-    const moonColor=c==='เต็มดวง'?0xb34e31:0xd4c5ae;
+    const moonColor=c==='เต็มดวง'?0x95442d:c==='บางส่วน'?0xada090:0xece7d9;
     if(s.view==='ground'){
       m.front=true;
       m.frontZoom=.78;
       m.line(arc(penumbra).map(([x,,z])=>[x,z,0]),color.gold);
       m.line(arc(umbra).map(([x,,z])=>[x,z,0]),0xa085e0);
       m.marks.push([[0,penumbra+.11,0],'ขอบเงามัว'],[[-.74,-.9,0],'ขอบเงามืด']);
-      m.ball([s.x,y,.05],moonRadius,0xf0e5da,'ดวงจันทร์',{texture:'moon',eclipse:{center:[s.x,y],radii:[umbra,penumbra]}});
+      m.ball([s.x,y,.05],moonRadius,0xf0e5da,'ดวงจันทร์',{texture:'moon',disc:true,eclipse:{center:[s.x,y],radii:[umbra,penumbra]}});
       for(let row=-.35;row<=.35;row+=.045) {
         const reach=Math.sqrt(moonRadius**2-row**2);
         let run=[];
@@ -31,16 +31,21 @@ export default {
       }
     }else{
       m.light=[-1,0,0];
-      m.ball([-3,0,0],.58,color.sun,'ดวงอาทิตย์',{unlit:true});
-      m.ball([-1,0,0],.62,color.earth,'โลก',{texture:'earth'});
+      m.ball([-3.04,0,0],.59,color.sun,'ดวงอาทิตย์',{unlit:true,texture:'sun'});
+      m.ball([-1.35,0,0],1.17,color.earth,'โลก',{texture:'earth'});
+      m.atmosphere={center:[-1.35,0,0],radius:1.21,density:.55};
+      m.marks.push([[.92,.85,0],'เงามืด'],[[1.55,-1.4,0],'เงามัว']);
+      for(const off of [-.45,.45]){
+        m.line([[-2.54,off,0],[-1.8,off,0]],color.gold,.56);
+      }
       for(const [size,col] of [[umbra,0xa085e0],[penumbra,color.gold]]){
         const a=arc(size).map(([x,,z])=>[2,z,x]);m.line(a,col);
-        for(let i=0;i<64;i+=16)m.line([[-.4,.54*zAt(i),.54*xAt(i)],a[i]],col,.5);
+        for(let i=0;i<64;i+=8)m.line([[-1.13,1.145*zAt(i),1.145*xAt(i)],a[i]],col,.47);
       }
       m.line([[2,0,-3.2],[2,0,3.2]],color.guide,.6);
       if(s.tilt>0){const node=-s.node/Math.tan(rad(s.tilt));if(Math.abs(node)<3.2)m.ball([2,0,node],.055,color.axis,'จุดตัดกับระนาบอ้างอิง');}
       m.line([[2,s.node-3*Math.tan(rad(s.tilt)),-3],[2,s.node+3*Math.tan(rad(s.tilt)),3]],color.axis);
-      m.ball([2,y,s.x],moonRadius,moonColor,'ดวงจันทร์');
+      m.ball([2,y,s.x],moonRadius,moonColor,'ดวงจันทร์',{texture:'moon',shade:moonColor});
     }
     m.metric('ประเภทที่ตำแหน่งนี้',c);m.metric('ส่วนจานที่เข้าเงามืด',`${n(discOverlap(moonRadius,umbra,r)*100)}%`);
     const contacts=[['P1','P4',penumbra+moonRadius],['U1','U4',umbra+moonRadius],['U2','U3',umbra-moonRadius]];

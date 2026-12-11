@@ -1,6 +1,6 @@
 import {
-  sin, rad, unit, vec, n, arc, clock, range, pick, color,
-  scene, floorPlane, horizontal, earthGlobe, views, altitudeClass,
+  unit, vec, n, clock, range, pick, color, add, scale,
+  scene, horizontal, earthGlobe, views, altitudeClass,
 } from '../phenomena-science.mjs';
 
 export default {
@@ -13,13 +13,28 @@ export default {
     const brightness=Math.max(0,Math.min(1,(h.altitude+20)/23));
     m.sky=brightness;
     if(s.view==='space'){
-      const sun=vec(h.azimuth,h.altitude,3.8);
-      earthGlobe(m,unit(sun),[0,1,0]);
-      for(let i=0;i<7;i++) m.line(arc(1.19+i*.019),color.gold,brightness*.56);
+      const sun=vec(h.azimuth,h.altitude,3.28);
+      const direction=unit(sun);
+      earthGlobe(m,direction,[0,1,0]);
+      for(const height of [0,.12,.24]){
+        const center=[0,1.175+height,0];
+        m.line([add(center,scale(direction,2.58)),center],height?color.gold:color.axis,height?.54:.78);
+      }
+      m.marks.push([[0,1.52,0],'ชั้นอากาศที่รับแสง']);
     }else{
-      floorPlane(m);m.line([[-3,0,0],[3,0,0]],color.axis,1);
-      m.ball(vec(h.azimuth,h.altitude,2.9),.19,color.sun,'ดวงอาทิตย์',{unlit:true});
-      for(const a of [-6,-12,-18])m.line(arc(2.4,2.4*sin(rad(a))),0x9e7ba7,.36);
+      m.skyStyle='twilight';
+      const y=.36+h.altitude*.057;
+      const westOrEast=h.azimuth<180?'ขอบฟ้าด้านตะวันออก':'ขอบฟ้าด้านตะวันตก';
+      m.line([[-3,.363,.012],[3,.363,.012]],color.axis,.7);
+      m.marks.push([[-1.65,.47,0],s.mode==='local'?`มุมทิศ ${n(h.azimuth,0)}° ณ ขอบฟ้า`:westOrEast]);
+      for(const tick of [0,-6,-12,-18]){
+        const lineY=.36+tick*.057;
+        m.line([[.75,lineY,0],[2.83,lineY,0]],color.guide,tick===0?.6:.33);
+        if(tick) m.marks.push([[2.66,lineY,.02],`${tick}°`]);
+      }
+      m.ball([.82,y,.03],.105,h.altitude>=0?color.sun:0x987963,
+        h.altitude>=0?'ดวงอาทิตย์':'ตำแหน่งดวงอาทิตย์ใต้ขอบฟ้า',{unlit:true,texture:h.altitude>=0?'sun':undefined});
+      m.line([[.82,.36,0],[.82,y,0]],color.gold,.42);
     }
     m.metric('มุมเงยดวงอาทิตย์',n(h.altitude)+'°');m.metric('ช่วงแสง',altitudeClass(h.altitude));
     if(s.mode==='local'){

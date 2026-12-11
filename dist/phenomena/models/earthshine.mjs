@@ -1,5 +1,5 @@
 import {
-  n, range, color, scene, labelTime, instant, equatorialBody, angularDisc, pick, horizontal, brightLimbAngle, views,
+  n, range, color, scene, labelTime, instant, equatorialBody, angularDisc, lunarTrack, pick, horizontal, brightLimbAngle, views,
 } from '../phenomena-science.mjs';
 
 export default {
@@ -15,7 +15,11 @@ export default {
     if(s.view==='ground') {
       m.front=true;
       const sunAtSite=horizontal(A,'Sun',t,state.lat,state.lon);
-      angularDisc(m,'จันทร์เสี้ยวและส่วนรับแสงโลก',info.phase_fraction,brightLimbAngle(site,sunAtSite),'moon',.012+reflected*.48);
+      m.spheres.length=0;m.lines.length=0;m.marks.length=0;
+      angularDisc(m,'จันทร์เสี้ยวและส่วนรับแสงโลก',info.phase_fraction,brightLimbAngle(site,sunAtSite),'moon',.008+reflected*.19,[0,0,0],.99);
+    } else {
+      m.line(lunarTrack(A,t),color.guide,.37);
+      if(s.ray==='show') m.marks.push([[ray[0]*.52,ray[1]*.52,ray[2]*.52],'แสงสะท้อนจากโลก']);
     }
     labelTime(m,t);m.metric('ส่วนสว่างของดวงจันทร์',n(info.phase_fraction*100)+'%');
     m.metric('ส่วนสว่างของโลกเมื่อมองจากจันทร์โดยประมาณ',n(earthLit*100)+'%');

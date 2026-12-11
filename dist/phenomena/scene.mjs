@@ -15,7 +15,7 @@ export function createPhenomenaScene(host, {center = [4.15, 0, 0], radius = 11, 
   scene.add(lighting, new T.AmbientLight(0xb7d1ed, .52));
   host.prepend(renderer.domElement);
   let yaw = -.22, pitch = .48, zoom = 1;
-  let defaultYaw = yaw, defaultPitch = pitch, defaultZoom=1;
+  let defaultYaw = yaw, defaultPitch = pitch, defaultZoom=1, framing;
   let active;
   let frame = 0;
   let alive = true;
@@ -47,7 +47,8 @@ export function createPhenomenaScene(host, {center = [4.15, 0, 0], radius = 11, 
         zoom=motion.from.zoom+(defaultZoom-motion.from.zoom)*ease;
         if(fraction===1) motion=undefined;
       }
-      const distance = Math.max(radius, portraitScale / ratio) * zoom;
+      const fitted=framing?Math.max(framing.halfHeight,framing.halfWidth/ratio)/Math.tan(Math.PI/9):Math.max(radius,portraitScale/ratio);
+      const distance=fitted*zoom;
       camera.position.set(
         focus.x + Math.sin(yaw) * Math.cos(pitch) * distance,
         focus.y + Math.sin(pitch) * distance,
@@ -127,7 +128,9 @@ export function createPhenomenaScene(host, {center = [4.15, 0, 0], radius = 11, 
     }
     draw();
   }
-  function orient({yaw: nextYaw, pitch: nextPitch, zoom: nextZoom=1}) {
+  function orient({yaw: nextYaw, pitch: nextPitch, zoom: nextZoom=1, center: nextCenter, halfWidth, halfHeight}) {
+    if(nextCenter) focus.set(...nextCenter);
+    if(halfWidth&&halfHeight) framing={halfWidth,halfHeight};
     defaultYaw = nextYaw; defaultPitch = nextPitch; defaultZoom=nextZoom;
     reset();
   }

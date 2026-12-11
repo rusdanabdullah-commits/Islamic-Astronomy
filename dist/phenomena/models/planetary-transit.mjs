@@ -1,6 +1,6 @@
 import {transitContacts} from '../event-geometry.mjs';
 import {
-  hypot, n, clock, range, pick, color, scene, views, cached, planetaryView, vec, sin, rad,
+  hypot, n, clock, range, pick, color, scene, views, cached, planetaryView, vec, sin, rad, bodyNames,
 } from '../phenomena-science.mjs';
 
 export default {
@@ -11,8 +11,15 @@ export default {
     const radius=s.body==='Mercury'?.012:.055;
     if(s.view==='ground'){
       m.front=true;
-      m.ball([0,1.38,0],1,color.sun,'จานดวงอาทิตย์',{unlit:true,depth:.04});
-      m.ball([s.position,1.38+s.impact,.12],Math.max(.04,radius),0x111827,s.body,{unlit:true,depth:.12});
+      m.ball([0,0,0],1,color.sun,'จานดวงอาทิตย์',{unlit:true,texture:'sun',depth:.11});
+      m.ball([s.position,s.impact,.22],radius,0x050910,bodyNames[s.body],{unlit:true});
+      m.line([[-1.55,s.impact,.13],[1.55,s.impact,.13]],0xa7b0c1,.36);
+      if(s.impact<1-radius)for(const x of [-1,1]){
+        const internal=x*Math.sqrt((1-radius)**2-s.impact**2);
+        const external=x*Math.sqrt((1+radius)**2-s.impact**2);
+        m.line([[internal,s.impact-.055,.14],[internal,s.impact+.055,.14]],color.axis,.75);
+        m.line([[external,s.impact-.075,.14],[external,s.impact+.075,.14]],color.guide,.82);
+      }
     } else {
       planetaryView(m,A,state.time,s.body);
       const tilt=s.body==='Mercury'?7.005:3.395;
@@ -20,10 +27,10 @@ export default {
       const node=s.body==='Mercury'?48.3:76.7;
       const path=Array.from({length:87},(_,index)=>{
         const argument=index*360/86;
-        return vec(argument+node,tilt*sin(rad(argument)),ring);
+        return vec(90-(argument+node),tilt*sin(rad(argument)),ring);
       });
       m.line(path,color.gold,.82);
-      for(const bearing of [node,node+180])m.ball(vec(bearing,0,ring),.048,color.axis,'จุดตัดระนาบ',{unlit:true});
+      for(const bearing of [node,node+180])m.ball(vec(90-bearing,0,ring),.048,color.axis,'จุดตัดระนาบ',{unlit:true});
       m.metric('วงโคจรเชิงสาธิต · ความเอียงโดยประมาณ',n(tilt,3)+'°');
     }
     const r=hypot(s.position,s.impact);

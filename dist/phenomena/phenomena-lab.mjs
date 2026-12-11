@@ -1,22 +1,27 @@
 import {DAY_MS, fullMoons, solarNoonAlignment} from './phenomena-science.mjs';
 import {loadPhenomenonModel} from './models.mjs';
 import {nextApparentApproach} from './event-geometry.mjs';
+import {sceneGuides} from './scene-guide.mjs';
 
 const utc = time => time.toISOString().slice(0,16).replace('T',' ')+' UTC';
 const bangkok = time => new Date(+time+7*3600000).toISOString().slice(0,16);
 const hue = color => '#' + color.toString(16).padStart(6,'0');
-const project = ([x,y,z]) => [320+64*(x+.21*z),170-63*(y-.23*z)];
-const XY = point => project(point).map(x=>x.toFixed(1)).join(',');
-
-function fallback(model) {
+function fallback(model, camera) {
+  const {center,halfHeight,halfWidth,yaw,pitch}=camera;
+  const vw=640,vh=360,pixels=Math.min(vw/2/halfWidth,vh/2/halfHeight);
+  const project=point=>{
+    const [x,y,z]=point.map((value,i)=>value-center[i]);
+    const depth=x*Math.sin(yaw)+z*Math.cos(yaw);
+    return [vw/2+pixels*(x*Math.cos(yaw)-z*Math.sin(yaw)),
+      vh/2-pixels*(y*Math.cos(pitch)-depth*Math.sin(pitch)),depth*Math.cos(pitch)+y*Math.sin(pitch)];
+  };
   const strokes=lines=>lines.map(line=>
-    `<polyline fill="none" stroke="${hue(line.c)}" opacity="${line.alpha}" points="${line.points.map(XY).join(' ')}"/>`).join('');
-  const balls=[...model.spheres].sort((a,b)=>a.p[2]-b.p[2]).map(ball=>{
-    const [x,y]=project(ball.p);
+    `<polyline fill="none" stroke="${hue(line.c)}" opacity="${line.alpha}" points="${line.points.map(p=>project(p).slice(0,2).map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`).join('');
+  const balls=model.spheres.map(ball=>({ball,p:project(ball.p)})).sort((a,b)=>a.p[2]-b.p[2]).map(({ball,p:[x,y]})=>{
     const color=ball.illumination?0x243244:ball.c;
-    return `<circle cx="${x}" cy="${y}" r="${ball.r*64}" fill="${hue(color)}"/>`;
+    return `<circle cx="${x}" cy="${y}" r="${ball.r*pixels}" fill="${hue(color)}"/>`;
   }).join('');
-  return '<svg viewBox="0 0 640 340" aria-hidden="true">'+strokes(model.lines.filter(line=>!line.fallback))+balls+
+  return `<svg viewBox="0 0 ${vw} ${vh}" aria-hidden="true">`+strokes(model.lines.filter(line=>!line.fallback))+balls+
     strokes(model.lines.filter(line=>line.fallback))+'</svg>';
 }
 
@@ -74,12 +79,25 @@ function eventDate(A,key,state,values) {
 
 export async function mountPhenomenaLab(host,id,provinces=[]) {
   const definition=await loadPhenomenonModel(id), A=globalThis.Astronomy;
+  const guidebook=sceneGuides[id];
+  const controls=definition.controls.map(field=>field.key==='view'?{...field,values:field.values.map(([key,title])=>[key,guidebook[key]?.[0]||title])}:field);
   if(!host.isConnected || host.closest('.modal-overlay')?.inert) return;
   const date = new Date();
   const defaults=Object.fromEntries(definition.controls.map(field=>[field.key,field.value]));
   const initial={time:date,lat:13.7563,lon:100.5018};
   let values={...defaults}, state={...initial};
-  if (id==='lunar-phases' || id==='earthshine') state.time=A.SearchMoonPhase(0,date,31).date;
+  if(id==='lunar-phases'||id==='earthshine'){
+    state.time=A.SearchMoonPhase(0,date,31).date;
+    if(id==='lunar-phases') defaults.offset=values.offset=7.4;
+  }
+  if(id==='solar-zenith') state.time=A.SearchHourAngle('Sun',new A.Observer(state.lat,state.lon,0),0,date).time.date;
+  if(id==='conjunction'){
+    defaults.body=values.body='Jupiter';
+    defaults.other=values.other='Saturn';
+    state.time=new Date('2020-12-21T18:26:00Z');
+  }
+  if(id==='opposition') state.time=A.SearchRelativeLongitude(values.body,0,date).date;
+  if(id==='planetary-transit') state.time=A.SearchTransit(values.body,date).start.date;
   let view, model, timer, frame, disposed=false, step=-1, visible=true;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const signal=new AbortController();
@@ -89,10 +107,16 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
     return option.outerHTML;
   }).join('');
   const spinner=definition.controls.find(field=>field.key===definition.spinner) || definition.controls.find(field=>field.min!=null);
+  const viewControl=controls.find(field=>field.key==='view');
   host.innerHTML=`<div class="phen-lab phen-general-lab">
+    <div class="phen-scene-heading">
+      <div><strong data-model-title></strong><p data-model-cue></p></div>
+      ${viewControl?controlMarkup(viewControl):''}
+    </div>
     <div class="phen-lab-controls" role="group" aria-label="ควบคุมฉาก">
       <button class="reader-action" type="button" data-model-play aria-pressed="false">เล่นการเปลี่ยนแปลง</button>
       <button class="reader-action" type="button" data-model-reset>คืนค่าเริ่มต้น</button>
+      <label class="phen-label-toggle"><input type="checkbox" data-model-labels checked> ป้ายในฉาก</label>
       <button class="reader-action" type="button" data-model-fullscreen>ขยายฉาก</button>
       <button class="reader-action" type="button" data-model-zoom="0.8" aria-label="ซูมเข้า" disabled>＋</button>
       <button class="reader-action" type="button" data-model-zoom="1.25" aria-label="ซูมออก" disabled>−</button>
@@ -102,7 +126,7 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
     </div>
     <p class="reader-meta" data-model-mode>กำลังตรวจการรองรับฉากสามมิติ</p>
     <p class="reader-meta" data-model-note></p>
-    <div class="phen-model-controls">${definition.controls.map(controlMarkup).join('')}</div>
+    <div class="phen-model-controls">${controls.filter(field=>field.key!=='view').map(controlMarkup).join('')}</div>
     ${definition.timed ? timedControls(provinceOptions,definition.alignment==='kaaba') : ''}
     ${definition.alignment ? '<div class="phen-event-tools"><button class="reader-action" type="button" data-model-find>ค้นหาวันดวงอาทิตย์ใกล้จุดเหนือศีรษะในปีที่เลือก</button><div data-model-events aria-live="polite"></div></div>' : ''}
     <details class="reader-disclosure"><summary><strong>บททดลองแบบมีคำแนะนำ</strong></summary>
@@ -140,9 +164,15 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
     find('graphs').innerHTML=model.plot?.map(graph).join('') || '';
     find('note').textContent=model.hint;
     find('legend').innerHTML=[...new Set(model.marks.map(mark=>mark[1]))].map(label=>`<li>${label}</li>`).join('');
+    const [title,cue,camera]=guidebook[values.view || 'space'];
+    if(find('title').textContent!==title){
+      find('title').textContent=title;
+      find('cue').textContent=cue;
+    }
+    stage.dataset.sky=model.skyStyle||'space';
     stage.style.setProperty('--phen-sky',model.sky ?? 0);
-    if (view) view.render(model);
-    else flat.innerHTML=fallback(model);
+    if (view) view.render(model,camera);
+    else flat.innerHTML=fallback(model,camera);
   }
 
   function schedule() {
@@ -256,6 +286,7 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
     find('step').textContent=`ขั้น ${step+1}/${count} · ${title}${result} สังเกตฉากและค่าที่เปลี่ยน แล้วเลื่อนตัวควบคุมเพื่อเปรียบเทียบ`;
     sync();schedule();
   }
+  find('labels').addEventListener('change',()=>{stage.classList.toggle('phen-hide-labels',!find('labels').checked);},events);
   find('prev').addEventListener('click',()=>guide(step-1),events);
   find('next').addEventListener('click',()=>guide(step+1),events);
   find('done').addEventListener('click',()=>guide(-1),events);
@@ -301,6 +332,6 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
     find('mode').textContent='ฉาก 3D · ลากเพื่อหมุน หรือใช้ปุ่มลูกศรเมื่อโฟกัสฉาก';
     for(const zoom of zooms) zoom.disabled=false;
     flat.hidden=true;
-    if(model)view.render(model);
+    if(model)view.render(model,guidebook[values.view||'space'][2]);
   }).catch(()=>{if(!disposed)useFallback();});
 }

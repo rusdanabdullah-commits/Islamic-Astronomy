@@ -9,16 +9,19 @@ export default {
     const m=scene('นี่คือไทด์สมดุลตามแรงโน้มถ่วง รูปร่างขยายให้เห็นง่าย ไม่มีเส้นชายฝั่งหรือการทำนายระดับน้ำท้องถิ่น');
     const moon=vec(s.phase+s.solarDirection,0,2.45), sun=vec(s.solarDirection,0,3.85);
     m.ball([0,0,0],.85,color.earth,'โลก',{texture:'earth',rotation:rad(s.rotation)});
-    m.ball(moon,.25,color.moon,'ดวงจันทร์');m.ball(sun,.43,color.sun,'ดวงอาทิตย์',{unlit:true});
+    m.ball(moon,.25,color.moon,'ดวงจันทร์',{texture:'moon'});m.ball(sun,.43,color.sun,'ดวงอาทิตย์',{unlit:true,texture:'sun'});
     m.light=sun;
     const weight=(384/s.distance)**3;
-    const displacement=theta=>weight*cos(2*rad(theta-s.phase-s.solarDirection))+.46*cos(2*rad(theta-s.solarDirection));
+    m.tidalSurface={base:1.02,amplitude:.16,moonWeight:weight,sunWeight:.46,moon:vec(s.phase+s.solarDirection),sun:vec(s.solarDirection)};
+    const harmonic=angle=>(3*cos(rad(angle))**2-1)/2;
+    const displacement=theta=>weight*harmonic(theta-s.phase-s.solarDirection)+.46*harmonic(theta-s.solarDirection);
     const points=Array.from({length:100},(_,i)=>{
       const theta=i*360/99;
-      const r=.98+.18*displacement(theta);
+      const r=m.tidalSurface.base+m.tidalSurface.amplitude*displacement(theta);
       return vec(theta,0,r);
     });
-    m.line(points,color.axis,1);
+    m.line(points,color.axis,.9);
+    m.marks.push([[0,.56,1.01],'ผิวน้ำสมดุลที่ขยาย']);
     if(s.vectors==='show')for(let i=0;i<12;i++){
       const theta=i*30, value=displacement(theta);
       const start=vec(theta,0,.92), end=vec(theta,0,.92+.29*value);

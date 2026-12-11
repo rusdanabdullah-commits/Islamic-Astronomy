@@ -127,3 +127,41 @@ test('the calendar distinguishes local solar visibility and reports only sourced
     assert.ok(events[0].dateOnly && events[0].source.endsWith(`cal${year}.pdf`));
   }
 });
+
+test('each interactive model has a purpose-built camera and a reading guide for every view', async () => {
+  const {sceneGuides}=await import('../dist/phenomena/scene-guide.mjs');
+  assert.equal(Object.keys(sceneGuides).length,modelIds.size);
+  for(const id of modelIds){
+    const model=await loadPhenomenonModel(id);
+    const views=model.controls.find(control=>control.key==='view')?.values.map(([key])=>key)||['space'];
+    for(const key of views) {
+      const [title,prompt,frame]=sceneGuides[id][key];
+      assert.ok(title.length && prompt.length,id);
+      assert.ok(frame.center.every(Number.isFinite)&&frame.halfWidth>0&&frame.halfHeight>0,id);
+    }
+  }
+});
+
+test('the rendered north axis points sunward at the June solstice and away in December', async () => {
+  const model=await loadPhenomenonModel('seasons');
+  const defaults=setup(model);
+  for(const [event,sign] of [['jun_solstice',1],['dec_solstice',-1]]) {
+    const state={...sample,time:A.Seasons(2026)[event].date};
+    const scene=model.build(defaults,state,A);
+    const earth=scene.spheres.find(s=>s.texture==='earth');
+    const pole=scene.marks.find(([,title])=>title==='ขั้วเหนือ')[0];
+    const dot=earth.p.reduce((sum,coord,i)=>sum+(pole[i]-coord)*-coord,0);
+    assert.ok(sign*dot>1,event);
+  }
+});
+
+test('the ground view renders a physical pole and only casts a shadow while the Sun is up', async () => {
+  const model=await loadPhenomenonModel('solar-zenith');
+  const controls={...setup(model),view:'ground',height:1.8};
+  const daylight=model.build(controls,{...sample,time:date('2026-04-15T05:20:00Z')},A);
+  const midnight=model.build(controls,{...sample,time:date('2026-04-15T17:00:00Z')},A);
+  assert.equal(daylight.cylinders[0].height,1.8);
+  assert.equal(daylight.patches[0].vertices.length,4);
+  assert.equal(midnight.patches,undefined);
+  assert.ok(!midnight.spheres.some(s=>s.texture==='sun'));
+});

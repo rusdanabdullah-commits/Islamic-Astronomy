@@ -163,3 +163,41 @@
   font-weight: 500;
   font-size: clamp(.63rem, 1.6vw, .84rem);
 }
+.phen-scene-heading { display:grid; grid-template-columns:minmax(0,1fr); gap:.65rem; padding:1rem; border:1px solid #cbd7ce; border-radius:.65rem; background:#f1f5ee; }
+.phen-scene-heading strong { font-size:1.12rem; color:#233e32; }
+.phen-scene-heading p { margin:.25em 0 0; color:#3f5248; }
+.phen-scene-heading label { display:grid; gap:.25rem; min-width:0; max-width:29rem; font-size:.86rem; font-weight:600; }
+.phen-scene-heading select { width:100%; min-width:0; padding:.5rem .6rem; }
+.phen-label-toggle { display:inline-flex; align-items:center; gap:.35rem; min-height:40px; padding-inline:.25rem; }
+.phen-label-toggle input { accent-color:#2c6650; }
+.phen-model-stage:not([data-sky="horizon"]):not([data-sky="twilight"]):not([data-sky="auroral-night"]) {
+  background:
+    radial-gradient(circle at 22% 18%,#cee4ff 0 1px,transparent 1.6px),
+    radial-gradient(circle at 72% 81%,#bcccd8 0 .7px,transparent 1.3px),
+    radial-gradient(circle at 40% 36%,#aebfd8 0 .6px,transparent 1.2px),
+    radial-gradient(circle at 77% 20%,#91adc5 0 .7px,transparent 1.25px),
+    radial-gradient(ellipse at 45% 37%,#172535,#080e18 78%);
+  background-size:137px 161px,163px 139px,97px 119px,211px 191px,100% 100%;
+}
+.phen-model-stage:is([data-sky="horizon"],[data-sky="twilight"]) {
+  background:linear-gradient(0deg,#080d12,transparent 52%),
+    radial-gradient(ellipse at 50% 70%,rgb(248 153 91 / calc(.14 + .54 * var(--phen-sky))),transparent 58%),
+    linear-gradient(0deg,#293754,#08131e 88%);
+}
+.phen-model-stage[data-sky="twilight"] {
+  background:linear-gradient(0deg,#070c11 3%,transparent 50%),
+    radial-gradient(ellipse at 50% 62%,rgb(244 145 83 / calc(.83 * var(--phen-sky))),transparent 60%),
+    linear-gradient(0deg,#1d2941 25%,#080e19 92%);
+}
+.phen-label-leaders { position:absolute; width:100%; height:100%; inset:0; overflow:visible; }
+.phen-label-leaders path { fill:none; stroke:#d5e4eb9e; stroke-width:1; }
+.phen-scene-labels span { color:#fcf7ec; background:#07131bea; border:1px solid #9cb0c45c; border-radius:4px; }
+.phen-hide-labels .phen-scene-labels { visibility:hidden; }
+
+.phen-model-stage[data-sky="auroral-night"] {
+  background: radial-gradient(circle at 18% 20%,#b8cbdc 0 .7px,transparent 1.4px),
+    radial-gradient(circle at 78% 34%,#8ca7c2 0 .65px,transparent 1.2px),
+    radial-gradient(circle at 68% 68%,#a5c7dc 0 .55px,transparent 1.1px),
+    linear-gradient(0deg,#080e15,#101921 38%,#050b12);
+  background-size:181px 149px,123px 171px,217px 147px,100% 100%;
+}

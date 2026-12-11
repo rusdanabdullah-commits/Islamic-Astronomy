@@ -15,7 +15,8 @@ export default {
     const flecks=[];
     if(s.view==='space'){
       m.ball([0,0,0],1.18,color.earth,'โลก',{texture:'earth'});
-      m.ball([-3.15,.45,0],.37,color.sun,'ลมสุริยะจากทิศดวงอาทิตย์',{unlit:true});
+      m.ball([-3.15,.45,0],.37,color.sun,'ดวงอาทิตย์',{unlit:true,texture:'sun'});
+      m.light=[-1,0,0];m.atmosphere={center:[0,0,0],radius:1.21,density:.39};
       for(let i=0;i<5;i++) m.line([[-3.6,(i-2)*.22,-.25],[-2.15,(i-2)*.22,-.25]],color.gold,.55);
       m.line([[-1.65,-1.2,0],[-1.9,-.6,0],[-2,0,0],[-1.9,.6,0],[-1.65,1.2,0]],color.guide,.55);
       m.marks.push([[-2,-.68,0],'แนวช็อกจากลมสุริยะ']);
@@ -34,16 +35,32 @@ export default {
       }
       m.ball(vec(0,sign*90,1.28),.05,col,'ขั้วแม่เหล็ก',{unlit:true});
     }else{
-      m.front=true;
+      m.front=true;m.skyStyle='auroral-night';m.sky=.04;
       m.line([[-3,-.75,0],[3,-.75,0]],color.guide);
       m.marks.push([[0,-.75,0],'ขอบฟ้าเชิงสาธิต']);
     }
-    for(let i=0;i<84;i++){
-      const az=i*360/84, w=1.45*sin(i*.36)+.55*cos(i*.77);
-      const a=s.view==='space'?vec(az,sign*(90-colat+w),1.21):[-3+6*i/83,.1+.28*sin(i*.15),.25*sin(i*.24)];
-      const b=s.view==='space'?vec(az+.8,sign*(90-colat+w+.8),1.23+s.altitude/1100):[a[0]+.09,a[1]+(s.altitude/140)*(.6+.35*cos(i*.8)),a[2]-.1];
-      m.line([a,b],col,.3+.45*(1+cos(i*.73))/2);
-      if(i%2===0)flecks.push(a.map((v,j)=>v+(b[j]-v)*((s.travel+i)%100)/100));
+    const bottom=[],top=[],strength=[];
+    for(let i=0;i<=120;i++){
+      const az=i*360/120, phase=i*.18+s.travel*.05;
+      const wave=1.5*sin(phase)+.62*cos(i*.54);
+      const space=s.view==='space';
+      const a=space?vec(az,sign*(90-colat+wave),1.208):[-3+6*i/120,.02+.38*sin(phase)+.075*cos(i*.44),.55*sin(i*.055)];
+      const b=space?vec(az+.7,sign*(90-colat+wave+.5),1.22+s.altitude/1120):[a[0]+.09,a[1]+(.52+s.altitude/260)*(.68+.31*cos(i*.72)),a[2]-.16];
+      bottom.push(a);top.push(b);
+      strength.push((.21+.053*s.activity)*(.60+.40*cos(i*.62+phase)));
+      if(i%8===0){
+        if(space)m.line([a,b],col,.25);
+        if(space)flecks.push(a.map((v,j)=>v+(b[j]-v)*((s.travel+i)%100)/100));
+      }
+    }
+    m.ribbons=[{bottom,top,strength,color:col}];
+    if(s.view==='ground'){
+      m.ribbons.push({
+        bottom:bottom.map(([x,y,z],i)=>[x-.45,y+.21+.1*sin(i*.31),z-.58]),
+        top:top.map(([x,y,z],i)=>[x-.45,y+.33+.11*cos(i*.33),z-.62]),
+        strength:strength.map(x=>x*.52),
+        color:col,
+      });
     }
     m.particles=[{points:flecks.filter(Boolean),color:col,size:.055}];
     m.metric('ละติจูดแม่เหล็กกลางแถบในแบบจำลอง',n(sign*(90-colat),0)+'°');

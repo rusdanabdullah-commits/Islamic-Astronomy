@@ -8,6 +8,11 @@ const phenomenaTime = (time, zone = 'Asia/Bangkok') => new Intl.DateTimeFormat('
 }).format(time.date);
 let lastPhenomenaFilter = {query: '', category: ''};
 
+function phenomenaSurfaceSources() {
+  return `<li>พื้นผิววัตถุในฉาก · <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · แปลงเป็น WebP</li>
+    <li>พื้นผิวดวงจันทร์ · <a href="https://svs.gsfc.nasa.gov/4720/">NASA SVS / Lunar Reconnaissance Orbiter</a></li>`;
+}
+
 function phenomenaAsset(id) {
   const [file, caption, credit, source, license = 'การใช้สื่อ NASA', licenseUrl = NASA_PHENOMENA_MEDIA_POLICY] = eclipseMedia[id] || phenomenonMedia[id];
   return {url: `phenomena/assets/${file}`, caption, credit, license, licenseUrl, source: source.startsWith('https://') ? source : `https://images.nasa.gov/details/${source}`};
@@ -292,7 +297,8 @@ function renderSolarEclipseArticle(container, item) {
       <ul>
         <li><a href="${NARIT_PHENOMENA_BOOK}#page=6">NARIT · คู่มือปรากฏการณ์ทางดาราศาสตร์ บทสุริยุปราคา หน้า 4–9</a> · ศูนย์บริการวิชาการและสื่อสารทางดาราศาสตร์ · STKC เผยแพร่ไฟล์ออนไลน์ 19 ก.ค. 2566</li>
         <li><a href="${nasaEclipses}">NASA · ชนิดของสุริยุปราคา</a> · <a href="${nasaEclipseCatalog}">NASA GSFC · ตารางสุริยุปราคา ค.ศ. 2001–2100</a> · <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a></li>
-        <li><a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA · แนวทางการใช้ภาพ</a> · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth · พื้นผิวโลกเชิงแผนที่</a> · <a href="https://svs.gsfc.nasa.gov/4720/">NASA SVS · พื้นผิวดวงจันทร์ LROC</a></li>
+        <li><a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA · แนวทางการใช้ภาพ</a></li>
+        ${phenomenaSurfaceSources()}
       </ul>
     </section>
     <section class="reader-section"><h4>ปรากฏการณ์ที่เกี่ยวข้อง</h4>

@@ -13,11 +13,12 @@ export default {
     const sun=horizontal(A,'Sun',t,state.lat,state.lon);
     const phase=A.PairLongitude('Venus','Sun',t);
     if(s.view==='ground'){
-      m.front=true;
-      angularDisc(m,'เฟสดาวศุกร์',d.info.phase_fraction,brightLimbAngle(observer,sun),'venus');
+      m.front=true;m.skyStyle='horizon';
+      angularDisc(m,'ภาพขยายเฟสดาวศุกร์',d.info.phase_fraction,brightLimbAngle(observer,sun),'venus',.014,[1.45,.57,.04],.83);
       const height=Math.max(-2,Math.min(2,observer.altitude/30));
-      m.line([[-3,0,0],[1.1,0,0]]);
-      m.ball([-1.3,height,0],.12,0xffe3af,'ตำแหน่งดาวศุกร์',{unlit:true});
+      m.line([[-2.65,0,0],[.12,0,0]]);
+      m.line([[.25,-1.43,0],[.25,1.72,0]],0x678196,.32);
+      m.ball([-1.3,height,0],.063,observer.altitude>=0?0xfff0ce:0x8d9aab,observer.altitude>=0?'ดาวศุกร์':'ดาวศุกร์ใต้ขอบฟ้า',{unlit:true});
       m.sky=Math.max(0,Math.min(.8,(sun.altitude+18)/45));
     }else planetaryView(m,A,t,'Venus');
     labelTime(m,t);
