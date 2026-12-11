@@ -1,38 +1,43 @@
-import {
-  sin, cos, hypot, rad, vec, n, range, pick, add, scale, color, scene,
-} from '../phenomena-science.mjs';
+import {n, range, scene, rad} from '../phenomena-science.mjs';
+
+const lunarPeriod=12.4206;
+const solarPeriod=12;
+const lunarRate=2*Math.PI/lunarPeriod;
+const solarRate=2*Math.PI/solarPeriod;
+
+export function tideAt(hour,phase,distance){
+  const moon=.76*(384/distance)**3, sun=.35;
+  const a=lunarRate*hour, b=solarRate*hour+2*rad(phase);
+  return {
+    level:moon*Math.cos(a)+sun*Math.cos(b),
+    rate:-moon*lunarRate*Math.sin(a)-sun*solarRate*Math.sin(b),
+  };
+}
 
 export default {
-  spinner:'phase',controls:[range('phase','มุมห่างจันทร์กับดวงอาทิตย์',0,360,0),range('distance','ระยะจันทร์ (พัน กม.)',356,407,384),range('solarDirection','มุมดวงอาทิตย์เทียบฉาก (°)',0,359,0),range('rotation','หมุนโลกเพื่อเทียบตำแหน่งชายฝั่ง (°)',0,359,0),pick('vectors','เวกเตอร์แรงไทดัล',[['hide','ซ่อน'],['show','แสดง']])],
-  guide:[['น้ำเกิดใกล้แนวร่วมทิศ',{phase:0}],['น้ำตายใกล้แนวตั้งฉาก',{phase:90}],['ผลของระยะที่น้อยลง',{distance:356}]],
-  build(s) {
-    const m=scene('นี่คือไทด์สมดุลตามแรงโน้มถ่วง รูปร่างขยายให้เห็นง่าย ไม่มีเส้นชายฝั่งหรือการทำนายระดับน้ำท้องถิ่น');
-    const moon=vec(s.phase+s.solarDirection,0,2.45), sun=vec(s.solarDirection,0,3.85);
-    m.ball([0,0,0],.85,color.earth,'โลก',{texture:'earth',rotation:rad(s.rotation)});
-    m.ball(moon,.25,color.moon,'ดวงจันทร์',{texture:'moon'});m.ball(sun,.43,color.sun,'ดวงอาทิตย์',{unlit:true,texture:'sun'});
-    m.light=sun;
-    const weight=(384/s.distance)**3;
-    m.tidalSurface={base:1.02,amplitude:.16,moonWeight:weight,sunWeight:.46,moon:vec(s.phase+s.solarDirection),sun:vec(s.solarDirection)};
-    const harmonic=angle=>(3*cos(rad(angle))**2-1)/2;
-    const displacement=theta=>weight*harmonic(theta-s.phase-s.solarDirection)+.46*harmonic(theta-s.solarDirection);
-    const points=Array.from({length:100},(_,i)=>{
-      const theta=i*360/99;
-      const r=m.tidalSurface.base+m.tidalSurface.amplitude*displacement(theta);
-      return vec(theta,0,r);
-    });
-    m.line(points,color.axis,.9);
-    m.marks.push([[0,.56,1.01],'ผิวน้ำสมดุลที่ขยาย']);
-    if(s.vectors==='show')for(let i=0;i<12;i++){
-      const theta=i*30, value=displacement(theta);
-      const start=vec(theta,0,.92), end=vec(theta,0,.92+.29*value);
-      m.line([start,end],value>=0?color.gold:color.guide,1);
-      const wing=vec(theta+90,0,.045);
-      m.line([add(scale(add(end,start),.5),wing),end,add(scale(add(end,start),.5),scale(wing,-1))],value>=0?color.gold:color.guide,1);
-    }
-    m.metric('ผลไทดัลดวงอาทิตย์เทียบจันทร์ ณ ระยะนี้',n(.46/weight*100)+'%');
-    m.metric('แรงไทดัลจันทร์เทียบระยะ 384,000 กม.',n(weight,3)+' เท่า');
-    m.metric('แอมพลิจูดไทด์สมดุลสัมพัทธ์',n(hypot(weight*cos(2*rad(s.phase))+.46,weight*sin(2*rad(s.phase))),3));
-    m.metric('ใกล้ลักษณะ',Math.abs(cos(rad(s.phase)))>Math.SQRT1_2?'น้ำเกิด':'น้ำตาย');
+  quick:true, diagramOnly:true,defaultView:'ground', spinner:'hour',
+  controls:[
+    range('hour','เวลาในฉาก (ชั่วโมง)',0,24,0,.05),
+    range('phase','มุมระหว่างดวงอาทิตย์กับดวงจันทร์ (°)',0,360,0,1),
+    range('distance','ระยะโลก–จันทร์ (พัน กม.)',356,407,384),
+  ],
+  guide:[
+    ['น้ำขึ้นสูง · น้ำเกิด',{hour:0,phase:0,distance:384}],
+    ['น้ำกำลังลง',{hour:3.1,phase:0,distance:384}],
+    ['น้ำลงต่ำ · น้ำเกิด',{hour:6.2,phase:0,distance:384}],
+    ['น้ำขึ้นสูง · น้ำตาย',{hour:0,phase:90,distance:384}],
+  ],
+  build(s){
+    const m=scene('ชายฝั่งสมมติใช้คาบองค์ประกอบดวงจันทร์และดวงอาทิตย์เพื่อเทียบช่วงน้ำสูง–ต่ำ ตัวเลขเป็นหน่วยสาธิตและครอบคลุม 24 ชั่วโมงจำลอง');
+    const {level,rate}=tideAt(s.hour,s.phase,s.distance);
+    const samples=Array.from({length:193},(_,i)=>tideAt(i/8,s.phase,s.distance).level);
+    const low=Math.min(...samples), high=Math.max(...samples);
+    const status=Math.abs(rate)<.065?(level>0?'ใกล้ระดับสูงสุด':'ใกล้ระดับต่ำสุด'):rate>0?'น้ำกำลังขึ้น':'น้ำกำลังลง';
+    m.diagram={kind:'tides',level,hour:s.hour,samples,status,phase:s.phase};
+    m.metric('สภาพ ณ เวลาที่เลือก',status);
+    m.metric('ระดับเทียบเส้นอ้างอิง',`${level>=0?'+':''}${n(level)} หน่วยสาธิต`);
+    m.metric('ช่วงห่างระดับสูงสุด–ต่ำสุดใน 24 ชม.',`${n(high-low)} หน่วยสาธิต`);
+    m.metric('แนวแรงไทดัล',Math.abs(Math.cos(rad(s.phase)))>.707?'ใกล้น้ำเกิด · ช่วงระดับน้ำกว้าง':'ใกล้น้ำตาย · ช่วงระดับน้ำแคบ');
     return m;
   },
 };

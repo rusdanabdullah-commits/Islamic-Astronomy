@@ -25,7 +25,7 @@ test('each phenomenon executes the defaults, guide steps and individual control 
     for(const overrides of [{}, ...model.guide.map(step=>step[1]), ...settings]) {
       const scene=model.build({...defaults,...overrides},sample,A);
       assert.ok(scene.metrics.length>=2,id);
-      assert.ok(scene.spheres.length || scene.lines.length,id);
+      assert.ok(scene.diagram || scene.spheres.length || scene.lines.length,id);
       for(const {p,r} of scene.spheres) assert.ok(p.every(Number.isFinite) && Number.isFinite(r) && r>0,id);
       for(const {points,alpha} of scene.lines) assert.ok(points.every(p=>p.every(Number.isFinite)) && alpha>=0 && alpha<=1,id);
       for(const [,value] of scene.metrics) assert.doesNotMatch(String(value),/NaN|undefined|Infinity/,id);
@@ -133,7 +133,7 @@ test('each interactive model has a purpose-built camera and a reading guide for 
   assert.equal(Object.keys(sceneGuides).length,modelIds.size);
   for(const id of modelIds){
     const model=await loadPhenomenonModel(id);
-    const views=model.controls.find(control=>control.key==='view')?.values.map(([key])=>key)||['space'];
+    const views=model.controls.find(control=>control.key==='view')?.values.map(([key])=>key)||[model.defaultView||'space'];
     for(const key of views) {
       const [title,prompt,frame]=sceneGuides[id][key];
       assert.ok(title.length && prompt.length,id);
@@ -155,13 +155,59 @@ test('the rendered north axis points sunward at the June solstice and away in De
   }
 });
 
-test('the ground view renders a physical pole and only casts a shadow while the Sun is up', async () => {
+test('the ground view calculates the shadow of an upright pole while the Sun is up', async () => {
   const model=await loadPhenomenonModel('solar-zenith');
   const controls={...setup(model),view:'ground',height:1.8};
   const daylight=model.build(controls,{...sample,time:date('2026-04-15T05:20:00Z')},A);
   const midnight=model.build(controls,{...sample,time:date('2026-04-15T17:00:00Z')},A);
-  assert.equal(daylight.cylinders[0].height,1.8);
-  assert.equal(daylight.patches[0].vertices.length,4);
-  assert.equal(midnight.patches,undefined);
-  assert.ok(!midnight.spheres.some(s=>s.texture==='sun'));
+  assert.equal(daylight.diagram.local.pole,1.8);
+  const {altitude,length}=daylight.diagram.local;
+  near(length,1.8/Math.tan(altitude*Math.PI/180),1e-8);
+  assert.equal(midnight.diagram.local.length,null);
+  assert.ok(midnight.diagram.local.altitude<0);
+});
+
+test('the four named seasonal events are shared by the lesson and calendar', async () => {
+  const {seasonalEvents}=await import('../dist/phenomena/seasonal-events.mjs');
+  const model=await loadPhenomenonModel('seasons');
+  assert.deepEqual(seasonalEvents.map(event=>event[1]),['วสันตวิษุวัต','ครีษมายัน','ศารทวิษุวัต','เหมายัน']);
+  const dates=A.Seasons(2026);
+  for(const [key,name] of seasonalEvents){
+    const scene=model.build({...setup(model),view:'ground'},{...sample,time:dates[key].date},A);
+    assert.equal(scene.diagram.event,name);
+    assert.ok(calendarEvents(A,2026,0,'seasons').some(row=>row.title.includes(name)&&+row.time.date===+dates[key].date));
+  }
+});
+
+test('dawn comparison is shape-based and remains separate from the twilight altitude', async () => {
+  const {localDiagram}=await import('../dist/phenomena/local-diagrams.mjs');
+  const twilight=await loadPhenomenonModel('twilight');
+  const compare=twilight.build(setup(twilight),sample,A);
+  assert.equal(compare.diagram.kind,'dawn');
+  const markup=localDiagram(compare.diagram);
+  assert.match(markup,/phen-dawn-strip/);
+  assert.match(markup,/phen-dawn-pillar/);
+  const natural=twilight.build({...setup(twilight),light:'natural',solarAlt:-12},sample,A);
+  assert.equal(natural.diagram.altitude,-12);
+});
+
+test('the local coastline levels rise, fall, and have a wider range near spring tide', async () => {
+  const {tideAt}=await import('../dist/phenomena/models/tides.mjs');
+  const tide=await loadPhenomenonModel('tides');
+  const spring=tide.build(setup(tide),sample,A).diagram;
+  const neap=tide.build({...setup(tide),phase:90},sample,A).diagram;
+  assert.ok(Math.max(...spring.samples)-Math.min(...spring.samples)>Math.max(...neap.samples)-Math.min(...neap.samples));
+  assert.ok(tideAt(3,0,384).rate<0);
+  assert.ok(tideAt(9,0,384).rate>0);
+  assert.ok(tideAt(6.2,0,384).level<tideAt(0,0,384).level);
+});
+
+test('the Kaaba and the selected observer receive separate local angles at the same instant', async () => {
+  const {KAABA}=await import('../dist/phenomena/phenomena-science.mjs');
+  const kaaba=await loadPhenomenonModel('sun-over-kaaba');
+  const [event]=solarNoonAlignment(A,2026,...KAABA);
+  const scene=kaaba.build(setup(kaaba),{...sample,time:event.date},A);
+  assert.ok(scene.diagram.remote.altitude>89.8);
+  assert.ok(scene.diagram.local.altitude>0 && scene.diagram.local.altitude<80);
+  near(scene.diagram.local.azimuth,scene.diagram.local.q,.25);
 });

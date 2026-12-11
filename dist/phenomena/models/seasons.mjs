@@ -1,11 +1,12 @@
+import {seasonalEvents} from '../seasonal-events.mjs';
 import {
   sin, cos, acos, rad, deg, unit, add, scale, vec, n,
-  arc, color, scene, labelTime, instant, horizonDome, traceHorizon, horizontal, views, solarDayRange,
+  arc, color, scene, labelTime, instant, horizontal, views, solarDayRange,
 } from '../phenomena-science.mjs';
 
 export default {
-  timed:true,spinner:'offset',controls:[solarDayRange,views],
-  guide:[['วิษุวัต มีเดคลิเนชันใกล้ศูนย์',{},'mar_equinox'],['อายันเดือนมิถุนายน',{},'jun_solstice'],['วิษุวัตเดือนกันยายน',{},'sep_equinox'],['อายันเดือนธันวาคม',{},'dec_solstice']],
+  timed:true,quick:true,defaultView:'ground',spinner:'offset',controls:[solarDayRange,views],
+  guide:seasonalEvents.map(([key,name])=>[name,{view:'ground'},key]),
   build(s,state,A) {
     const t=instant(state,s), m=scene('แกนโลกคงทิศในอวกาศ ขนาดโลกและระยะโคจรแสดงในคนละสเกล');
     const sun=A.SunPosition(t), eq=A.Equator('Sun',t,new A.Observer(0,0,0),true,true);
@@ -36,12 +37,12 @@ export default {
     m.metric('มุมเงยดวงอาทิตย์ที่เที่ยงจริง',n(90-Math.abs(lat-eq.dec))+'°');
     if(s.view==='ground'){
       const g=scene('เทียบมุมเงยและทางเดินดวงอาทิตย์ระหว่างวัน ณ ละติจูดที่เลือก');
-      horizonDome(g,2.55);
       const observer=new A.Observer(state.lat,state.lon,0);
       const noon=A.SearchHourAngle('Sun',observer,0,new Date(+t-12*3600000)).time.date;
       const trajectory=Array.from({length:49},(_,i)=>horizontal(A,'Sun',new Date(+noon+(i-24)*1800000),state.lat,state.lon));
-      traceHorizon(g,trajectory,2.55);
-      g.ball(vec(lat>=eq.dec?180:0,90-Math.abs(lat-eq.dec),2.55),.13,color.sun,'เที่ยงจริง',{unlit:true,texture:'sun'});
+      const events=A.Seasons(t.getUTCFullYear());
+      const closest=seasonalEvents.find(([key])=>Math.abs(events[key].date-t)<60000);
+      g.diagram={kind:'seasons',altitudes:trajectory.map(point=>point.altitude),hours,dayAz,noonAlt:90-Math.abs(lat-eq.dec),event:closest?.[1]};
       g.metrics=m.metrics;return g;
     }
     return m;

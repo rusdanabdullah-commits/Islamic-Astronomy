@@ -47,12 +47,6 @@ export function traceHorizon(model, positions, radius){
     model.line([vec(a.azimuth,a.altitude,radius),vec(b.azimuth,b.altitude,radius)],lit?color.gold:color.guide,lit?1:.22);
   }
 }
-const floorPlane = model => {
-  for (let i=-3;i<=3;i++) {
-    model.line([[i,0,-3],[i,0,3]],0x254e62,.5);
-    model.line([[-3,0,i],[3,0,i]],0x254e62,.5);
-  }
-};
 export function horizontal(A, body, time, lat, lon) {
   const observer = new A.Observer(lat,lon,0);
   const eq=A.Equator(body,time,observer,true,true);
@@ -149,52 +143,30 @@ function earthGlobe(model, sunDir, marker, target) {
   }
 }
 const earthCoordinate=(lat,lon)=>vec(lon,lat);
+export const KAABA = [21.42250833,39.82616111];
+
 function solarShadow(A,s,state,isKaaba) {
-  const t=instant(state,s);
-  const m=scene('เส้นทองแสดงเงาจากโคนแท่ง เส้นเขียวในฉากกะอ์บะฮ์แสดงทิศกิบลัตตามวงกลมใหญ่');
+  const t=new Date(+state.time+(s.minutes??0)*60000);
+  const m=scene(isKaaba?'ฉากมักกะฮ์และจุดสังเกตใช้เวลาเดียวกัน ตั้งแท่งให้ตรงบนพื้นราบ ใช้แนวจากปลายเงากลับโคนแท่ง':'ตั้งแท่งตรงบนพื้นราบ สังเกตว่าดวงอาทิตย์ยิ่งสูง เงายิ่งสั้น หากดวงอาทิตย์อยู่ตรงเหนือศีรษะ ศูนย์กลางเงาจะอยู่ที่โคนแท่ง');
   const {lat,lon}=state;
   const h=horizontal(A,'Sun',t,lat,lon);
-  const eq=A.Equator('Sun',t,new A.Observer(0,0,0),true,true);
-  const subLon=((eq.ra-A.SiderealTime(t))*15+540)%360-180;
-  const q=bearing(lat,lon,21.42250833,39.82616111);
-  const pole=s.height||1;
+  const pole=s.height;
   const noon=A.SearchHourAngle('Sun',new A.Observer(lat,lon,0),0,new Date(+t-12*3600000)).time;
   const length=h.altitude>0?pole/Math.tan(rad(h.altitude)):null;
-  if(s.view==='ground') {
-    floorPlane(m);
-    m.ground={radius:3.2,color:0x39464b};
-    m.cylinders=[{center:[0,pole*.5,0], height:pole, radius:.065, color:0xd1b497}];
-    m.marks.push([[0,pole,0],'แท่งแนวดิ่ง']);
-    m.line([[0,0,0],vec(0,0,2)],color.guide,1);
-    m.marks.push([vec(0,0,2),'เหนือ']);
-    m.light=vec(h.azimuth,Math.max(-4,h.altitude));
-    if(h.altitude>0){
-      const ray=add([0,pole,0],vec(h.azimuth,h.altitude,Math.max(.65,2.72-pole)));
-      m.line([[0,pole,0],ray],color.sun,.65);
-      m.ball(ray,.13,color.sun,'ทิศแสงอาทิตย์',{texture:'sun',unlit:true});
-    }
-    if(h.altitude>0) {
-      const end=vec(h.azimuth+180,0,Math.min(3,length));
-      const wing=vec(h.azimuth+90,0,.071);
-      const endpoint=add(end,[0,.014,0]), origin=[0,.014,0];
-      m.patches=[{vertices:[add(origin,wing),add(origin,scale(wing,-1)),add(endpoint,scale(wing,-.82)),add(endpoint,scale(wing,.82))],color:0x07111c}];
-      m.line([[0,.024,0],add(end,[0,.024,0])],color.gold,.63);
-      m.ball(end,.045,color.gold,'ปลายเงา',{unlit:true});
-      if(isKaaba) m.line([add(end,[0,.13,0]),[0,.13,0]],0xf7d69e,1);
-    }
-    if(isKaaba) {m.line([[0,.05,0],add(vec(q,0,2),[0,.05,0])],color.axis,1);m.marks.push([vec(q,0,2),'กิบลัต']);}
-  } else {
-    earthGlobe(m,earthCoordinate(eq.dec,subLon),earthCoordinate(lat,lon),isKaaba?earthCoordinate(21.42250833,39.82616111):null);
-  }
+  const direction=angle(h.azimuth+180);
+  const q=isKaaba?bearing(lat,lon,...KAABA):null;
+  const remote=isKaaba?horizontal(A,'Sun',t,...KAABA):null;
+  m.diagram={kind:'shadow',local:{altitude:h.altitude,direction,azimuth:h.azimuth,length,pole,q},remote:remote&&{altitude:remote.altitude}};
   labelTime(m,t);
-  m.metric('ดวงอาทิตย์ · มุมเงย / มุมทิศ',`${n(h.altitude)}° / ${n(h.azimuth)}°`);
-  m.metric('จุดใต้ดวงอาทิตย์ · ละติจูด / ลองจิจูด',`${n(eq.dec)}° / ${n(subLon)}°`);
-  m.metric('มุมห่างจุดเหนือศีรษะ',n(90-h.altitude)+'°');
-  m.metric('เที่ยงสุริยะจริงใกล้เวลาที่เลือก',clock(noon.date));
-  m.metric('ความยาว / ทิศเงา',length===null?'ดวงอาทิตย์อยู่ใต้ขอบฟ้า':`${n(length,3)} ม. / ${n(angle(h.azimuth+180))}°${length>3?' · ฉากย่อความยาวเงา':''}`);
+  m.metric('ดวงอาทิตย์ ณ จุดสังเกต · มุมเงย / มุมทิศ',`${n(h.altitude)}° / ${n(h.azimuth)}°`);
+  if(!isKaaba) m.metric('เที่ยงสุริยะจริงใกล้เวลาที่เลือก',clock(noon.date));
+  m.metric('มุมจากจุดเหนือศีรษะ ณ จุดสังเกต',n(90-h.altitude)+'°');
+  const short=length!==null&&length<.001;
+  m.metric('ความยาว / ทิศเงา',length===null?'ดวงอาทิตย์อยู่ใต้ขอบฟ้า':short?'ปลายเงาเกือบตรงโคนแท่ง':`${n(length,3)} ม. / ${n(direction)}° จากเหนือจริง`);
   if(isKaaba) {
+    m.metric('ดวงอาทิตย์ ณ กะอ์บะฮ์ · ห่างจากจุดเหนือศีรษะ',n(90-remote.altitude,3)+'°');
     m.metric('ทิศกิบลัตจากเหนือจริง',`${n(q)}°`);
-    m.metric('ผลต่างมุมดวงอาทิตย์กับกิบลัต',h.altitude>0?`${n(Math.abs((h.azimuth-q+540)%360-180))}°`:'จุดนี้มองไม่เห็นดวงอาทิตย์');
+    m.metric('ผลต่างแนวจากปลายเงากลับโคนกับกิบลัต',length!==null&&!short?`${n(Math.abs((h.azimuth-q+540)%360-180))}°`:'ไม่มีเงาที่ใช้กำหนดแนวได้ในฉากนี้');
   }
   return m;
 }
@@ -256,7 +228,7 @@ function planetaryView(m,A,t,name,pickPlanet=true){
 
 export {
   AU, MOON, PI, acos, add, altitudeClass, angle, angularDisc, arc, asin,
-  cached, clock, color, cos, deg, discOverlap, dot, earthGlobe, equatorialBody, floorPlane,
+  cached, clock, color, cos, deg, discOverlap, dot, earthGlobe, equatorialBody,
   horizontalCourse, hypot, instant, labelTime, lunarPhases, n, pick, planetaryView, planets, projectedPlanet,
   rad, scale, scene, sin, solarDayRange, solarShadow, timeSlide, unit, vector,
   views, xAt, zAt,

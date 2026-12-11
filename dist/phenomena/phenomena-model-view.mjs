@@ -117,38 +117,11 @@ export function mountModelView(stage, onLoss) {
         objects.push(bands);root.add(bands);
       }
     }
-    if(model.ground){
-      const floor=new T.Mesh(new T.CircleGeometry(model.ground.radius,80),new T.MeshStandardMaterial({color:model.ground.color,roughness:1}));
-      floor.rotation.x=-Math.PI/2;
-      floor.position.y=-.023;
-      objects.push(floor);root.add(floor);
-    }
-    for(const object of model.cylinders || []){
-      const geometry=new T.CylinderGeometry(object.radius,object.radius,object.height,24);
-      const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({color:object.color,roughness:.8}));
-      mesh.position.set(...object.center);
-      objects.push(mesh);root.add(mesh);
-    }
     for(const patch of model.patches||[]){
       const [a,b,c,d]=patch.vertices;
       const geometry=new T.BufferGeometry();
       geometry.setAttribute('position',new T.Float32BufferAttribute([...a,...b,...c,...a,...c,...d],3));
       const mesh=new T.Mesh(geometry,new T.MeshBasicMaterial({color:patch.color,side:T.DoubleSide,transparent:true,opacity:patch.opacity??.82}));
-      objects.push(mesh);root.add(mesh);
-    }
-    if(model.tidalSurface){
-      const spec=model.tidalSurface;
-      const geometry=new T.SphereGeometry(1,64,36);
-      const position=geometry.attributes.position;
-      for(let i=0;i<position.count;i++){
-        const p=[position.getX(i),position.getY(i),position.getZ(i)];
-        const harmonic=axis=>(3*p.reduce((n,x,j)=>n+x*axis[j],0)**2-1)/2;
-        const radius=spec.base+spec.amplitude*(spec.moonWeight*harmonic(spec.moon)+spec.sunWeight*harmonic(spec.sun));
-        position.setXYZ(i,...p.map(x=>x*radius));
-      }
-      geometry.computeVertexNormals();
-      const material=new T.MeshPhongMaterial({color:0x3bbbd8,shininess:70,transparent:true,opacity:.26,depthWrite:false});
-      const mesh=new T.Mesh(geometry,material);
       objects.push(mesh);root.add(mesh);
     }
     for(const ribbon of model.ribbons || []){

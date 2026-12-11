@@ -1,3 +1,4 @@
+import {seasonalEvents} from './seasonal-events.mjs';
 import {fullMoons, horizontal} from './phenomena-science.mjs';
 import {meteorCalendar} from './meteor-catalog.mjs';
 import {kaabaAlignments, localSolarEclipses, lunarVisibility} from './event-geometry.mjs';
@@ -5,8 +6,6 @@ import {kaabaAlignments, localSolarEclipses, lunarVisibility} from './event-geom
 const day=86400000;
 const kinds={partial:'บางส่วน',annular:'วงแหวน',total:'เต็มดวง',hybrid:'ผสม',penumbral:'เงามัว'};
 const quarter=['จันทร์ดับ','ครึ่งดวงข้างขึ้น','จันทร์เพ็ญ','ครึ่งดวงข้างแรม'];
-const seasonNames=['วิษุวัตเดือนมีนาคม','อายันเดือนมิถุนายน','วิษุวัตเดือนกันยายน','อายันเดือนธันวาคม'];
-const seasonKeys=['mar_equinox','jun_solstice','sep_equinox','dec_solstice'];
 export const calendarTypes={
   'solar-eclipse':'สุริยุปราคา','lunar-eclipse':'จันทรุปราคา',seasons:'วิษุวัตและอายัน',
   'lunar-phases':'ดิถีหลักของดวงจันทร์','planetary-transit':'ดาวเคราะห์ผ่านหน้า',
@@ -55,7 +54,7 @@ export function calendarEvents(A,year,month=0,type='', site={lat:13.7563,lon:100
   }
   if(!type||type==='seasons'){
     const terms=A.Seasons(year);
-    for(const [index,key] of seasonKeys.entries()) add('seasons',seasonNames[index],terms[key],'เหตุการณ์ทั่วโลก · เปรียบเทียบความสูงดวงอาทิตย์และความยาวกลางวันที่ไทย');
+    for(const [key,name,monthName] of seasonalEvents) add('seasons',`${name} · ${monthName}`,terms[key],'เหตุการณ์ทั่วโลก · เปรียบเทียบความสูงดวงอาทิตย์และความยาวกลางวันที่ไทย');
   }
   if(!type||type==='lunar-phases'){
     for(let event=A.SearchMoonQuarter(start);event.time.date<end;event=A.NextMoonQuarter(event)) {

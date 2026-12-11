@@ -1,7 +1,8 @@
-import {DAY_MS, fullMoons, solarNoonAlignment} from './phenomena-science.mjs';
+import {DAY_MS, KAABA, fullMoons, solarNoonAlignment} from './phenomena-science.mjs';
 import {loadPhenomenonModel} from './models.mjs';
 import {nextApparentApproach} from './event-geometry.mjs';
 import {sceneGuides} from './scene-guide.mjs';
+import {localDiagram} from './local-diagrams.mjs';
 
 const utc = time => time.toISOString().slice(0,16).replace('T',' ')+' UTC';
 const bangkok = time => new Date(+time+7*3600000).toISOString().slice(0,16);
@@ -90,7 +91,15 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
     state.time=A.SearchMoonPhase(0,date,31).date;
     if(id==='lunar-phases') defaults.offset=values.offset=7.4;
   }
-  if(id==='solar-zenith') state.time=A.SearchHourAngle('Sun',new A.Observer(state.lat,state.lon,0),0,date).time.date;
+  if(definition.defaultView) defaults.view=values.view=definition.defaultView;
+  if(definition.alignment){
+    const location=definition.alignment==='kaaba'?KAABA:[state.lat,state.lon];
+    const events=solarNoonAlignment(A,date.getUTCFullYear(),...location);
+    const first=events[0];
+    if(first) state.time=first.date;
+    else state.time=A.SearchHourAngle('Sun',new A.Observer(...location,0),0,date).time.date;
+  }
+  if(id==='seasons') state.time=A.Seasons(date.getUTCFullYear()).mar_equinox.date;
   if(id==='conjunction'){
     defaults.body=values.body='Jupiter';
     defaults.other=values.other='Saturn';
@@ -98,7 +107,7 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
   }
   if(id==='opposition') state.time=A.SearchRelativeLongitude(values.body,0,date).date;
   if(id==='planetary-transit') state.time=A.SearchTransit(values.body,date).start.date;
-  let view, model, timer, frame, disposed=false, step=-1, visible=true;
+  let view, model, timer, frame, disposed=false, step=-1, visible=true, webglRequested=false, webglUnavailable=false;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const signal=new AbortController();
   const events={signal:signal.signal};
@@ -108,27 +117,33 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
   }).join('');
   const spinner=definition.controls.find(field=>field.key===definition.spinner) || definition.controls.find(field=>field.min!=null);
   const viewControl=controls.find(field=>field.key==='view');
+  const sceneControls=`<div class="phen-model-controls">${controls.filter(field=>field.key!=='view').map(controlMarkup).join('')}</div>`;
   host.innerHTML=`<div class="phen-lab phen-general-lab">
     <div class="phen-scene-heading">
       <div><strong data-model-title></strong><p data-model-cue></p></div>
       ${viewControl?controlMarkup(viewControl):''}
     </div>
+    ${definition.quick?`<div class="phen-scenario-buttons" role="group" aria-label="เลือกตัวอย่าง">${definition.guide.map(([title],index)=>`<button type="button" class="reader-action" data-model-scenario="${index}" aria-pressed="false">${title}</button>`).join('')}</div><p data-model-scenario-note class="reader-meta" aria-live="polite" hidden></p>`:''}
     <div class="phen-lab-controls" role="group" aria-label="ควบคุมฉาก">
       <button class="reader-action" type="button" data-model-play aria-pressed="false">เล่นการเปลี่ยนแปลง</button>
       <button class="reader-action" type="button" data-model-reset>คืนค่าเริ่มต้น</button>
-      <label class="phen-label-toggle"><input type="checkbox" data-model-labels checked> ป้ายในฉาก</label>
+      ${definition.diagramOnly?'':'<label class="phen-label-toggle"><input type="checkbox" data-model-labels checked> ป้ายในฉาก</label>'}
       <button class="reader-action" type="button" data-model-fullscreen>ขยายฉาก</button>
-      <button class="reader-action" type="button" data-model-zoom="0.8" aria-label="ซูมเข้า" disabled>＋</button>
-      <button class="reader-action" type="button" data-model-zoom="1.25" aria-label="ซูมออก" disabled>−</button>
+      ${definition.diagramOnly?'':`<button class="reader-action" type="button" data-model-zoom="0.8" aria-label="ซูมเข้า" disabled>＋</button>
+      <button class="reader-action" type="button" data-model-zoom="1.25" aria-label="ซูมออก" disabled>−</button>`}
     </div>
-    <div class="phen-model-stage" tabindex="0" role="region" aria-label="ฉากแบบจำลอง ลากหรือใช้ปุ่มลูกศรเพื่อหมุน" data-model-stage>
-      <div class="phen-model-fallback" data-model-fallback></div>
+    ${definition.quick?sceneControls:''}
+    <div data-model-visual>
+      <div data-model-diagram tabindex="0" role="region" aria-label="แบบจำลองจากพื้นโลก" hidden></div>
+      <div class="phen-model-stage" tabindex="0" role="region" aria-label="ฉากแบบจำลอง ลากหรือใช้ปุ่มลูกศรเพื่อหมุน" data-model-stage${definition.diagramOnly?' hidden':''}>
+        <div class="phen-model-fallback" data-model-fallback></div>
+      </div>
     </div>
     <p class="reader-meta" data-model-mode>กำลังตรวจการรองรับฉากสามมิติ</p>
     <p class="reader-meta" data-model-note></p>
-    <div class="phen-model-controls">${controls.filter(field=>field.key!=='view').map(controlMarkup).join('')}</div>
+    ${definition.quick?'':sceneControls}
     ${definition.timed ? timedControls(provinceOptions,definition.alignment==='kaaba') : ''}
-    ${definition.alignment ? '<div class="phen-event-tools"><button class="reader-action" type="button" data-model-find>ค้นหาวันดวงอาทิตย์ใกล้จุดเหนือศีรษะในปีที่เลือก</button><div data-model-events aria-live="polite"></div></div>' : ''}
+    ${definition.alignment ? `<div class="phen-event-tools"><button class="reader-action" type="button" data-model-find>${definition.alignment==='kaaba'?'ค้นหาวันดวงอาทิตย์ใกล้จุดเหนือกะอ์บะฮ์':'ค้นหาวันดวงอาทิตย์ใกล้เหนือศีรษะ ณ พิกัดที่เลือก'}</button><div data-model-events aria-live="polite"></div></div>` : ''}
     <details class="reader-disclosure"><summary><strong>บททดลองแบบมีคำแนะนำ</strong></summary>
       <p data-model-step aria-live="polite">เริ่มบททดลองเพื่อเปลี่ยนตัวแปรทีละขั้น แล้วสังเกตค่าด้านล่าง</p>
       <div class="phen-lab-controls"><button class="reader-action" type="button" data-model-prev disabled>ย้อนขั้น</button><button class="reader-action" type="button" data-model-next>เริ่มทดลอง</button><button class="reader-action" type="button" data-model-done disabled>ทดลองอิสระ</button></div>
@@ -157,6 +172,16 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
     for(const el of sliders) {
       if(el.type==='range') host.querySelector(`[data-model-output="${el.dataset.modelControl}"]`).value=el.value;
     }
+    if(id==='twilight'){
+      const natural=values.light==='natural';
+      for(const el of sliders){
+        const key=el.dataset.modelControl;
+        if(key==='light') continue;
+        el.closest('label').hidden=!natural||(values.mode==='local'&&key!=='mode');
+      }
+      find('time').closest('fieldset').hidden=!natural||values.mode!=='local';
+      play.disabled=!natural||values.mode==='local';
+    }
     try {model=definition.build(values,state,A);}
     catch {find('error').textContent='คำนวณเงื่อนไขนี้ไม่ได้ ลองเปลี่ยนวันหรือตั้งค่าใหม่';return;}
     find('error').textContent='';
@@ -169,10 +194,42 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
       find('title').textContent=title;
       find('cue').textContent=cue;
     }
+    renderVisual(camera);
+  }
+
+  function renderVisual(camera){
+    const hasDiagram=Boolean(model.diagram);
+    const target=find('diagram');
+    target.hidden=!hasDiagram;
+    stage.hidden=hasDiagram;
+    for(const button of zooms) button.disabled=hasDiagram||!view;
+    if(find('labels')) find('labels').closest('label').hidden=hasDiagram;
+    if(hasDiagram){
+      target.innerHTML=localDiagram(model.diagram);
+      find('mode').textContent='';
+      return;
+    }
     stage.dataset.sky=model.skyStyle||'space';
     stage.style.setProperty('--phen-sky',model.sky ?? 0);
-    if (view) view.render(model,camera);
-    else flat.innerHTML=fallback(model,camera);
+    if(view) {
+      view.render(model,camera);
+      find('mode').textContent='ลากเพื่อหมุน หรือใช้ปุ่มลูกศรเมื่อโฟกัสฉาก';
+    } else {
+      flat.innerHTML=fallback(model,camera);
+      find('mode').textContent=webglUnavailable?'แผนภาพสำรองแบบสองมิติ':'กำลังเปิดฉากสามมิติ';
+      load3D();
+    }
+  }
+
+  function load3D(){
+    if(webglRequested) return;
+    webglRequested=true;
+    import('./phenomena-model-view.mjs').then(module=>{
+      if(disposed||!host.isConnected) return;
+      view=module.mountModelView(stage,useFallback);
+      flat.hidden=true;
+      if(!model.diagram) renderVisual(guidebook[values.view||'space'][2]);
+    }).catch(()=>{if(!disposed) useFallback();});
   }
 
   function schedule() {
@@ -189,6 +246,7 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
   play.addEventListener('click',()=>{
     if(timer){stop();return;}
     if(!spinner||!visible) return;
+    if(definition.quick) guide(-1);
     play.setAttribute('aria-pressed','true');
     play.textContent='หยุด';
     const interval=motion.matches?350:105;
@@ -204,6 +262,7 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
   for(const el of sliders) el.addEventListener('input',()=>{
     stop();
     values[el.dataset.modelControl]=el.type==='range'?Number(el.value):el.value;
+    if(definition.quick) guide(-1);
     schedule();
   },events);
 
@@ -212,6 +271,7 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
       const next=new Date(find('time').value+'+07:00');
       if(!find('time').validity.valid || !Number.isFinite(+next)) return;
       state.time=next;
+      if(definition.quick) guide(-1);
       find('events')?.replaceChildren();
       stop();schedule();
     },events);
@@ -250,7 +310,7 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
     const results=find('events');
     results.replaceChildren();
     try {
-      const where=definition.alignment==='kaaba'?[21.42250833,39.82616111]:[state.lat,state.lon];
+      const where=definition.alignment==='kaaba'?KAABA:[state.lat,state.lon];
       const dates=solarNoonAlignment(A,state.time.getUTCFullYear(),...where);
       if(!dates.length) results.textContent='ไม่พบวันที่ดวงอาทิตย์ผ่านใกล้จุดเหนือศีรษะ ณ ละติจูดนี้';
       for(const candidate of dates){
@@ -258,20 +318,24 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
         button.type='button';button.className='reader-action';
         button.textContent=bangkok(candidate.date).replace('T',' ')+' ICT · '+utc(candidate.date);
         button.addEventListener('click',()=>{
-          stop();state.time=candidate.date;values.offset=0;sync();schedule();
+          stop();state.time=candidate.date;values.minutes=0;guide(-1);sync();schedule();
         },events);
         results.append(button);
       }
     }catch {results.textContent='คำนวณวันดวงอาทิตย์ใกล้จุดเหนือศีรษะไม่ได้';}
   },events);
 
-  function guide(index){
+  function guide(index,showQuickNote=false){
     step=index;
     const count=definition.guide.length;
     find('prev').disabled=step<=0;
     find('next').disabled=step===count-1;
     find('done').disabled=step<0;
     find('next').textContent=step<0?'เริ่มทดลอง':'ขั้นถัดไป';
+    const scenarios=[...host.querySelectorAll('[data-model-scenario]')];
+    for(const button of scenarios)button.setAttribute('aria-pressed',String(+button.dataset.modelScenario===index));
+    const note=find('scenario-note');
+    if(note)note.hidden=!showQuickNote;
     if(step<0){find('step').textContent='ทดลองอิสระด้วยตัวควบคุมด้านบน';return;}
     stop();
     const [title,overrides,dateKey]=definition.guide[step];
@@ -283,10 +347,12 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
     values=next;
     view?.reset();
     const result=dateKey==='closest'?` · มุมห่างต่ำสุดของรอบนี้ ${next.separation.toFixed(3)}° ณ ${utc(state.time)}`:'';
+    if(showQuickNote&&note)note.textContent=dateKey?`${title} · ${bangkok(state.time).replace('T',' ')} เวลาไทย`:title;
     find('step').textContent=`ขั้น ${step+1}/${count} · ${title}${result} สังเกตฉากและค่าที่เปลี่ยน แล้วเลื่อนตัวควบคุมเพื่อเปรียบเทียบ`;
     sync();schedule();
   }
-  find('labels').addEventListener('change',()=>{stage.classList.toggle('phen-hide-labels',!find('labels').checked);},events);
+  for(const button of host.querySelectorAll('[data-model-scenario]'))button.addEventListener('click',()=>guide(+button.dataset.modelScenario,true),events);
+  find('labels')?.addEventListener('change',()=>{stage.classList.toggle('phen-hide-labels',!find('labels').checked);},events);
   find('prev').addEventListener('click',()=>guide(step-1),events);
   find('next').addEventListener('click',()=>guide(step+1),events);
   find('done').addEventListener('click',()=>guide(-1),events);
@@ -314,24 +380,17 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
 
   function useFallback(){
     view=undefined;
-    find('mode').textContent='แผนภาพสำรองแบบสองมิติ ตัวควบคุมและการคำนวณยังใช้งานได้';
+    webglUnavailable=true;
+    find('mode').textContent='แผนภาพสำรองแบบสองมิติ';
     for(const zoom of zooms) zoom.disabled=true;
     flat.hidden=false;schedule();
   }
   const watcher=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)stop();});
-  watcher.observe(stage);
+  watcher.observe(find('visual'));
   host.addEventListener('phenomena-close',()=>{
     disposed=true;stop();watcher.disconnect();signal.abort();cancelAnimationFrame(frame);view?.dispose();
   },{once:true});
   const first={...state};
   Object.assign(initial,first);
   sync();paint();
-  import('./phenomena-model-view.mjs').then(module=>{
-    if(disposed||!host.isConnected)return;
-    view=module.mountModelView(stage,useFallback);
-    find('mode').textContent='ฉาก 3D · ลากเพื่อหมุน หรือใช้ปุ่มลูกศรเมื่อโฟกัสฉาก';
-    for(const zoom of zooms) zoom.disabled=false;
-    flat.hidden=true;
-    if(model)view.render(model,guidebook[values.view||'space'][2]);
-  }).catch(()=>{if(!disposed)useFallback();});
 }

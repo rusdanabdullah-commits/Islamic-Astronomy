@@ -135,7 +135,7 @@ function renderExtendedPhenomenon(container,item) {
       const lab=await import('./phenomena-lab.mjs');
       if(closing||!host.isConnected) return;
       await lab.mountPhenomenaLab(host,item.id,THAI_PROVINCES);
-      host.querySelector('[data-model-stage]')?.focus({preventScroll:true});
+      host.querySelector('[data-model-diagram]:not([hidden]), [data-model-stage]:not([hidden])')?.focus({preventScroll:true});
     } catch {
       if(closing||!host.isConnected) return;
       host.replaceChildren(start);

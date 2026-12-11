@@ -1,7 +1,6 @@
 import {AU, RAD, SUN} from './eclipse-math.mjs';
-import {DAY_MS, horizontal, solarNoonAlignment} from './phenomena-science.mjs';
+import {DAY_MS, KAABA, horizontal, solarNoonAlignment} from './phenomena-science.mjs';
 
-export const KAABA = [21.42250833, 39.82616111];
 const diameter = value => Math.abs((value + 540) % 360 - 180);
 
 export function localSolarEclipses(A, start, end, site) {
