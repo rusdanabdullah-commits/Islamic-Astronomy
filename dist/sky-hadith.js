@@ -203,7 +203,7 @@ function renderSkyHadithModal(container) {
         ${content}
       </article>`;
     container.querySelector('[data-sky-back]').addEventListener('click', goBack.action);
-    container.scrollTop = 0;
+    container.scrollIntoView({block: 'start', behavior: 'instant'});
     container.querySelector('article h3').focus({preventScroll: true});
   }
 

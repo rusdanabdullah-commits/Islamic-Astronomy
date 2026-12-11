@@ -2398,7 +2398,13 @@
       overlay.dataset.section = sectionKey;
       const badge = document.getElementById('modalBadge');
       const title = document.getElementById('modalTitle');
-      const body = document.getElementById('modalBodyContent');
+      const scroller = document.getElementById('modalBodyContent');
+      scroller.replaceChildren();
+      const body = sectionKey==='phenomena' ? scroller : document.createElement('div');
+      if(body!==scroller) {
+        body.className='modal-menu-content';
+        scroller.append(body);
+      }
 
       if (sectionKey === 'phenomena') {
         badge.textContent = 'ASTRONOMICAL PHENOMENA';
@@ -2462,10 +2468,11 @@
         renderContactModal(body);
       }
 
+      if(body!==scroller) body.insertAdjacentHTML('beforebegin',menuPhotoCover(sectionKey,title.textContent));
       if (typeof renderLearningActivity === 'function') renderLearningActivity(body, sectionKey);
       overlay.inert = false;
       overlay.classList.add('is-open');
-      body.scrollTop = 0;
+      scroller.scrollTop = 0;
       overlay.querySelector('.modal-sheet').focus({preventScroll: true});
     }
 
@@ -2520,7 +2527,7 @@
             </details>
           </article>`;
         container.querySelector('[data-scholar-back]').addEventListener('click', () => showDirectory(person.id));
-        container.scrollTop = 0;
+        container.scrollIntoView({block: 'start', behavior: 'instant'});
         container.querySelector('article h3').focus({preventScroll:true});
       }
 
@@ -3290,6 +3297,10 @@
   <script src="reading-directory.js"></script>
   <script src="cosmology-belief.js"></script>
   <script src="phenomena/catalog.js"></script>
+  <script src="phenomena/lessons.js"></script>
+  <script src="phenomena/covers.js"></script>
+  <script src="phenomena/lesson-notes.js"></script>
+  <script src="phenomena/extended-reader.js"></script>
   <script src="phenomena/reader.js"></script>
   <script src="learn.js?v=integrated-readers"></script>
   <script src="stellarium.js"></script>

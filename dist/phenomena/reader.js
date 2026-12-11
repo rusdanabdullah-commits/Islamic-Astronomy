@@ -1,15 +1,21 @@
 const eclipseSafety = 'https://science.nasa.gov/eclipses/safety/';
 const nasaEclipses = 'https://science.nasa.gov/eclipses/types/';
 const nasaEclipseCatalog = 'https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html';
+const phenomenaCalendarDay = time => new Intl.DateTimeFormat('th-TH-u-ca-gregory', {dateStyle: 'medium', timeZone: 'UTC'}).format(time.date);
 const eclipseKinds = {partial: 'บางส่วน', annular: 'วงแหวน', total: 'เต็มดวง', hybrid: 'ผสม', penumbral: 'เงามัว'};
 const phenomenaTime = (time, zone = 'Asia/Bangkok') => new Intl.DateTimeFormat('th-TH-u-ca-gregory', {
   dateStyle: 'medium', timeStyle: 'short', timeZone: zone,
 }).format(time.date);
 let lastPhenomenaFilter = {query: '', category: ''};
 
+function phenomenaSurfaceSources() {
+  return `<li>พื้นผิววัตถุในฉาก · <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · แปลงเป็น WebP</li>
+    <li>พื้นผิวดวงจันทร์ · <a href="https://svs.gsfc.nasa.gov/4720/">NASA SVS / Lunar Reconnaissance Orbiter</a></li>`;
+}
+
 function phenomenaAsset(id) {
-  const [file, caption, credit, source] = eclipseMedia[id];
-  return {url: `phenomena/assets/${file}`, caption, credit, source: source.startsWith('https://') ? source : `https://images.nasa.gov/details/${source}`};
+  const [file, caption, credit, source, license = 'การใช้สื่อ NASA', licenseUrl = NASA_PHENOMENA_MEDIA_POLICY] = eclipseMedia[id] || phenomenonMedia[id];
+  return {url: `phenomena/assets/${file}`, caption, credit, license, licenseUrl, source: source.startsWith('https://') ? source : `https://images.nasa.gov/details/${source}`};
 }
 
 function phenomenaImage(id, expanded = false) {
@@ -18,52 +24,73 @@ function phenomenaImage(id, expanded = false) {
     ${expanded ? `<button class="phen-photo-button" type="button" data-phen-photo="${id}" aria-label="ขยายภาพ ${image.caption}">` : ''}
     <img src="${image.url}" alt="${image.caption}" loading="lazy" decoding="async">
     ${expanded ? '</button>' : ''}
-    <figcaption>${image.caption} · <a href="${image.source}">${image.credit}</a> · แปลงเป็น WebP ตามแนวทางสื่อ NASA</figcaption>
+    <figcaption>${image.caption} · <a href="${image.source}">${image.credit}</a> · แปลงเป็น WebP · <a href="${image.licenseUrl}">${image.license}</a></figcaption>
   </figure>`;
 }
 
 function phenomenaLinkCard(item) {
   const title = `<strong>${item.title}</strong><span lang="en">${item.english}</span>${item.arabic ? `<bdi lang="ar" dir="rtl">${item.arabic}</bdi>` : ''}`;
+  const cover = item.id === 'solar-eclipse' ? 'total' : phenomenonLessons[item.id]?.gallery?.[0];
+  const image = cover && phenomenaAsset(cover);
   return `<article class="phen-card" data-phen-card="${item.id}">
-    ${item.status === 'ready' ? `<a href="#phenomena/${item.id}"><img src="${phenomenaAsset('total').url}" alt="สุริยุปราคาเต็มดวงที่คลีฟแลนด์" loading="lazy" decoding="async">${title}</a>` : `<div class="phen-pending-title">${title}</div>`}
+    <a href="#phenomena/${item.id}">${image ? `<img src="${image.url}" alt="${image.caption}" loading="lazy" decoding="async">` : ''}${title}</a>
     <p>${item.summary}</p>
-    <small>${item.status === 'ready' ? 'ทดลอง 3D · ดาราศาสตร์อิสลาม' : 'อยู่ในแผนพัฒนา'} · ${PHENOMENON_CATEGORIES[item.categories[0]]}</small>
+    <small>บทเรียนและแบบจำลอง · ${PHENOMENON_CATEGORIES[item.categories[0]]}</small>
   </article>`;
 }
 
 function phenomenaCalendarMarkup() {
   return `<details class="reader-disclosure phen-calendar">
-    <summary><strong>ปฏิทินอุปราคาถัดไปทั่วโลก</strong></summary>
+    <summary><strong>ปฏิทินปรากฏการณ์ดาราศาสตร์</strong></summary>
     <div class="reader-prose" data-phen-calendar></div>
   </details>`;
 }
 
-function phenomenaCalendar(target) {
-  const now = new Date();
-  const sources = [
-    ['สุริยุปราคา', astronomy.SearchGlobalSolarEclipse, '#phenomena/solar-eclipse'],
-    ['จันทรุปราคา', astronomy.SearchLunarEclipse, ''],
-  ];
+async function phenomenaCalendar(target) {
+  if(target.dataset.ready) return;
+  target.dataset.ready='true';
   try {
-    const rows = sources.map(([name, search, href]) => {
-      const eclipse = search(now);
-      return `<li>${href ? `<a href="${href}">${name}</a>` : name}${eclipseKinds[eclipse.kind] || ''} · ICT ${phenomenaTime(eclipse.peak)} · UTC ${phenomenaTime(eclipse.peak, 'UTC')}</li>`;
-    });
-    target.innerHTML = `<ul>${rows.join('')}</ul><p>แสดงเวลาคราสสูงสุดตาม Astronomy Engine สำหรับเหตุการณ์ทั่วโลก ตรวจการมองเห็นจากไทยด้วยการค้นหาตามพิกัดในบทสุริยุปราคา</p>`;
+    const {calendarEvents, calendarTypes}=await import('./calendar.mjs');
+    if(!target.isConnected) return;
+    const today=new Date(Date.now()+7*3600000);
+    const months=Array.from({length:12},(_,index)=>`<option value="${index+1}">${new Intl.DateTimeFormat('th-TH',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2026,index,1)))}</option>`).join('');
+    const sites=THAI_PROVINCES.map(({name,lat,lon})=>new Option(name,`${lat},${lon}`).outerHTML).join('');
+    target.innerHTML=`<form class="reader-controls phen-query">
+      <label>ปี ค.ศ.<input name="year" type="number" min="1800" max="2199" required value="${today.getUTCFullYear()}"></label>
+      <label>เดือน<select name="month"><option value="0">ทั้งปี</option>${months}</select></label>
+      <label>ประเภท<select name="type"><option value="">ทั้งหมด</option>${Object.entries(calendarTypes).map(([id,title])=>`<option value="${id}">${title}</option>`).join('')}</select></label>
+      <label>จังหวัดที่ใช้ตรวจขอบฟ้า<select name="site">${sites}</select></label>
+      <button class="reader-action" type="submit">แสดงเหตุการณ์</button>
+    </form>
+    <p class="reader-meta">วันในตัวกรองอิงเวลาไทย (UTC+7) ตารางใช้ Astronomy Engine สำหรับเหตุการณ์ที่มีเวลาคำนวณได้ แผนที่คราสหรือการเห็นในพื้นที่ให้ตรวจจากบทเรียนที่เกี่ยวข้อง</p>
+    <div data-phen-events aria-live="polite"></div>`;
+    const form=target.querySelector('form'),list=target.querySelector('[data-phen-events]');
+    form.elements.month.value=today.getUTCMonth()+1;
+    form.elements.site.value='13.7563,100.5018';
+    function refresh() {
+      try {
+        const [lat,lon]=form.elements.site.value.split(',').map(Number);
+        const rows=calendarEvents(astronomy,form.elements.year.valueAsNumber,+form.elements.month.value,form.elements.type.value,{lat,lon});
+        list.innerHTML=rows.length ? `<ol class="phen-calendar-list">${rows.map(event=>`<li>
+          <a href="#phenomena/${event.id}">${event.title}</a> · ${event.dateOnly ? phenomenaCalendarDay(event.time) : `ICT ${phenomenaTime(event.time)} · UTC ${phenomenaTime(event.time,'UTC')}`}
+          <small>${event.notes}${event.faith ? ' · '+event.faith:''}${event.source ? ` · <a href="${event.source}">บัญชี IMO</a>`:''}</small></li>`).join('')}</ol>` : '<p>ไม่พบเหตุการณ์ที่ตรงกับช่วงและประเภทนี้</p>';
+      } catch { list.textContent='ยังคำนวณปฏิทินไม่ได้สำหรับช่วงเวลานี้'; }
+    }
+    form.addEventListener('submit',event=>{event.preventDefault();refresh();});
+    refresh();
   } catch {
-    target.textContent = 'ยังคำนวณปฏิทินไม่ได้ในเบราว์เซอร์นี้';
+    delete target.dataset.ready;
+    target.textContent='ยังโหลดปฏิทินไม่ได้ ลองเปิดปฏิทินอีกครั้ง';
   }
 }
 
 function renderPhenomenaDirectory(container) {
-  const hero = phenomenaAsset('total');
-  container.innerHTML = `<section class="phenomenon-page">
-    <div class="phen-hero">
-      <img src="${hero.url}" alt="โคโรนารอบดวงจันทร์ขณะเกิดสุริยุปราคาเต็มดวง">
-      <div><h3>ปรากฏการณ์ทางดาราศาสตร์</h3><p lang="en">Astronomical Phenomena</p>
-      <p>สำรวจความมหัศจรรย์ของท้องฟ้า ทำความเข้าใจกลไกของธรรมชาติผ่านแบบจำลองสามมิติ และค้นพบความเชื่อมโยงระหว่างดาราศาสตร์กับการดำเนินชีวิต</p>
-      <small>${hero.caption} · <a href="${hero.source}">${hero.credit}</a></small></div>
-    </div>
+  container.innerHTML = `<section class="phenomenon-page phen-directory">
+    ${astronomyCover({
+      title:'ปรากฏการณ์ทางดาราศาสตร์', english:'Astronomical Phenomena', image:phenomenaAsset('total'),
+      summary:'เลือกปรากฏการณ์เพื่อดูกลไก ทดลองแบบจำลอง และอ่านวิธีสังเกตจากประเทศไทย',
+      focus:'center 45%',
+    })}
     <div class="reader-controls phen-search" role="search" aria-label="ค้นหาปรากฏการณ์">
       <label>ค้นหาปรากฏการณ์<input type="search" data-phen-query placeholder="เช่น สุริยุปราคา, eclipse, كسوف"></label>
       <label>หมวดหมู่<select data-phen-category><option value="">ทั้งหมด</option>${Object.entries(PHENOMENON_CATEGORIES).map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></label>
@@ -195,7 +222,7 @@ function bindPhenotypeEphemeris(container) {
 
 function phenomenaLightbox(container) {
   const dialog = container.querySelector('.phen-lightbox');
-  container.addEventListener('click', event => {
+  dialog.closest('.phenomenon-page').addEventListener('click', event => {
     const button = event.target.closest('[data-phen-photo]');
     if (!button) return;
     dialog.querySelector('.phen-lightbox-image').innerHTML = phenomenaImage(button.dataset.phenPhoto);
@@ -214,11 +241,7 @@ function phenomenaLightbox(container) {
 function renderSolarEclipseArticle(container, item) {
   container.innerHTML = `<article class="phenomenon-page phen-article">
     <a class="reader-action phen-back" href="#phenomena">กลับไปที่ปรากฏการณ์ทั้งหมด</a>
-    <div class="reader-prose phen-intro">
-      <h3>${item.title}</h3><p><span lang="en">${item.english}</span> · <bdi lang="ar" dir="rtl">${item.arabic}</bdi></p>
-      <p>สุริยุปราคาเกิดเมื่อดวงจันทร์อยู่ระหว่างโลกกับดวงอาทิตย์และบดบังจานดวงอาทิตย์สำหรับผู้สังเกตในบางพื้นที่ ขนาดปรากฏของจานทั้งสองและตำแหน่งที่เรายืนเป็นตัวกำหนดว่าจะเห็นเต็มดวง วงแหวน บางส่วน หรือไม่เห็นเลย</p>
-    </div>
-    <div class="phen-cover">${phenomenaImage('total', true)}</div>
+    ${phenomenonCover(item,'total','ดวงจันทร์บังดวงอาทิตย์และทอดเงาบนโลก ตำแหน่งผู้สังเกตกับขนาดปรากฏของจานทั้งสองกำหนดชนิดของคราสที่เห็น')}
     <section class="reader-section" aria-labelledby="phenSimHeading">
       <h4 id="phenSimHeading">ทดลองเงาของดวงจันทร์</h4>
       <div data-phen-simulation-host><p role="status">กำลังเปิดแบบจำลอง…</p></div>
@@ -236,6 +259,7 @@ function renderSolarEclipseArticle(container, item) {
       <p><strong>ทดลองอ่านตัวเลข</strong> ใช้ครึ่งขนาดปรากฏ θ = arcsin(R/d) โดย R คือรัศมีวัตถุและ d คือระยะจากผู้สังเกต เปรียบเทียบมุมห่างระหว่างศูนย์กลางทั้งสองกับผลรวมและผลต่างของ θ แล้วใช้พื้นที่วงกลมซ้อนทับหาเปอร์เซ็นต์ของจานอาทิตย์ที่ถูกบัง</p>
       <p>ลูกปัดเบลีเกิดเมื่อแสงจากจานอาทิตย์ลอดผ่านช่องเขาบนขอบดวงจันทร์ ช่วงที่จุดสว่างโดดเด่นร่วมกับโคโรนาอาจเห็นคล้ายวงแหวนเพชร แบบจำลองใช้ขอบวงกลมเรียบเพื่อศึกษาเรขาคณิต รูปถ่ายด้านล่างแสดงรายละเอียดจากเหตุการณ์จริง</p>
     </section>
+    ${renderPhenomenonReadingNotes(item.id)}
     <section class="reader-section" aria-labelledby="phenGallery">
       <h4 id="phenGallery">ภาพถ่ายเหตุการณ์จริง</h4>
       <div class="phen-gallery">${item.gallery.map(id => phenomenaImage(id, true)).join('')}</div>
@@ -268,7 +292,8 @@ function renderSolarEclipseArticle(container, item) {
       <ul>
         <li><a href="${NARIT_PHENOMENA_BOOK}#page=6">NARIT · คู่มือปรากฏการณ์ทางดาราศาสตร์ บทสุริยุปราคา หน้า 4–9</a> · ศูนย์บริการวิชาการและสื่อสารทางดาราศาสตร์ · STKC เผยแพร่ไฟล์ออนไลน์ 19 ก.ค. 2566</li>
         <li><a href="${nasaEclipses}">NASA · ชนิดของสุริยุปราคา</a> · <a href="${nasaEclipseCatalog}">NASA GSFC · ตารางสุริยุปราคา ค.ศ. 2001–2100</a> · <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a></li>
-        <li><a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA · แนวทางการใช้ภาพ</a> · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth · พื้นผิวโลกเชิงแผนที่</a> · <a href="https://svs.gsfc.nasa.gov/4720/">NASA SVS · พื้นผิวดวงจันทร์ LROC</a></li>
+        <li><a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA · แนวทางการใช้ภาพ</a></li>
+        ${phenomenaSurfaceSources()}
       </ul>
     </section>
     <section class="reader-section"><h4>ปรากฏการณ์ที่เกี่ยวข้อง</h4>
@@ -295,5 +320,6 @@ function closePhenomenaReader(container) {
 function renderPhenomenaModal(container, slug) {
   const item = PHENOMENA.find(item => item.slug === slug && item.status === 'ready');
   if (item?.id === 'solar-eclipse') renderSolarEclipseArticle(container, item);
+  else if (item) renderExtendedPhenomenon(container,item);
   else renderPhenomenaDirectory(container);
 }
