@@ -929,6 +929,7 @@
   <link rel="stylesheet" href="experience.css">
   <link rel="stylesheet" href="home-motion.css">
   <link rel="stylesheet" href="phenomena/style.css">
+  <link rel="stylesheet" href="exhibition.css">
   <link rel="stylesheet" href="instruments.css">
 </head>
 <body>
@@ -970,6 +971,9 @@
         <a href="#phenomena" data-phenomena-nav>ปรากฏการณ์</a>
         <a href="#about">เกี่ยวกับ</a>
       </nav>
+      <button class="site-search-trigger" type="button" data-site-search aria-haspopup="dialog" aria-controls="site-search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg><span>ค้นหา</span>
+      </button>
       <button id="open-navigation" class="menu-button" type="button" aria-haspopup="dialog" aria-controls="mobile-navigation" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> เมนู
       </button>
@@ -978,6 +982,13 @@
   <dialog class="mobile-navigation" id="mobile-navigation" aria-labelledby="mobile-nav-title">
     <div class="mobile-nav-heading"><h2 id="mobile-nav-title">เมนู Al-Falak</h2><button type="button" id="close-navigation" autofocus>ปิดเมนู</button></div>
     <nav class="site-nav" aria-label="เมนูมือถือ"></nav>
+  </dialog>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title">
+    <header><h2 id="site-search-title">ค้นหาใน Al-Falak</h2><form method="dialog"><button type="submit">ปิด</button></form></header>
+    <label for="site-search-query">หัวข้อ บุคคล หรือเครื่องมือ</label>
+    <input id="site-search-query" type="search" placeholder="เช่น ออโรรา, qibla, خسوف" autocomplete="off" autofocus>
+    <p data-search-status role="status"></p>
+    <ul data-search-results></ul>
   </dialog>
   <aside id="welcome-nudge" class="welcome-nudge" aria-label="ชวนสำรวจท้องฟ้า" hidden inert>
     <div><strong>คืนนี้อยากสำรวจอะไร?</strong><p>เริ่มจากกิจกรรมสั้น ๆ ในคลังความรู้</p><a href="#library">เปิดคลังความรู้</a></div>
@@ -1112,7 +1123,11 @@
           </div>
           <figure><img src="hubble-mystic-mountain.webp" width="1280" height="1178" loading="lazy" decoding="async" alt="เสาก๊าซและฝุ่นสีทองในเนบิวลากระดูกงูเรือ ถ่ายด้วยกล้องฮับเบิล"><figcaption><a href="https://science.nasa.gov/asset/hubble/mystic-mountain-bright-pillar-in-the-carina-nebula/">Mystic Mountain · กล้องฮับเบิล</a><br><span>NASA, ESA, M. Livio และทีม Hubble 20th Anniversary (STScI)</span></figcaption></figure>
         </div>
-        <div class="category-grid">
+        <section id="featured-phenomena" class="sky-exhibition" aria-labelledby="featured-phenomena-title">
+          <header><h2 id="featured-phenomena-title">ปรากฏการณ์บนท้องฟ้า</h2><a href="#phenomena">ดูครบทั้ง 19 เรื่อง <span class="exhibit-arrow" aria-hidden="true"></span></a></header>
+          <div class="sky-exhibition-grid" data-sky-exhibits></div>
+        </section>
+        <div class="category-grid" data-knowledge-exhibits>
           <article id="astronomy" class="category-panel"><h3>ดาราศาสตร์</h3><p>ตั้งแต่ชื่อดาวไปจนถึงระบบพิกัดที่ใช้ระบุตำแหน่งบนท้องฟ้า</p>
             <a href="#stars88">กลุ่มดาวทั้ง 88 กลุ่ม</a><a href="#sphere">ทรงกลมท้องฟ้า</a></article>
           <article id="heritage" class="category-panel"><h3>ดาราศาสตร์อิสลาม</h3><p>ผลงานของนักดาราศาสตร์มุสลิม ชื่อดาวภาษาอาหรับ และฟากฟ้าในอัลกุรอาน</p>
@@ -1155,12 +1170,20 @@
       <div class="editorial-container">
         <h2 id="about-title">เกี่ยวกับ Al-Falak</h2>
         <p>Al-Falak รวบรวมบทความและเครื่องมือเพื่อเรียนรู้ดาราศาสตร์อิสลามในภาษาไทย พร้อมคำศัพท์ภาษาอาหรับและชื่อสากล เนื้อหาครอบคลุมประวัติศาสตร์ จักรวาลวิทยา และการสังเกตท้องฟ้าจากตำแหน่งของผู้ใช้</p>
-        <div class="about-links"><a href="#sources">แหล่งอ้างอิง</a><a href="#contact">ความคิดเห็นบนอุปกรณ์นี้</a></div>
+        <div class="about-links"><a href="#sources">แหล่งอ้างอิง</a><a href="#contact">ติดต่อ Al-Falak</a></div>
       </div>
     </section>
   </main>
   <footer id="sources" class="editorial-footer">
   <div class="editorial-container">
+    <section class="site-contact" aria-labelledby="footer-contact-title">
+      <h2 id="footer-contact-title">ติดต่อ Al-Falak</h2>
+      <ul class="contact-channels" id="footer-contact-channels">
+        <li><a href="https://www.facebook.com/profile.php?id=61573768125081" lang="en"><span>Facebook</span><strong>Islamic Astronomy psu pattani</strong></a></li>
+        <li><a href="https://www.instagram.com/islamic_astronomy_psu.pattani/" lang="en"><span>Instagram</span><strong>@islamic_astronomy_psu.pattani</strong></a></li>
+        <li><a href="mailto:Islamicastronomy.psu.pn@gmail.com"><span>อีเมล</span><strong lang="en">Islamicastronomy.psu.pn@gmail.com</strong></a></li>
+      </ul>
+    </section>
     <h2>แหล่งอ้างอิงและเครดิตภาพ</h2>
     <div class="sources-index">
       <section><h3>ประวัติศาสตร์ เครื่องมือ และอัลกุรอาน</h3><ul>
@@ -1339,6 +1362,7 @@
       const overlay = document.getElementById('mainModalOverlay');
       overlay.inert = true;
       overlay.classList.remove('is-open');
+      document.dispatchEvent(new Event('alfalak-routechange'));
       document.getElementById('cosmo3dCanvas')?.dispatchEvent(new Event('cosmology-close'));
     }
 
@@ -2387,6 +2411,7 @@
       closeCalculationWorksheet();
       const sectionHash = '#' + sectionKey + (slug ? '/' + slug : '');
       if (location.hash !== sectionHash) history.pushState({alfalakMenuEntry: true}, '', sectionHash);
+      document.dispatchEvent(new Event('alfalak-routechange'));
       if (!document.body.classList.contains('dialog-open')) previousFocus = document.activeElement;
       document.body.classList.add('dialog-open');
       closeStartHub(false);
@@ -2463,8 +2488,8 @@
         title.textContent = "มุมมองต่อจักรวาลและความเชื่อ";
         renderCosmologyBelief(body);
       } else if (sectionKey === 'contact') {
-        badge.textContent = "COMMUNITY COMMENTS";
-        title.textContent = "ความคิดเห็นที่บันทึกในเบราว์เซอร์นี้";
+        badge.textContent = "CONTACT";
+        title.textContent = "ติดต่อ Al-Falak";
         renderContactModal(body);
       }
 
@@ -3072,7 +3097,12 @@
     function renderContactModal(container) {
       const comments = getStoredComments();
       container.innerHTML = `
-        <p class="reader-prose reader-intro">เขียนคำถามหรือข้อเสนอแนะไว้บนอุปกรณ์นี้ · <span id="totalCommentsCount">${comments.length}</span> รายการ</p>
+        <section class="reader-section">
+          <h3>ช่องทางติดต่อ</h3>
+          <ul class="contact-channels">${document.getElementById('footer-contact-channels').innerHTML}</ul>
+        </section>
+        <details class="reader-disclosure local-notes">
+          <summary><strong>บันทึกความคิดเห็นบนอุปกรณ์นี้ · <span id="totalCommentsCount">${comments.length}</span> รายการ</strong></summary>
         <div class="reader-discussion">
           <section class="reader-section">
             <h3>เขียนความคิดเห็น</h3>
@@ -3137,6 +3167,7 @@
             <div id="commentsFeedList"></div>
           </section>
         </div>
+        </details>
       `;
 
       renderCommentsFeed();
@@ -3307,6 +3338,7 @@
   <script src="instrument-practice.js"></script>
   <script src="instruments.js"></script>
   <script src="navigation.js"></script>
+  <script src="exhibition.js"></script>
   <script type="module" src="moon-viewer.js?v=astronaut"></script>
 </body>
 </html>

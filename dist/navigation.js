@@ -6,6 +6,26 @@
   const mobile = drawer.querySelector('nav');
   const narrow = matchMedia('(max-width: 799px)');
   mobile.append(...[...desktop.children].map(item => item.cloneNode(true)));
+  const indicator = document.createElement('span');
+  indicator.className = 'nav-active-line';
+  indicator.setAttribute('aria-hidden', 'true');
+  desktop.append(indicator);
+
+  function updateActiveRoute() {
+    const route = location.hash.split('/')[0] || '#home';
+    const active = [...desktop.querySelectorAll('a[href^="#"]')].find(link => link.hash === route);
+    const topLevel = active?.closest('details')?.querySelector('summary') || active;
+    const visible = topLevel?.getClientRects().length;
+    indicator.toggleAttribute('data-visible', Boolean(visible));
+    if (!visible) return;
+    const {left, width} = topLevel.getBoundingClientRect();
+    indicator.style.setProperty('--nav-indicator-x', `${left - desktop.getBoundingClientRect().left}px`);
+    indicator.style.setProperty('--nav-indicator-width', `${width}px`);
+  }
+  updateActiveRoute();
+  document.fonts?.ready.then(updateActiveRoute);
+  window.addEventListener('resize', updateActiveRoute, {passive: true});
+  document.addEventListener('alfalak-routechange', updateActiveRoute);
 
   function closeDisclosures(scope, except) {
     scope.querySelectorAll('details[open]').forEach(item => {
@@ -38,6 +58,11 @@
     menuButton.setAttribute('aria-expanded', 'true');
   });
   document.getElementById('close-navigation').addEventListener('click', () => drawer.close());
+  drawer.addEventListener('click', event => {
+    if (event.target !== drawer) return;
+    const {left, right, top, bottom} = drawer.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) drawer.close();
+  });
   drawer.addEventListener('close', () => {
     closeDisclosures(mobile);
     menuButton.setAttribute('aria-expanded', 'false');
@@ -60,5 +85,6 @@
   window.addEventListener('hashchange', () => {
     closeDisclosures(desktop);
     if (drawer.open) drawer.close();
+    updateActiveRoute();
   });
 })();
