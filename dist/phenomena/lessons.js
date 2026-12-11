@@ -66,7 +66,7 @@ const phenomenonLessons = {
     observe:'บันทึกตำแหน่งขึ้นหรือตก และความยาวเงาเที่ยงจากจุดเดิมทุกเดือน ไทยอยู่ในเขตร้อน จึงเห็นดวงอาทิตย์เที่ยงสลับอยู่ทางเหนือและใต้ในหลายพื้นที่',
     faith:['แสงกลางวันและเวลาศาสนกิจ','เมื่อช่วงกลางวันและกลางคืนเปลี่ยน เวลาศาสนกิจที่อ้างอิงท้องฟ้าก็เปลี่ยนตามพื้นที่ เขตละติจูดสูงอาจต้องเลือกวิธีประมาณเวลาตามแนวทางขององค์กรศาสนาของตน'],
     verses:[['17:12','อัล-อิสรออ์']],
-    sources:[['ฤดูกาล · NASA Space Place','https://spaceplace.nasa.gov/seasons/en/']],
+    sources:[['ฤดูกาล · NASA Space Place','https://spaceplace.nasa.gov/seasons/en/'],['เวลาอายันและวิษุวัต · US Naval Observatory','https://aa.usno.navy.mil/data/Earth_Seasons']],
   },
   'solar-zenith':{
     gallery:["zenith"],

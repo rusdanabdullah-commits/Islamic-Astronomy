@@ -85,14 +85,12 @@ async function phenomenaCalendar(target) {
 }
 
 function renderPhenomenaDirectory(container) {
-  const hero = phenomenaAsset('total');
-  container.innerHTML = `<section class="phenomenon-page">
-    <div class="phen-hero">
-      <img src="${hero.url}" alt="โคโรนารอบดวงจันทร์ขณะเกิดสุริยุปราคาเต็มดวง">
-      <div><h3>ปรากฏการณ์ทางดาราศาสตร์</h3><p lang="en">Astronomical Phenomena</p>
-      <p>สำรวจความมหัศจรรย์ของท้องฟ้า ทำความเข้าใจกลไกของธรรมชาติผ่านแบบจำลองสามมิติ และค้นพบความเชื่อมโยงระหว่างดาราศาสตร์กับการดำเนินชีวิต</p>
-      <small>${hero.caption} · <a href="${hero.source}">${hero.credit}</a></small></div>
-    </div>
+  container.innerHTML = `<section class="phenomenon-page phen-directory">
+    ${astronomyCover({
+      title:'ปรากฏการณ์ทางดาราศาสตร์', english:'Astronomical Phenomena', image:phenomenaAsset('total'),
+      summary:'เลือกปรากฏการณ์เพื่อดูกลไก ทดลองแบบจำลอง และอ่านวิธีสังเกตจากประเทศไทย',
+      focus:'center 45%',
+    })}
     <div class="reader-controls phen-search" role="search" aria-label="ค้นหาปรากฏการณ์">
       <label>ค้นหาปรากฏการณ์<input type="search" data-phen-query placeholder="เช่น สุริยุปราคา, eclipse, كسوف"></label>
       <label>หมวดหมู่<select data-phen-category><option value="">ทั้งหมด</option>${Object.entries(PHENOMENON_CATEGORIES).map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></label>
@@ -243,11 +241,7 @@ function phenomenaLightbox(container) {
 function renderSolarEclipseArticle(container, item) {
   container.innerHTML = `<article class="phenomenon-page phen-article">
     <a class="reader-action phen-back" href="#phenomena">กลับไปที่ปรากฏการณ์ทั้งหมด</a>
-    <div class="reader-prose phen-intro">
-      <h3>${item.title}</h3><p><span lang="en">${item.english}</span> · <bdi lang="ar" dir="rtl">${item.arabic}</bdi></p>
-      <p>สุริยุปราคาเกิดเมื่อดวงจันทร์อยู่ระหว่างโลกกับดวงอาทิตย์และบดบังจานดวงอาทิตย์สำหรับผู้สังเกตในบางพื้นที่ ขนาดปรากฏของจานทั้งสองและตำแหน่งที่เรายืนเป็นตัวกำหนดว่าจะเห็นเต็มดวง วงแหวน บางส่วน หรือไม่เห็นเลย</p>
-    </div>
-    <div class="phen-cover">${phenomenaImage('total', true)}</div>
+    ${phenomenonCover(item,'total','ดวงจันทร์บังดวงอาทิตย์และทอดเงาบนโลก ตำแหน่งผู้สังเกตกับขนาดปรากฏของจานทั้งสองกำหนดชนิดของคราสที่เห็น')}
     <section class="reader-section" aria-labelledby="phenSimHeading">
       <h4 id="phenSimHeading">ทดลองเงาของดวงจันทร์</h4>
       <div data-phen-simulation-host><p role="status">กำลังเปิดแบบจำลอง…</p></div>
@@ -265,6 +259,7 @@ function renderSolarEclipseArticle(container, item) {
       <p><strong>ทดลองอ่านตัวเลข</strong> ใช้ครึ่งขนาดปรากฏ θ = arcsin(R/d) โดย R คือรัศมีวัตถุและ d คือระยะจากผู้สังเกต เปรียบเทียบมุมห่างระหว่างศูนย์กลางทั้งสองกับผลรวมและผลต่างของ θ แล้วใช้พื้นที่วงกลมซ้อนทับหาเปอร์เซ็นต์ของจานอาทิตย์ที่ถูกบัง</p>
       <p>ลูกปัดเบลีเกิดเมื่อแสงจากจานอาทิตย์ลอดผ่านช่องเขาบนขอบดวงจันทร์ ช่วงที่จุดสว่างโดดเด่นร่วมกับโคโรนาอาจเห็นคล้ายวงแหวนเพชร แบบจำลองใช้ขอบวงกลมเรียบเพื่อศึกษาเรขาคณิต รูปถ่ายด้านล่างแสดงรายละเอียดจากเหตุการณ์จริง</p>
     </section>
+    ${renderPhenomenonReadingNotes(item.id)}
     <section class="reader-section" aria-labelledby="phenGallery">
       <h4 id="phenGallery">ภาพถ่ายเหตุการณ์จริง</h4>
       <div class="phen-gallery">${item.gallery.map(id => phenomenaImage(id, true)).join('')}</div>

@@ -85,12 +85,7 @@ function renderExtendedPhenomenon(container,item) {
     .slice(0,4);
   container.innerHTML=`<article class="phenomenon-page phen-article">
     <a class="reader-action phen-back" href="#phenomena">กลับไปที่ปรากฏการณ์ทั้งหมด</a>
-    <header class="reader-prose phen-intro">
-      <h3>${item.title}</h3>
-      <p><span lang="en">${item.english}</span>${item.arabic ? ` · <bdi lang="ar" dir="rtl">${item.arabic}</bdi>` : ''}</p>
-      <p>${item.summary}</p>
-      ${gallery.length ? `<div class="phen-cover">${phenomenaImage(gallery[0],true)}</div>` : ''}
-    </header>
+    ${phenomenonCover(item,gallery[0])}
     <section class="reader-prose phen-lesson-section">
       <h4>ทดลองในแบบจำลอง</h4>
       <p>ขนาดและระยะในฉากปรับเพื่อให้เห็นกลไก ผลที่อ้างวัน เวลา หรือพิกัดจริงระบุไว้ในคำอธิบาย ค่าที่มาจากตัวเลื่อนเหตุการณ์สมมติใช้สำหรับทดลอง</p>
@@ -103,6 +98,7 @@ function renderExtendedPhenomenon(container,item) {
       <h4>ปรากฏการณ์นี้เกิดขึ้นได้อย่างไร</h4>
       ${lesson.mechanism.map(([title,body],index)=>`<details class="reader-disclosure"${index===0?' open':''}><summary><strong>${title}</strong></summary><p>${body}</p></details>`).join('')}
     </section>
+    ${renderPhenomenonReadingNotes(item.id)}
     ${gallery.length>1 ? `<section class="reader-prose phen-lesson-section"><h4>ภาพถ่ายเปรียบเทียบ</h4><div class="phen-gallery">${gallery.slice(1).map(id=>phenomenaImage(id,true)).join('')}</div></section>` : ''}
     <section class="reader-prose phen-lesson-section"><h4>วิธีสังเกต</h4>
       ${item.id==='planetary-transit' ? `<aside class="phen-safety"><strong>ใช้แผ่นกรองที่หน้าช่องรับแสง</strong><p>กล้องโทรทรรศน์ กล้องสองตา และกล้องถ่ายภาพต้องใช้แผ่นกรองแสงอาทิตย์ที่ออกแบบมาสำหรับอุปกรณ์นั้น ติดด้านหน้าตลอดเหตุการณ์</p><a href="${eclipseSafety}">แนวทางความปลอดภัยในการดูดวงอาทิตย์ของ NASA</a></aside>` : ''}
