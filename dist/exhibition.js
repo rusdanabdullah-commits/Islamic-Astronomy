@@ -68,7 +68,7 @@
       if (existing) existing.terms += ' ' + title;
       else index.set(href, {href, title, terms: title});
     }
-    index.set('#quran', {href:'#quran', title:'ฟากฟ้าในอัลกุรอาน', terms:'ฟากฟ้าในอัลกุรอาน Quran تَفْسِير القرآن السماء ตัฟซีร'});
+    index.get('#quran').terms += ' อัสมาอฺฟิลกุรอาน ฟากฟ้าในอัลกุรอาน Quran تَفْسِير ตัฟซีร';
     index.get('#qibla').terms += ' qibla قبلة กิบละฮ์';
     index.get('#prayer').terms += ' prayer صلاة';
     index.get('#hilal').terms += ' crescent هلال ฮิลาล หิลาล';
@@ -103,6 +103,10 @@
       const anchor = document.createElement('a');
       anchor.href = item.href;
       anchor.textContent = item.title;
+      if (item.href === '#quran') {
+        anchor.lang = 'ar';
+        anchor.dir = 'rtl';
+      }
       if (item.target) anchor.dataset.openResult = item.target;
       if (item.detail) {
         const detail = document.createElement('small');
@@ -140,6 +144,12 @@
     document.getElementById('modalBodyContent').querySelector(anchor.dataset.openResult)?.click();
   });
   query.addEventListener('input', paint);
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    event.stopPropagation();
+    dialog.close();
+  });
   query.addEventListener('keydown', event => {
     const first = results.querySelector('a');
     if (event.key === 'ArrowDown' && first) {

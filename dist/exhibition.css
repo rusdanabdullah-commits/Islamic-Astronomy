@@ -149,9 +149,8 @@
 [data-knowledge-exhibits] .category-panel:nth-child(3) :is(p,a) { color: #e2eee6; }
 
 .tools-section { background: var(--exhibit-night); }
-.tools-section .tool-grid { grid-template-columns: repeat(6,minmax(0,1fr)); gap: .8rem; }
-.tools-section .tool-card { grid-column: span 2; background: #13252d; border: 1px solid var(--exhibit-line); border-radius: var(--exhibit-radius); transition: border-color var(--exhibit-time), background var(--exhibit-time); }
-.tools-section .tool-card:nth-last-child(-n+2) { grid-column: span 3; }
+.tools-section .tool-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: .8rem; }
+.tools-section .tool-card { background: #13252d; border: 1px solid var(--exhibit-line); border-radius: var(--exhibit-radius); transition: border-color var(--exhibit-time), background var(--exhibit-time); }
 .tools-section .tool-card:is(:hover,:focus-within) { border-color: #94c7b8a0; background: #1a3136; }
 #observation .observation-feature img { border-radius: var(--exhibit-radius); }
 #observation .observation-list > article + article { background: #e9eee5; padding-inline: clamp(1rem,3vw,2rem); }
@@ -247,15 +246,11 @@
   .lunar-copy h1 { font-size: clamp(3rem,11vw,5rem); }
   .lunar-portrait { width: min(100%, 29rem); }
   .tools-section .tool-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .tools-section .tool-card { grid-column: auto; }
-  .tools-section .tool-card:nth-last-child(-n+2) { grid-column: auto; }
-  .tools-section .tool-card:last-child { grid-column: span 2; }
 }
 @media (max-width: 560px) {
   .phen-category-bar { display: none; }
   .sky-exhibition-grid, .category-grid[data-knowledge-exhibits], .tools-section .tool-grid { grid-template-columns: minmax(0,1fr); }
   .sky-exhibit:first-child { grid-row: auto; }
-  .tools-section .tool-card:last-child { grid-column: auto; }
   .sky-exhibit:first-child > a { min-height: 17rem; }
   .about-layout, .about-paths, .contact-directory .contact-channels { grid-template-columns: minmax(0, 1fr); }
 }

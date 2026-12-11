@@ -1,7 +1,7 @@
 const hubCoverMedia = {
-  hubWebb: {url:'webb-deep-field.webp',caption:'สนามลึกของกระจุกกาแล็กซี SMACS 0723',credit:'NASA, ESA, CSA, STScI',source:'https://science.nasa.gov/asset/webb/webbs-first-deep-field-nircam-image/'},
-  hubHubble: {url:'hubble-mystic-mountain.webp',caption:'Mystic Mountain ในเนบิวลากระดูกงูเรือ',credit:'NASA, ESA, M. Livio และทีม Hubble 20th Anniversary, STScI',source:'https://science.nasa.gov/asset/hubble/mystic-mountain-bright-pillar-in-the-carina-nebula/'},
-  hubAstrolabe: {url:'learn-astrolabe.webp',caption:'แอสโทรแลบของอุมัร อิบนุ ยูซุฟ ค.ศ. 1291',credit:'The Metropolitan Museum of Art · CC0',source:'https://www.islam.museum/en/object/astrolabe-umar-ibn-yusuf/'},
+  hubWebb: {url:'webb-deep-field.webp',caption:'สนามลึกของกระจุกกาแล็กซี SMACS 0723 · ฉบับ WebP',credit:'NASA, ESA, CSA, STScI',source:'https://esawebb.org/images/weic2212a/',license:'CC BY 4.0',licenseUrl:'https://esawebb.org/copyright/'},
+  hubHubble: {url:'hubble-mystic-mountain.webp',caption:'Mystic Mountain ในเนบิวลากระดูกงูเรือ · ฉบับ WebP',credit:'NASA, ESA, M. Livio และทีม Hubble 20th Anniversary, STScI',source:'https://esahubble.org/images/heic1007a/',license:'CC BY 4.0',licenseUrl:'https://esahubble.org/copyright/'},
+  hubAstrolabe: {url:'learn-astrolabe.webp',caption:'แอสโทรแลบของอุมัร อิบนุ ยูซุฟ ค.ศ. 1291',credit:'The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/444408',license:'CC0',licenseUrl:'https://www.metmuseum.org/hubs/open-access'},
 };
 
 const hubCovers = {
@@ -20,11 +20,11 @@ const hubCovers = {
   apologetics: ['hubWebb','อ่านอายัตประกอบบทสนทนาเรื่องจักรวาล หลักฐาน และความเชื่อ'],
 };
 
-function astronomyCover({title, image, english, arabic, summary, photoId, variant='', focus='center'}) {
+function astronomyCover({title, image, english, arabic, summary, photoId, arabicTitle=false, variant='', focus='center'}) {
   return `<header class="phen-hero ${variant}" style="--phen-cover-focus:${focus}">
     <img src="${image.url}" alt="${image.caption}" decoding="async">
     <div class="phen-hero-copy">
-      <h3>${title}</h3>
+      <h3${arabicTitle?' lang="ar" dir="rtl"':''}>${title}</h3>
       ${english||arabic?`<p class="phen-hero-names">${english?`<span lang="en">${english}</span>`:''}${arabic?` <bdi lang="ar" dir="rtl">${arabic}</bdi>`:''}</p>`:''}
       ${summary?`<p class="phen-hero-summary">${summary}</p>`:''}
       <div class="phen-hero-credit">
@@ -54,7 +54,7 @@ function menuPhotoCover(section, title) {
   const [photo,summary]=hubCovers[section]||[];
   if(!photo) return '';
   return astronomyCover({
-    title, summary, image:hubCoverMedia[photo]||phenomenaAsset(photo), variant:'phen-menu-cover',
+    title, summary, image:hubCoverMedia[photo]||phenomenaAsset(photo), arabicTitle:section==='quran', variant:'phen-menu-cover',
     focus:photo==='hubAstrolabe'?'center 39%':undefined,
   });
 }

@@ -2,7 +2,7 @@ const quranPageSize = 24;
 const tafsirEditions = {
   mukhtasar: {
     name: 'อัลมุคตะศอร · ภาษาไทย',
-    credit: 'Tafsir Center for Quranic Studies · ฉบับภาษาไทยจาก QuranEnc',
+    credit: 'Tafsir Center for Quranic Studies · ฉบับภาษาไทยจาก QuranEnc (รุ่นที่ตรวจสอบ v1.0.4)',
     lang: 'th', dir: 'ltr',
     endpoint: ref => `https://quranenc.com/api/v1/translation/aya/thai_mokhtasar/${ref.replace(':', '/')}`
   },
@@ -22,7 +22,6 @@ function quranText(value) {
 function renderQuranModal(container) {
   container.innerHTML = `
     <section class="reader-prose reader-intro">
-      <p class="reader-arabic" lang="ar" dir="rtl">السماء في القرآن الكريم</p>
       <p>คลังอายัตเกี่ยวกับฟากฟ้า ดวงดาว ดวงอาทิตย์ ดวงจันทร์ และปรากฏการณ์บนฟ้า คัดจากคำหลักภาษาอาหรับในคลังศัพท์และเพิ่มอายัตบริบทที่เกี่ยวข้อง บางอายัตใช้ภาพเปรียบหรือกล่าวถึงนิมิต ควรอ่านพร้อมบริบทของซูเราะฮ์</p>
       <p class="reader-meta">คำแปลไทยจากศูนย์กษัตริย์ฟะฮัดตามที่เผยแพร่บน Quran.com เลือกอ่านอัลมุคตะศอรฉบับไทยจาก QuranEnc หรืออิบนุกะษีรภาษาอาหรับจาก Quran.com ใต้อายัต</p>
     </section>

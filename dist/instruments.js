@@ -475,7 +475,7 @@ function renderInstrumentsModal(container) {
     lab.querySelector('.instrument-explanation').innerHTML = `<h3>วิธีทดลอง</h3><ol>${tool.steps.map(step => `<li>${step}</li>`).join('')}</ol>
       <p>ภาพและสเกลย่อส่วนเพื่อการเรียนรู้ · แบบจำลองใช้แสงอาทิตย์ตามตำแหน่งผู้สังเกตจริงเมื่อเลือกโหมดวันและเวลา</p>
       ${mode !== 'sundial' ? '<p>ในการใช้งานจริง ให้ใช้เงาหรือฉายแสงเพื่อจัดแนว หลีกเลี่ยงการมองดวงอาทิตย์ผ่านช่องเล็งโดยตรง</p>' : ''}
-      ${mode === 'astrolabe' ? '<figure class="instrument-artifact"><img src="learn-astrolabe.webp" loading="lazy" alt="แอสโทรแลบทองเหลืองของอุมัร อิบนุ ยูซุฟ"><figcaption>แอสโทรแลบ ค.ศ. 1291 · <a href="https://www.islam.museum/en/object/astrolabe-umar-ibn-yusuf/" target="_blank" rel="noopener">ภาพ The Met, CC0</a></figcaption></figure>' : ''}
+      ${mode === 'astrolabe' ? '<figure class="instrument-artifact"><img src="learn-astrolabe.webp" loading="lazy" alt="แอสโทรแลบทองเหลืองของอุมัร อิบนุ ยูซุฟ"><figcaption>แอสโทรแลบ ค.ศ. 1291 · <a href="https://www.metmuseum.org/art/collection/search/444408" target="_blank" rel="noopener">ภาพ The Met, CC0</a></figcaption></figure>' : ''}
       <p><a href="${tool.source}" target="_blank" rel="noopener">${tool.sourceName}</a></p>`;
     lab.querySelector('#instrumentDragHelp').textContent = mode === 'astrolabe'
       ? 'ลากฝั่งซ้ายเพื่อหมุนแขนเล็ง หรือฝั่งขวาเพื่อหมุนแผ่นดาว · ใช้แถบเลื่อนแทนได้'

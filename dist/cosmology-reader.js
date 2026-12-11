@@ -26,9 +26,13 @@ const QURAN_CREATION_STAGES = [
 ];
 
 function renderCosmologyPhoto(file, caption) {
+  const rights = {
+    'cosmology-planck.webp': '<a href="https://www.esa.int/media/planck-cmb-en-374995">ต้นฉบับ</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a> · ย่อขนาดและแปลงเป็น WebP',
+    'webb-deep-field.webp': '<a href="https://esawebb.org/images/weic2212a/">ต้นฉบับ</a> · <a href="https://esawebb.org/copyright/">CC BY 4.0</a> · WebP',
+  }[file];
   return `<figure class="cosmology-inline-photo">
     <img src="${file}" alt="${caption}" loading="lazy" decoding="async">
-    <figcaption class="reader-meta">${caption}</figcaption>
+    <figcaption class="reader-meta">${caption}${rights ? ' · ' + rights : ''}</figcaption>
   </figure>`;
 }
 
