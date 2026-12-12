@@ -13,4 +13,13 @@ if (response.code !== 200 || !Array.isArray(response.body?.comments)) {
 if (!process.env.ALFALAK_STATS_TOKEN?.trim()) {
   throw new Error('Site owner statistics credential missing');
 }
-console.log('Community Redis read succeeded and owner credential is configured.');
+await handler({
+  method: 'GET',
+  url: '/api/community?action=stats',
+  headers: {authorization: 'Bearer ' + process.env.ALFALAK_STATS_TOKEN},
+}, response);
+if (response.code !== 200 || !Number.isInteger(response.body?.today) ||
+    !Number.isInteger(response.body?.uniqueBrowsers)) {
+  throw new Error('Community owner statistics read failed: ' + response.code);
+}
+console.log('Community Redis reads succeeded for feedback and owner statistics.');
