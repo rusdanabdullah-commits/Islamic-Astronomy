@@ -37,22 +37,36 @@ const removeFeedback = `
 `;
 const browserToken = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
-function privateId(value) {
-  return createHmac('sha256', process.env.UPSTASH_REDIS_REST_TOKEN).update(value).digest('hex');
+function redisSettings(env) {
+  const pairs = [
+    [env.KV_REST_API_URL, env.KV_REST_API_TOKEN],
+    [env.UPSTASH_REDIS_REST_URL, env.UPSTASH_REDIS_REST_TOKEN],
+  ];
+  for (const [address, token] of pairs) {
+    if (!address?.trim() || !token?.trim()) continue;
+    const url = new URL(address.trim());
+    if (url.username || url.password || url.search || url.hash) throw new Error('Invalid Redis REST URL');
+    if (url.protocol !== 'https:' && !(env.NODE_ENV !== 'production' &&
+      url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname))) {
+      throw new Error('Invalid Redis REST transport');
+    }
+    return {url, token:token.trim()};
+  }
 }
 
 function anonymousId(value) {
   return createHash('sha256').update(value).digest('hex');
 }
 
-async function redis(command) {
-  const response = await fetch(process.env.UPSTASH_REDIS_REST_URL, {
+async function redis({url, token}, command) {
+  const response = await fetch(url, {
     method: 'POST',
     headers: {
-      Authorization: 'Bearer ' + process.env.UPSTASH_REDIS_REST_TOKEN,
+      Authorization: 'Bearer ' + token,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(command),
+    redirect: 'error',
     signal: AbortSignal.timeout(4500),
   });
   if (!response.ok) throw new Error('Redis unavailable');
@@ -71,29 +85,33 @@ function ownerRequest(req) {
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  const mode = new URL(req.url, 'http://localhost').searchParams.get('action');
-  if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) {
-    return res.status(503).json({error:'unconfigured'});
-  }
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  const params = new URL(req.url, 'http://localhost').searchParams;
+  const mode = params.get('action');
 
   try {
+    if ((req.method === 'GET' && mode === 'stats' || req.method === 'DELETE') && !ownerRequest(req)) {
+      return res.status(401).json({error:'unauthorized'});
+    }
+    const settings = redisSettings(process.env);
+    if (!settings) return res.status(503).json({error:'unconfigured'});
+    const command = args => redis(settings, args);
+
     if (req.method === 'GET' && mode === 'stats') {
-      if (!ownerRequest(req)) return res.status(401).json({error:'unauthorized'});
       const day = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
       const [uniqueBrowsers, today] = await Promise.all([
-        redis(['PFCOUNT', keys.visitors]), redis(['PFCOUNT', keys.visitors + ':' + day]),
+        command(['PFCOUNT', keys.visitors]), command(['PFCOUNT', keys.visitors + ':' + day]),
       ]);
       return res.status(200).json({uniqueBrowsers, today, day, timeZone:'Asia/Bangkok'});
     }
     if (req.method === 'GET') {
-      const [count, stars, messages] = await redis(['EVAL', recentFeedback, 3, keys.order, keys.messages, keys.stars]);
+      const [count, stars, messages] = await command(['EVAL', recentFeedback, 3, keys.order, keys.messages, keys.stars]);
       return res.status(200).json({count, average:count ? stars / count : 0, comments:messages.map(JSON.parse)});
     }
     if (req.method === 'DELETE') {
-      if (!ownerRequest(req)) return res.status(401).json({error:'unauthorized'});
-      const id = new URL(req.url, 'http://localhost').searchParams.get('id');
+      const id = params.get('id');
       if (!id || !/^[a-f0-9]{32}$/.test(id)) return res.status(400).json({error:'invalid'});
-      const removed = await redis(['EVAL', removeFeedback, 3, keys.messages, keys.order, keys.stars, id]);
+      const removed = await command(['EVAL', removeFeedback, 3, keys.messages, keys.order, keys.stars, id]);
       return res.status(200).json({removed:Boolean(removed)});
     }
     if (req.method !== 'POST') {
@@ -103,7 +121,7 @@ export default async function handler(req, res) {
     if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
       return res.status(403).json({error:'origin'});
     }
-    if (!req.headers['content-type']?.startsWith('application/json')) {
+    if (req.headers['content-type']?.split(';', 1)[0].trim().toLowerCase() !== 'application/json') {
       return res.status(415).json({error:'content-type'});
     }
     const body = req.body;
@@ -114,7 +132,7 @@ export default async function handler(req, res) {
     if (mode === 'visit') {
       const day = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
       const dailyKey = keys.visitors + ':' + day;
-      await redis(['EVAL', "redis.call('PFADD', KEYS[1], ARGV[1]); redis.call('PFADD', KEYS[2], ARGV[1]); redis.call('EXPIRE', KEYS[2], 34560000); return 1", 2, keys.visitors, dailyKey, browser]);
+      await command(['EVAL', "redis.call('PFADD', KEYS[1], ARGV[1]); redis.call('PFADD', KEYS[2], ARGV[1]); redis.call('EXPIRE', KEYS[2], 34560000); return 1", 2, keys.visitors, dailyKey, browser]);
       return res.status(200).json({ok:true});
     }
     const name = typeof body.name === 'string' ? body.name.trim() : '';
@@ -128,8 +146,9 @@ export default async function handler(req, res) {
     const timestamp = Date.now();
     const comment = {id, name, message, rating:body.rating, date:new Date(timestamp).toISOString()};
     const network = req.headers['x-vercel-forwarded-for'] || req.headers['x-forwarded-for'];
-    const networkKey = network ? privateId('network:' + network.split(',')[0].trim()) : browser;
-    const result = await redis(['EVAL', saveFeedback, 5, 'alfalak:rate:browser:' + browser,
+    const networkKey = network ? createHmac('sha256', settings.token)
+      .update('network:' + network.split(',')[0].trim()).digest('hex') : browser;
+    const result = await command(['EVAL', saveFeedback, 5, 'alfalak:rate:browser:' + browser,
       'alfalak:rate:network:' + networkKey, keys.messages, keys.order, keys.stars,
       id, JSON.stringify(comment), timestamp, body.rating]);
     if (!result) {
