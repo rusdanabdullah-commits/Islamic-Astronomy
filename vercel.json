@@ -3,5 +3,17 @@
   "framework": null,
   "buildCommand": "node scripts/check-source-rights.mjs && node scripts/check-community-redis.mjs --build",
   "installCommand": "",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/community-admin",
+      "destination": "/community-admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/stats",
+      "destination": "/community-admin.html",
+      "permanent": false
+    }
+  ]
 }
