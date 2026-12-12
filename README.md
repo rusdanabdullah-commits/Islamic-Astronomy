@@ -98,3 +98,5 @@ python -m http.server 8000 --directory dist
 รูปแบบการจัดหัวข้อสนทนาอ้างอิง [GitHub Discussions](https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions) และช่องเลือกคะแนนใช้ radio กลุ่มเดียวตามตัวอย่างการเข้าถึงของ [GOV.UK Design System](https://design-system.service.gov.uk/components/radios/)
 
 การตรวจสิทธิ์ก่อนเปิดเว็บหลักใช้ `node scripts/check-source-rights.mjs --release` ฝั่ง Vercel ใช้การตรวจเดียวกันสำหรับ Production และรายงานรายการค้างใน Preview ดูหลักฐานใน [รายงานการเผยแพร่](docs/release-compliance.md)
+
+ระหว่าง build บน Vercel ระบบเรียกตัวจัดการ GET ของ Community API ด้วยตัวแปรของ deployment นั้น ตรวจว่าอ่านข้อมูลจาก Redis ได้และตั้งค่าโทเคนสถิติเจ้าของแล้ว หากตรวจไม่ผ่านจะหยุด build การตรวจนี้ไม่มีการบันทึกยอดผู้เข้าชมหรือความคิดเห็น

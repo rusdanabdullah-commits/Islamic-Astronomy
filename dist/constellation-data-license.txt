@@ -1,3 +1,12 @@
+Al-Falak derived star catalogs and stick figures — CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Star positions, names, magnitudes and colors: HYG v4.0, David Nash / Astronexus
+https://github.com/astronexus/HYG-Database/tree/c7f7f883fe678cc7680169a50ccd7dcc49b060ce/hyg/CURRENT
+Stick figures: Stellarium team, modern sky culture (data only)
+https://github.com/Stellarium/stellarium/tree/9f90179f171adb5d073ee9cabf863b86b261033d/skycultures/modern
+Adaptations: selected stars, coordinates converted to degrees, HIP line indices joined, data exported to JSON and JavaScript. Derived data distributed under the same license.
+
+D3-Celestial notices for constellation names:
 Copyright (c) 2015, Olaf Frohn
 All rights reserved.
 

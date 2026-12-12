@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node scripts/check-source-rights.mjs && node scripts/check-community-preview.mjs",
+  "buildCommand": "node scripts/check-source-rights.mjs && node scripts/check-community-redis.mjs",
   "installCommand": "",
   "outputDirectory": "dist"
 }

@@ -121,10 +121,12 @@ test('the calendar distinguishes local solar visibility and reports only sourced
   assert.equal(kaaba[0].time.date.toISOString().slice(5,10),'05-28');
   assert.match(kaaba[0].notes,/เหนือขอบฟ้า/);
   assert.equal(calendarEvents(A,2025,8,'meteor-shower').length,0);
-  for (const [year,day] of [[2026,'03'],[2027,'04']]) {
+  for (const year of [2026,2027]) {
     const events=calendarEvents(A,year,1,'meteor-shower');
-    assert.equal(events[0].time.date.toISOString().slice(8,10),day);
-    assert.ok(events[0].dateOnly && events[0].source.endsWith(`cal${year}.pdf`));
+    assert.equal(events.length,1);
+    assert.ok([3,4,5].includes(events[0].time.date.getUTCDate()));
+    if(year===2027) assert.equal(events[0].time.date.getUTCDate(),4);
+    assert.ok(events[0].dateOnly && events[0].source.endsWith('/quadrantids/'));
   }
 });
 

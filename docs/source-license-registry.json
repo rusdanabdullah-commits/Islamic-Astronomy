@@ -346,20 +346,23 @@
     },
     {
       "id": "halo_sun",
-      "title": "ทรงกลด 22° บางส่วนและซันด็อก · Sun City West, Arizona · 27 ต.ค. 2024",
+      "title": "ภาพจำลองวงทรงกลด 22° รอบดวงอาทิตย์",
       "files": [
-        "dist/phenomena/assets/halo_sun.webp"
+        "dist/phenomena/assets/halo-diagram.webp"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://commons.wikimedia.org/wiki/File:Sun_Dogs_and_Complete_22%C2%B0_Halo_%E2%80%94_Sun_City_West,_Arizona,_27-Oct-2024.jpg",
-      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
-      "license": "CC BY-SA 4.0",
-      "creator": "Markkawika",
-      "attribution": "Markkawika",
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project diagram",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
       "checkedOn": "2026-12-12",
-      "modifications": "WebP / resized versions",
+      "modifications": "Rendered illustration",
       "usedIn": "Phenomena reader, covers and exhibits",
-      "evidence": "Prior file metadata; original not independently reconfirmed this turn"
+      "evidence": "Original replacement diagram; no pixels from retired photograph.",
+      "retiredFiles": [
+        "dist/phenomena/assets/halo_sun.webp"
+      ]
     },
     {
       "id": "zenith",
@@ -448,20 +451,23 @@
     },
     {
       "id": "lunar_penumbral",
-      "title": "จันทรุปราคาเงามัว · เหอเฝย์ จีน · 6 มิ.ย. 2020 ตามเวลาท้องถิ่น",
+      "title": "ภาพจำลองความสว่างที่ค่อย ๆ ลดลงบนดวงจันทร์เมื่อเข้าเงามัว",
       "files": [
-        "dist/phenomena/assets/lunar_penumbral.webp"
+        "dist/phenomena/assets/penumbra-diagram.webp"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://commons.wikimedia.org/wiki/File:Penumbral_Lunar_Eclipse_of_June,_2020.jpg",
-      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
-      "license": "CC BY-SA 4.0",
-      "creator": "Zhou Guanhuai",
-      "attribution": "Zhou Guanhuai",
+      "status": "REPLACED",
+      "source": "https://svs.gsfc.nasa.gov/4720/",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "Project diagram with credited NASA lunar map",
+      "creator": "Al-Falak · พื้นผิว NASA SVS/LRO",
+      "attribution": "Al-Falak · พื้นผิว NASA SVS/LRO",
       "checkedOn": "2026-12-12",
-      "modifications": "WebP / resized versions",
+      "modifications": "Rendered illustration",
       "usedIn": "Phenomena reader, covers and exhibits",
-      "evidence": "Prior file metadata; original not independently reconfirmed this turn"
+      "evidence": "Original replacement diagram; no pixels from retired photograph.",
+      "retiredFiles": [
+        "dist/phenomena/assets/lunar_penumbral.webp"
+      ]
     },
     {
       "id": "analemma",
@@ -516,20 +522,23 @@
     },
     {
       "id": "venus_crescent_scope",
-      "title": "เฟสเสี้ยวของดาวศุกร์จากกล้องนิวโทเนียน 200 มม. · คารากันดา คาซัคสถาน · 21 เม.ย. 2020 · ซ้อนเฟรมภาพถ่าย",
+      "title": "ภาพจำลองดาวศุกร์ในระยะเสี้ยว แสดงด้านที่รับแสงจากดวงอาทิตย์",
       "files": [
-        "dist/phenomena/assets/venus-crescent-telescope.webp"
+        "dist/phenomena/assets/venus-phase-diagram.webp"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://commons.wikimedia.org/wiki/File:The_atmosphere_of_Venus.png",
-      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
-      "license": "CC BY-SA 4.0",
-      "creator": "Astrobond",
-      "attribution": "Astrobond",
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project diagram",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
       "checkedOn": "2026-12-12",
-      "modifications": "WebP / resized versions",
+      "modifications": "Rendered illustration",
       "usedIn": "Phenomena reader, covers and exhibits",
-      "evidence": "Prior file metadata; original not independently reconfirmed this turn"
+      "evidence": "Original replacement diagram; no pixels from retired photograph.",
+      "retiredFiles": [
+        "dist/phenomena/assets/venus-crescent-telescope.webp"
+      ]
     },
     {
       "id": "book-battani",
@@ -563,8 +572,7 @@
       "checkedOn": "2026-12-12",
       "usedIn": "Biography",
       "modifications": "Scan exported as WebP",
-      "evidence": "คำยืนยันจากเจ้าของเว็บไซต์ในข้อ 2 ของข้อกำหนด",
-      "thirdPartyScope": "ยังต้องยืนยันว่าผู้ให้อนุญาตมีสิทธิ์ในภาพแสตมป์ต้นทาง"
+      "evidence": "Site owner expressly confirms permission for this stamp reproduced from the credited Al-Falak book figure (12 Dec 2026)."
     },
     {
       "id": "book-buzjani",
@@ -615,8 +623,7 @@
       "checkedOn": "2026-12-12",
       "usedIn": "Biography",
       "modifications": "Scan exported as WebP",
-      "evidence": "คำยืนยันจากเจ้าของเว็บไซต์ในข้อ 2 ของข้อกำหนด",
-      "thirdPartyScope": "ยังต้องยืนยันว่าผู้ให้อนุญาตมีสิทธิ์ในภาพแสตมป์ต้นทาง"
+      "evidence": "Site owner expressly confirms permission for this stamp reproduced from the credited Al-Falak book figure (12 Dec 2026)."
     },
     {
       "id": "book-tusi",
@@ -633,8 +640,7 @@
       "checkedOn": "2026-12-12",
       "usedIn": "Biography",
       "modifications": "Scan exported as WebP",
-      "evidence": "คำยืนยันจากเจ้าของเว็บไซต์ในข้อ 2 ของข้อกำหนด",
-      "thirdPartyScope": "ยังต้องยืนยันว่าผู้ให้อนุญาตมีสิทธิ์ในภาพแสตมป์ต้นทาง"
+      "evidence": "Site owner expressly confirms permission for this stamp reproduced from the credited Al-Falak book figure (12 Dec 2026)."
     },
     {
       "id": "book-ulughbeg",
@@ -651,22 +657,24 @@
       "checkedOn": "2026-12-12",
       "usedIn": "Biography",
       "modifications": "Scan exported as WebP",
-      "evidence": "คำยืนยันจากเจ้าของเว็บไซต์ในข้อ 2 ของข้อกำหนด",
-      "thirdPartyScope": "ยังต้องยืนยันว่าผู้ให้อนุญาตมีสิทธิ์ในภาพแสตมป์ต้นทาง"
+      "evidence": "Site owner expressly confirms permission for this stamp reproduced from the credited Al-Falak book figure (12 Dec 2026)."
     },
     {
       "id": "zarqali",
-      "title": "สะพานอาซาร์เกียล",
+      "title": "ตัวอย่างเครื่องมือแอสโทรเลบ",
       "files": [
-        "dist/portraits/zarqali.webp"
+        "dist/learn-astrolabe.webp"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://commons.wikimedia.org/wiki/File:Puente_de_Azarquiel._Toledo.jpg",
-      "terms": "https://creativecommons.org/licenses/by/3.0/",
-      "license": "CC BY 3.0 (prior metadata)",
-      "creator": "Jl FilpoC",
-      "attribution": "Jl FilpoC",
-      "checkedOn": "2026-12-12"
+      "status": "REPLACED",
+      "source": "https://www.metmuseum.org/art/collection/search/444408",
+      "terms": "https://www.metmuseum.org/hubs/open-access",
+      "license": "CC0 / Public Domain",
+      "creator": "The Metropolitan Museum of Art",
+      "attribution": "The Metropolitan Museum of Art",
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/portraits/zarqali.webp"
+      ]
     },
     {
       "id": "shatir",
@@ -805,163 +813,163 @@
     },
     {
       "id": "scope-earth_daymap",
-      "title": "Solar System Scope texture earth_daymap.webp",
+      "title": "พื้นผิวจำลอง earth_daymap",
       "files": [
         "dist/phenomena/assets/surfaces/earth_daymap.webp"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://www.solarsystemscope.com/textures/",
-      "terms": "https://www.solarsystemscope.com/textures/",
-      "license": "CC BY 4.0 recorded previously, not reverified",
-      "creator": "Solar System Scope",
-      "attribution": "Solar System Scope",
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
       "checkedOn": "2026-12-12",
-      "modifications": "Resized and converted WebP",
-      "evidence": "Provider served a challenge, no file-level permission evidence collected this turn"
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
     },
     {
       "id": "scope-jupiter",
-      "title": "Solar System Scope texture jupiter.webp",
+      "title": "พื้นผิวจำลอง jupiter",
       "files": [
         "dist/phenomena/assets/surfaces/jupiter.webp"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://www.solarsystemscope.com/textures/",
-      "terms": "https://www.solarsystemscope.com/textures/",
-      "license": "CC BY 4.0 recorded previously, not reverified",
-      "creator": "Solar System Scope",
-      "attribution": "Solar System Scope",
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
       "checkedOn": "2026-12-12",
-      "modifications": "Resized and converted WebP",
-      "evidence": "Provider served a challenge, no file-level permission evidence collected this turn"
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
     },
     {
       "id": "scope-mars",
-      "title": "Solar System Scope texture mars.webp",
+      "title": "พื้นผิวจำลอง mars",
       "files": [
         "dist/phenomena/assets/surfaces/mars.webp"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://www.solarsystemscope.com/textures/",
-      "terms": "https://www.solarsystemscope.com/textures/",
-      "license": "CC BY 4.0 recorded previously, not reverified",
-      "creator": "Solar System Scope",
-      "attribution": "Solar System Scope",
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
       "checkedOn": "2026-12-12",
-      "modifications": "Resized and converted WebP",
-      "evidence": "Provider served a challenge, no file-level permission evidence collected this turn"
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
     },
     {
       "id": "scope-mercury",
-      "title": "Solar System Scope texture mercury.webp",
+      "title": "พื้นผิวจำลอง mercury",
       "files": [
         "dist/phenomena/assets/surfaces/mercury.webp"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://www.solarsystemscope.com/textures/",
-      "terms": "https://www.solarsystemscope.com/textures/",
-      "license": "CC BY 4.0 recorded previously, not reverified",
-      "creator": "Solar System Scope",
-      "attribution": "Solar System Scope",
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
       "checkedOn": "2026-12-12",
-      "modifications": "Resized and converted WebP",
-      "evidence": "Provider served a challenge, no file-level permission evidence collected this turn"
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
     },
     {
       "id": "scope-neptune",
-      "title": "Solar System Scope texture neptune.webp",
+      "title": "พื้นผิวจำลอง neptune",
       "files": [
         "dist/phenomena/assets/surfaces/neptune.webp"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://www.solarsystemscope.com/textures/",
-      "terms": "https://www.solarsystemscope.com/textures/",
-      "license": "CC BY 4.0 recorded previously, not reverified",
-      "creator": "Solar System Scope",
-      "attribution": "Solar System Scope",
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
       "checkedOn": "2026-12-12",
-      "modifications": "Resized and converted WebP",
-      "evidence": "Provider served a challenge, no file-level permission evidence collected this turn"
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
     },
     {
       "id": "scope-saturn",
-      "title": "Solar System Scope texture saturn.webp",
+      "title": "พื้นผิวจำลอง saturn",
       "files": [
         "dist/phenomena/assets/surfaces/saturn.webp"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://www.solarsystemscope.com/textures/",
-      "terms": "https://www.solarsystemscope.com/textures/",
-      "license": "CC BY 4.0 recorded previously, not reverified",
-      "creator": "Solar System Scope",
-      "attribution": "Solar System Scope",
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
       "checkedOn": "2026-12-12",
-      "modifications": "Resized and converted WebP",
-      "evidence": "Provider served a challenge, no file-level permission evidence collected this turn"
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
     },
     {
       "id": "scope-saturn_ring_alpha",
-      "title": "Solar System Scope texture saturn_ring_alpha.webp",
+      "title": "พื้นผิวจำลอง saturn_ring_alpha",
       "files": [
         "dist/phenomena/assets/surfaces/saturn_ring_alpha.webp"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://www.solarsystemscope.com/textures/",
-      "terms": "https://www.solarsystemscope.com/textures/",
-      "license": "CC BY 4.0 recorded previously, not reverified",
-      "creator": "Solar System Scope",
-      "attribution": "Solar System Scope",
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
       "checkedOn": "2026-12-12",
-      "modifications": "Resized and converted WebP",
-      "evidence": "Provider served a challenge, no file-level permission evidence collected this turn"
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
     },
     {
       "id": "scope-sun",
-      "title": "Solar System Scope texture sun.webp",
+      "title": "พื้นผิวจำลอง sun",
       "files": [
         "dist/phenomena/assets/surfaces/sun.webp"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://www.solarsystemscope.com/textures/",
-      "terms": "https://www.solarsystemscope.com/textures/",
-      "license": "CC BY 4.0 recorded previously, not reverified",
-      "creator": "Solar System Scope",
-      "attribution": "Solar System Scope",
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
       "checkedOn": "2026-12-12",
-      "modifications": "Resized and converted WebP",
-      "evidence": "Provider served a challenge, no file-level permission evidence collected this turn"
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
     },
     {
       "id": "scope-uranus",
-      "title": "Solar System Scope texture uranus.webp",
+      "title": "พื้นผิวจำลอง uranus",
       "files": [
         "dist/phenomena/assets/surfaces/uranus.webp"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://www.solarsystemscope.com/textures/",
-      "terms": "https://www.solarsystemscope.com/textures/",
-      "license": "CC BY 4.0 recorded previously, not reverified",
-      "creator": "Solar System Scope",
-      "attribution": "Solar System Scope",
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
       "checkedOn": "2026-12-12",
-      "modifications": "Resized and converted WebP",
-      "evidence": "Provider served a challenge, no file-level permission evidence collected this turn"
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
     },
     {
       "id": "scope-venus-clouds",
-      "title": "Solar System Scope texture venus-clouds.webp",
+      "title": "พื้นผิวจำลอง venus-clouds",
       "files": [
         "dist/phenomena/assets/surfaces/venus-clouds.webp"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://www.solarsystemscope.com/textures/",
-      "terms": "https://www.solarsystemscope.com/textures/",
-      "license": "CC BY 4.0 recorded previously, not reverified",
-      "creator": "Solar System Scope",
-      "attribution": "Solar System Scope",
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
       "checkedOn": "2026-12-12",
-      "modifications": "Resized and converted WebP",
-      "evidence": "Provider served a challenge, no file-level permission evidence collected this turn"
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
     },
     {
       "id": "atlas",
@@ -971,13 +979,15 @@
         "dist/sky-star-field.json",
         "dist/experience.js"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://github.com/ofrohn/d3-celestial",
-      "terms": "dist/constellation-data-license.txt",
-      "license": "Project BSD-3-Clause; underlying catalog provenance needs confirmation",
-      "creator": "Olaf Frohn / source catalog authors",
-      "attribution": "Olaf Frohn / source catalog authors",
-      "checkedOn": "2026-12-12"
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://github.com/astronexus/HYG-Database/tree/c7f7f883fe678cc7680169a50ccd7dcc49b060ce/hyg/CURRENT",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license": "CC BY-SA 4.0 for the derived catalogs",
+      "creator": "Astronexus / Stellarium team",
+      "attribution": "HYG v4.0, Astronexus; modern constellation lines, Stellarium team",
+      "checkedOn": "2026-12-12",
+      "evidence": "HYG CURRENT/LICENSE and Stellarium modern/description.md license the numerical catalogs and stick lines under CC BY-SA 4.0. Both upstream revisions and adaptation notice in the distributed license.",
+      "modifications": "Selected naked-eye star field, projected coordinates, resolved HIP identifiers and compacted line segments."
     },
     {
       "id": "natural-earth",
@@ -1075,11 +1085,11 @@
       "status": "VERIFIED_CUSTOM_LICENSE",
       "source": "https://hadeethenc.com/ar/browse/hadith/4549",
       "terms": "https://hadeethenc.com/en/home",
-      "license": "Verbatim use and notification conditions",
+      "license": "HadeethEnc terms for verbatim redistribution",
       "creator": "HadeethEnc",
       "attribution": "HadeethEnc",
       "checkedOn": "2026-12-12",
-      "evidence": "Arabic reference matched; Thai CSV v1.34.0 when present; notify provider before public release"
+      "evidence": "Official terms require reporting notes on the translation, preserving version and attribution, updating translations and appropriate placement. No advance publication notice required. https://hadeethenc.com/en/home"
     },
     {
       "id": "hadith-5989",
@@ -1091,11 +1101,11 @@
       "status": "VERIFIED_CUSTOM_LICENSE",
       "source": "https://hadeethenc.com/ar/browse/hadith/5989",
       "terms": "https://hadeethenc.com/en/home",
-      "license": "Verbatim use and notification conditions",
+      "license": "HadeethEnc terms for verbatim redistribution",
       "creator": "HadeethEnc",
       "attribution": "HadeethEnc",
       "checkedOn": "2026-12-12",
-      "evidence": "Arabic reference matched; Thai CSV v1.34.0 when present; notify provider before public release"
+      "evidence": "Official terms require reporting notes on the translation, preserving version and attribution, updating translations and appropriate placement. No advance publication notice required. https://hadeethenc.com/en/home"
     },
     {
       "id": "hadith-65010",
@@ -1107,11 +1117,11 @@
       "status": "VERIFIED_CUSTOM_LICENSE",
       "source": "https://hadeethenc.com/ar/browse/hadith/65010",
       "terms": "https://hadeethenc.com/en/home",
-      "license": "Verbatim use and notification conditions",
+      "license": "HadeethEnc terms for verbatim redistribution",
       "creator": "HadeethEnc",
       "attribution": "HadeethEnc",
       "checkedOn": "2026-12-12",
-      "evidence": "Arabic reference matched; Thai CSV v1.34.0 when present; notify provider before public release"
+      "evidence": "Official terms require reporting notes on the translation, preserving version and attribution, updating translations and appropriate placement. No advance publication notice required. https://hadeethenc.com/en/home"
     },
     {
       "id": "hadith-10998",
@@ -1122,11 +1132,11 @@
       "status": "VERIFIED_CUSTOM_LICENSE",
       "source": "https://hadeethenc.com/ar/browse/hadith/10998",
       "terms": "https://hadeethenc.com/en/home",
-      "license": "Verbatim use and notification conditions",
+      "license": "HadeethEnc terms for verbatim redistribution",
       "creator": "HadeethEnc",
       "attribution": "HadeethEnc",
       "checkedOn": "2026-12-12",
-      "evidence": "Arabic reference matched; Thai CSV v1.34.0 when present; notify provider before public release"
+      "evidence": "Official terms require reporting notes on the translation, preserving version and attribution, updating translations and appropriate placement. No advance publication notice required. https://hadeethenc.com/en/home"
     },
     {
       "id": "hadith-kurayb",
@@ -1198,19 +1208,19 @@
     },
     {
       "id": "calendars",
-      "title": "IMO, IslamicCal and local notices",
+      "title": "ปฏิทินคำนวณและข้อมูลอ้างอิงรายปรากฏการณ์",
       "files": [
         "dist/phenomena/meteor-catalog.mjs",
         "dist/hijri.js"
       ],
-      "status": "PENDING_VERIFICATION",
-      "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+      "status": "REPLACED",
+      "source": "https://science.nasa.gov/solar-system/meteors-meteorites/",
       "terms": null,
-      "license": null,
-      "creator": "IMO / IslamicCal and local publishers",
-      "attribution": "IMO / IslamicCal and local publishers",
+      "license": "Original computation from individual astronomical facts",
+      "creator": "Al-Falak",
+      "attribution": "NASA Science (individual shower articles); Al-Falak; cited Thai month announcement",
       "checkedOn": "2026-12-12",
-      "evidence": "Factual timings and selection of published entries; exact reuse scope not established"
+      "evidence": "No copied IMO annual tables or IslamicCal dates. Estimate annual solar-longitude recurrence using individual NASA peak-night observations. Thai calendar uses one separately cited announcement date."
     },
     {
       "id": "old-narit",

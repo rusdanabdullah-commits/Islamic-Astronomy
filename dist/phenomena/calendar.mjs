@@ -1,6 +1,6 @@
 import {seasonalEvents} from './seasonal-events.mjs';
 import {fullMoons, horizontal} from './phenomena-science.mjs';
-import {meteorCalendar} from './meteor-catalog.mjs';
+import {meteorPeak, showers, showerSource} from './meteor-catalog.mjs';
 import {kaabaAlignments, localSolarEclipses, lunarVisibility} from './event-geometry.mjs';
 
 const day=86400000;
@@ -10,7 +10,7 @@ export const calendarTypes={
   'solar-eclipse':'สุริยุปราคา','lunar-eclipse':'จันทรุปราคา',seasons:'วิษุวัตและอายัน',
   'lunar-phases':'ดิถีหลักของดวงจันทร์','planetary-transit':'ดาวเคราะห์ผ่านหน้า',
   'sun-over-kaaba':'ดวงอาทิตย์เหนือกะอ์บะฮ์', 'full-moon-distance':'เพ็ญใกล้–ไกลโลกที่สุด',
-  'meteor-shower':'ฝนดาวตก · บัญชี ค.ศ. 2026–2027',
+  'meteor-shower':'ฝนดาวตก · ประมาณการ ค.ศ. 2026–2027',
   opposition:'ดาวเคราะห์วงนอกตรงข้ามดวงอาทิตย์','venus-brilliancy':'ดาวศุกร์สว่างสูงสุด',
 };
 
@@ -61,14 +61,12 @@ export function calendarEvents(A,year,month=0,type='', site={lat:13.7563,lon:100
       add('lunar-phases',quarter[event.quarter],event.time,'เวลาเฟสของดวงจันทร์อ้างอิงศูนย์กลางโลก',event.quarter===0?'จันทร์ดับเป็นข้อมูลประกอบการติดตามหิลาล การประกาศเดือนอ้างอิงหน่วยงานที่รับผิดชอบ':'');
     }
   }
-  const meteors=meteorCalendar(year);
-  if(meteors&&(!type||type==='meteor-shower')){
-    for(const shower of meteors.rows){
-      const [month,day]=shower.peak;
-      const time={date:new Date(Date.UTC(year,month-1,day,12))};
-      add('meteor-shower',`ฝนดาวตก${shower.label} · วันยอดโดยประมาณ`,time,
-        `ช่วงกิจกรรม ${shower.active} · ตรวจความสูงจุดกระจาย เมฆ และแสงจันทร์ ณ จุดสังเกต`,'',
-        {dateOnly:true,source:meteors.source});
+  if((year===2026||year===2027)&&(!type||type==='meteor-shower')){
+    for(const shower of Object.values(showers)){
+      const time=meteorPeak(A,year,shower);
+      if(time) add('meteor-shower',`ฝนดาวตก${shower.label} · ช่วงใกล้ยอดโดยประมาณ`,time,
+        'คำนวณวันที่ดวงอาทิตย์กลับถึงลองจิจูดเดียวกับคืนอ้างอิงของ NASA · ยอดจริงอาจต่างออกไป','',
+        {dateOnly:true,source:showerSource(shower)});
     }
   }
   if(!type||type==='planetary-transit'){

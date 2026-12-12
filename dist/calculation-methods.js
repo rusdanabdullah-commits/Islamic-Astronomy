@@ -169,13 +169,6 @@ function hijriWorking(date, place, values, selectedEvening) {
       steps.push([label, 'ไม่มีข้อมูลเริ่มเดือนที่ให้ผลสำหรับวันที่และพิกัดนี้']);
       continue;
     }
-    if (value.published) {
-      const day = Number(date.slice(8));
-      steps.push([label, '<p>ใช้ตารางกาตาร์เดือน Dec 2026 วันเริ่ม Raj คือ 10 Dec</p>' + workingLines(
-        `วันฮิจเราะห์ = ${day < 10 ? `${day} + 20` : `${day} − 9`} = ${value.day}`,
-      ) + `<p class="worksheet-result">ตอบ <strong>${formatHijriDay(value)}</strong></p>`]);
-      continue;
-    }
     const start = civilDate(value.time);
     let detail;
     if (value.method === 'announcement') {

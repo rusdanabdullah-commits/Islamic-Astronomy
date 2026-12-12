@@ -1,7 +1,6 @@
 const hijriAbbreviations = ['Muh', 'Saf', 'Rab I', 'Rab II', 'Jam I', 'Jam II', 'Raj', 'Sha', 'Ram', 'Shw', 'Dhu Q', 'Dhu H'];
 const thaiJamII = {start: '2026-11-11', month: 6, year: 1448};
 const thaiAnnouncement = 'https://www.islamicbangkok.or.th/?p=9768';
-const qatarDecemberSource = 'https://www.islamiccal.com/en/gregorian-calendar/qatar/2026/december/';
 const doha = {name: 'โดฮา', lat: 25.2854, lon: 51.531, offset: 3};
 const ummAlQura = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
   timeZone: 'UTC', month: 'numeric', day: 'numeric', year: 'numeric'
@@ -112,14 +111,6 @@ function saudiCalendarDay(date) {
   return {day: Number(parts.day), month: Number(parts.month), year: Number(parts.year)};
 }
 
-function qatarCalendarDay(date, starts) {
-  // The published comparison table is available for the requested December 2026.
-  if (date.startsWith('2026-12-')) {
-    const civilDay = Number(date.slice(8));
-    return {day: civilDay < 10 ? civilDay + 20 : civilDay - 9, month: civilDay < 10 ? 6 : 7, year: 1448, published: true};
-  }
-  return projectedCalendarDay(date, starts);
-}
 
 function formatHijriDay(value, includeYear = true) {
   return value ? `${value.day} ${hijriAbbreviations[value.month - 1]}${includeYear ? ' ' + value.year + ' AH' : ''}` : '—';
@@ -141,10 +132,9 @@ function renderHijriModal(container) {
     <p class="hijri-guide">เลขบนคือวันที่ ค.ศ. · บรรทัดล่างคือ ฮ.ศ. ตามปฏิทินที่เลือก</p>
     <div id="monthlyHijriGrid"></div>
     <section class="hijri-reference">
-      <p>ไทยใช้ประกาศเริ่มเดือนที่มีข้อมูลในไซต์ และใช้ Odeh สำหรับวันประมาณการ · กาตาร์ใช้ตารางที่เผยแพร่สำหรับ ธ.ค. 2026 และใช้แบบจำลอง Odeh ที่พิกัดโดฮาในเดือนอื่น วันที่ตามประกาศท้องถิ่นอาจต่างจากผลประมาณการ</p>
+      <p>ไทยใช้ประกาศเริ่มเดือนที่มีข้อมูลในไซต์ และใช้ Odeh สำหรับวันประมาณการ · กาตาร์ใช้แบบจำลอง Odeh ที่พิกัดโดฮา วันที่ตามประกาศท้องถิ่นอาจต่างจากผลประมาณการ</p>
       <p><a href="${thaiAnnouncement}" target="_blank" rel="noopener">ประกาศไทย 1 Jam II 1448</a> ·
         <a href="https://www.ummulqura.org.sa/en" target="_blank" rel="noopener">อุมมุลกุรอ (ซาอุดีอาระเบีย)</a> ·
-        <a href="${qatarDecemberSource}" target="_blank" rel="noopener">ตารางเทียบกาตาร์ ธ.ค. 2026</a> ·
         <a href="https://www.astronomycenter.net/pdf/2006_cri.pdf" target="_blank" rel="noopener">Odeh</a></p>
     </section>
   </section>`;
@@ -203,7 +193,7 @@ function calculateBirthHijri() {
   const dates = day => ({
     thai: projectedCalendarDay(day, cachedCalendar.thai),
     saudi: saudiCalendarDay(day),
-    qatar: qatarCalendarDay(day, cachedCalendar.qatar)
+    qatar: projectedCalendarDay(day, cachedCalendar.qatar)
   });
   const values = dates(date);
   const thai = values.thai;
@@ -213,7 +203,7 @@ function calculateBirthHijri() {
   const notes = {
     thai: thai?.announced ? 'อิงประกาศเริ่มเดือน' : 'คาดการณ์ ณ พิกัดที่เลือก',
     saudi: 'อุมมุลกุรอ · ข้อมูลจากเบราว์เซอร์',
-    qatar: values.qatar?.published ? 'ตารางเทียบกาตาร์ที่เผยแพร่' : 'ประมาณการ Odeh · พิกัดโดฮา'
+    qatar: 'ประมาณการ Odeh · พิกัดโดฮา'
   };
   let forecast = '';
   if (thai?.day === 29 && !['unknown', 'outside'].includes(zone)) {

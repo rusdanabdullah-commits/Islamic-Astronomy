@@ -2,16 +2,14 @@ import {
   sin, add, scale, vec, n, arc, range, pick, color, scene,
   labelTime, views, horizonDome,
 } from '../phenomena-science.mjs';
-import {meteorCalendar, showers} from '../meteor-catalog.mjs';
+import {showers} from '../meteor-catalog.mjs';
 
 export default {
   timed:true,spinner:'position',controls:[pick('shower','ฝนดาวตก',Object.entries(showers).map(([k,v])=>[k,v.label])),range('position','ความคืบหน้าบนทางเดินจำลอง',0,100,30),range('light','แสงเมืองในฉาก (ระดับจำลอง)',0,9,1),range('moonlight','แสงจันทร์ในฉาก (%)',0,100,0),views],
   guide:[['ดูโลกตัดแนวเศษอนุภาค',{view:'space',position:58}],['เส้นดาวตกดูเหมือนย้อนไปหาจุดกระจายเดียว',{view:'ground',position:71}],['เปรียบเทียบฉากฟ้าสว่างจากเมืองและดวงจันทร์',{view:'ground',light:8,moonlight:80}]],
   build(s,state,A) {
     const m=scene('เส้นทางเป็นการทดลองทิศทาง ตำแหน่งดาวตกแต่ละดวงและจำนวนที่เห็นจริงไม่ได้พยากรณ์จากแบบจำลองนี้');
-    const year=state.time.getUTCFullYear();
-    const yearCatalog=meteorCalendar(year)||meteorCalendar(2027);
-    const d=yearCatalog.rows.find(row=>row.id===s.shower);
+    const d=showers[s.shower];
     const site=new A.Observer(state.lat,state.lon,0);
     const t=state.time;
     const reference=A.VectorFromSphere({lat:d.dec,lon:d.ra,dist:1},t);
@@ -55,8 +53,7 @@ export default {
     labelTime(m,state.time);m.metric('มุมเงยจุดกระจาย',n(h.altitude)+'°');
     m.metric('มุมทิศจุดกระจาย',n(h.azimuth)+'°');m.metric('ความเร็วเข้าสู่บรรยากาศโดยประมาณ',d.velocity+' กม./วินาที');
     m.metric('วัตถุต้นกำเนิดที่เชื่อมโยง',d.parent);
-    m.metric(`ช่วงกิจกรรมตาม IMO ${yearCatalog.year}`,d.active);
-    m.metric(`ZHR ตาม IMO ${yearCatalog.year}`,d.zhr+' ดวงต่อชั่วโมงในสภาพอ้างอิง');
+    m.metric('วันสิ้นคืนอ้างอิง · NASA Science',d.night);
     m.metric('การสังเกต',h.altitude>0?'จุดกระจายเหนือขอบฟ้า ตรวจแสงจันทร์และเวลาสูงสุดจาก IMO':'จุดกระจายยังอยู่ใต้ขอบฟ้า');
     return m;
   },

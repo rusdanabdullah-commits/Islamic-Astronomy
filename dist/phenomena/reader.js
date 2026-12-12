@@ -9,7 +9,7 @@ const phenomenaTime = (time, zone = 'Asia/Bangkok') => new Intl.DateTimeFormat('
 let lastPhenomenaFilter = {query: '', category: ''};
 
 function phenomenaSurfaceSources() {
-  return `<li>พื้นผิววัตถุในฉาก · <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · แปลงเป็น WebP</li>
+  return `<li>พื้นผิววัตถุเป็นภาพจำลองโดย Al-Falak · แนวทวีปจาก Natural Earth</li>
     <li>พื้นผิวดวงจันทร์ · <a href="https://svs.gsfc.nasa.gov/4720/">NASA SVS / Lunar Reconnaissance Orbiter</a></li>`;
 }
 
@@ -73,7 +73,7 @@ async function phenomenaCalendar(target) {
         const rows=calendarEvents(astronomy,form.elements.year.valueAsNumber,+form.elements.month.value,form.elements.type.value,{lat,lon});
         list.innerHTML=rows.length ? `<ol class="phen-calendar-list">${rows.map(event=>`<li>
           <a href="#phenomena/${event.id}">${event.title}</a> · ${event.dateOnly ? phenomenaCalendarDay(event.time) : `ICT ${phenomenaTime(event.time)} · UTC ${phenomenaTime(event.time,'UTC')}`}
-          <small>${event.notes}${event.faith ? ' · '+event.faith:''}${event.source ? ` · <a href="${event.source}">บัญชี IMO</a>`:''}</small></li>`).join('')}</ol>` : '<p>ไม่พบเหตุการณ์ที่ตรงกับช่วงและประเภทนี้</p>';
+          <small>${event.notes}${event.faith ? ' · '+event.faith:''}${event.source ? ` · <a href="${event.source}">ข้อมูลคืนอ้างอิง · NASA</a>`:''}</small></li>`).join('')}</ol>` : '<p>ไม่พบเหตุการณ์ที่ตรงกับช่วงและประเภทนี้</p>';
       } catch { list.textContent='ยังคำนวณปฏิทินไม่ได้สำหรับช่วงเวลานี้'; }
     }
     form.addEventListener('submit',event=>{event.preventDefault();refresh();});
