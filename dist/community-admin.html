@@ -50,6 +50,13 @@
           status.textContent = 'รหัสผู้ดูแลไม่ถูกต้อง หรือยังไม่ได้เปิดให้ดูสถิติ';
           return;
         }
+        if (response.status === 503) {
+          const detail = await response.json();
+          status.textContent = detail.error === 'unconfigured'
+            ? 'กรุณาตรวจ KV_REST_API_URL และ KV_REST_API_TOKEN ใน Vercel ของรุ่นที่เปิดอยู่ แล้ว Redeploy'
+            : 'อ่านยอดผู้ชมจาก Redis ไม่สำเร็จ กรุณาตรวจการเชื่อมต่อ Upstash แล้วลองอีกครั้ง';
+          return;
+        }
         if (!response.ok) throw new Error('Unavailable');
         const counts = await response.json();
         const thai = new Intl.NumberFormat('th-TH');
