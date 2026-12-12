@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>สถิติผู้ใช้ · Al-Falak</title>
+  <style>
+    :root { font: 1rem/1.6 system-ui, sans-serif; background: #f6f3ea; color: #142a27; }
+    main { width:min(90%, 40rem); margin:5vh auto; }
+    input, button { min-height:44px; box-sizing:border-box; border:1px solid #627e72; border-radius:.4rem; padding:.55rem .75rem; font:inherit; }
+    input { display:block; width:100%; margin:.35rem 0 .8rem; }
+    button { background:#204f42; color:#fff; cursor:pointer; }
+    dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:.75rem; }
+    dl[hidden] { display:none; }
+    dl div { border:1px solid #bacbc0; border-radius:.5rem; padding:.85rem; background:#fffdfa; }
+    dd { margin:0; font-weight:700; font-size:1.4rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/">กลับไปยัง Al-Falak</a>
+    <h1>สถิติผู้เข้าชม</h1>
+    <p>จำนวนประมาณการของเบราว์เซอร์ที่เข้าชม นับแบบไม่ต้องลงชื่อเข้าใช้</p>
+    <form>
+      <label for="owner-key">รหัสสถิติสำหรับผู้ดูแล</label>
+      <input type="password" id="owner-key" autocomplete="off" required>
+      <button>ดูสถิติ</button>
+    </form>
+    <p role="status"></p>
+    <dl hidden>
+      <div><dt>สะสมตั้งแต่เริ่มเปิดระบบ</dt><dd id="visitors-total"></dd></div>
+      <div><dt id="visitors-date">วันนี้</dt><dd id="visitors-today"></dd></div>
+    </dl>
+  </main>
+  <script>
+    const form = document.querySelector('form');
+    const status = document.querySelector('[role=status]');
+    const output = document.querySelector('dl');
+    const key = document.getElementById('owner-key');
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      output.hidden = true;
+      status.textContent = 'กำลังโหลด…';
+      const button = form.querySelector('button');
+      button.disabled = true;
+      try {
+        const response = await fetch('/api/community?action=stats', {headers:{Authorization:'Bearer ' + key.value}, cache:'no-store'});
+        if (response.status === 401) {
+          status.textContent = 'รหัสผู้ดูแลไม่ถูกต้อง หรือยังไม่ได้เปิดให้ดูสถิติ';
+          return;
+        }
+        if (!response.ok) throw new Error('Unavailable');
+        const counts = await response.json();
+        const thai = new Intl.NumberFormat('th-TH');
+        document.getElementById('visitors-total').textContent = thai.format(counts.uniqueBrowsers);
+        document.getElementById('visitors-today').textContent = thai.format(counts.today);
+        document.getElementById('visitors-date').textContent = 'วันนี้ · ' + counts.day + ' (เวลาไทย)';
+        output.hidden = false;
+        status.textContent = '';
+      } catch {
+        status.textContent = 'ยังเชื่อมต่อระบบสถิติไม่ได้';
+      } finally {
+        key.value = '';
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

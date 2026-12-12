@@ -307,7 +307,7 @@ function renderInstrumentsModal(container) {
         </div>
         <div class="instrument-3d-controls" hidden>
           <button type="button" class="reader-action" data-view="orbit">มุมเฉียง</button>
-          <button type="button" class="reader-action" data-view="top">มองจากด้านบน</button>
+          <button type="button" class="reader-action" data-view="top">อ่านหน้าปัดตรง</button>
           <button type="button" class="reader-action" data-view="zoom-in" aria-label="ซูมเข้า">+</button>
           <button type="button" class="reader-action" data-view="zoom-out" aria-label="ซูมออก">−</button>
           <button type="button" class="reader-action" data-view="flip" hidden>พลิกไปด้านหลัง</button>
@@ -392,11 +392,13 @@ function renderInstrumentsModal(container) {
 
   function syncScene() {
     if (!view3D || !snapshot.sun) return;
+    sceneButtons.querySelector('[data-view="top"]').textContent=mode==='sundial'?'อ่านเงาจากด้านบน':mode==='quadrant'?'อ่านสเกลตรงแนวลูกดิ่ง':'อ่านหน้าปัดตรง';
     flip.hidden = mode !== 'astrolabe';
     flip.textContent = astrolabeSide === 'front' ? 'พลิกไปด้านหลัง' : 'พลิกกลับด้านหน้า';
     sceneLegend.textContent = mode === 'sundial'
       ? 'เส้นสีทองคือตำแหน่งเงาเข็มบนหน้าปัด · ตัวเลขวงนอกเชื่อมกับเส้นชั่วโมงจริงด้านในเพื่อเลี่ยงเลขทับกัน'
-      : 'เส้นประสีทองบอกทิศแสง · ลากเพื่อหมุนมุมกล้อง และใช้แถบเลื่อนเพื่อขยับเครื่องมือ';
+      : mode==='quadrant'?'หมุนแผ่นแล้วอ่านองศาตรงที่สายลูกดิ่งตัดขอบโค้ง สายยังชี้ลงแม้แผ่นจะเอียง'
+      : astrolabeSide==='back'?'เลื่อนแขนเล็ง แล้วอ่านมุมที่ปลายแขนตัดสเกลวงนอก':'หมุนโครงดาวเทียบเส้นมุมเงยบนแผ่นละติจูด พลิกด้านหลังเพื่อทดลองแขนเล็ง';
     scene.update({...snapshot, side: astrolabeSide});
   }
 
@@ -475,7 +477,7 @@ function renderInstrumentsModal(container) {
     lab.querySelector('.instrument-explanation').innerHTML = `<h3>วิธีทดลอง</h3><ol>${tool.steps.map(step => `<li>${step}</li>`).join('')}</ol>
       <p>ภาพและสเกลย่อส่วนเพื่อการเรียนรู้ · แบบจำลองใช้แสงอาทิตย์ตามตำแหน่งผู้สังเกตจริงเมื่อเลือกโหมดวันและเวลา</p>
       ${mode !== 'sundial' ? '<p>ในการใช้งานจริง ให้ใช้เงาหรือฉายแสงเพื่อจัดแนว หลีกเลี่ยงการมองดวงอาทิตย์ผ่านช่องเล็งโดยตรง</p>' : ''}
-      ${mode === 'astrolabe' ? '<figure class="instrument-artifact"><img src="learn-astrolabe.webp" loading="lazy" alt="แอสโทรแลบทองเหลืองของอุมัร อิบนุ ยูซุฟ"><figcaption>แอสโทรแลบ ค.ศ. 1291 · <a href="https://www.islam.museum/en/object/astrolabe-umar-ibn-yusuf/" target="_blank" rel="noopener">ภาพ The Met, CC0</a></figcaption></figure>' : ''}
+      ${mode === 'astrolabe' ? '<figure class="instrument-artifact"><img src="learn-astrolabe.webp" loading="lazy" alt="แอสโทรแลบทองเหลืองของอุมัร อิบนุ ยูซุฟ"><figcaption>แอสโทรแลบ ค.ศ. 1291 · <a href="https://www.metmuseum.org/art/collection/search/444408" target="_blank" rel="noopener">ภาพ The Met, CC0</a></figcaption></figure>' : ''}
       <p><a href="${tool.source}" target="_blank" rel="noopener">${tool.sourceName}</a></p>`;
     lab.querySelector('#instrumentDragHelp').textContent = mode === 'astrolabe'
       ? 'ลากฝั่งซ้ายเพื่อหมุนแขนเล็ง หรือฝั่งขวาเพื่อหมุนแผ่นดาว · ใช้แถบเลื่อนแทนได้'

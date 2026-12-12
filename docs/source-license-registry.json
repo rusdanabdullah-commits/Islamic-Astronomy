@@ -1,0 +1,1479 @@
+{
+  "asOf": "2026-12-12",
+  "entries": [
+    {
+      "id": "total",
+      "title": "เต็มดวงและโคโรนา · Cleveland, Ohio · 8 เม.ย. 2024",
+      "files": [
+        "dist/phenomena/assets/total.webp",
+        "dist/phenomena/assets/total-preview.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/GRC-2024-C-02639",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/Jordan Salkin",
+      "attribution": "NASA/Jordan Salkin",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "annular",
+      "title": "วงแหวน · 20 พ.ค. 2012",
+      "files": [
+        "dist/phenomena/assets/annular.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2023/what-to-expect/",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/Bill Dunford",
+      "attribution": "NASA/Bill Dunford",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "partial",
+      "title": "บางส่วน · New Orleans · 8 เม.ย. 2024",
+      "files": [
+        "dist/phenomena/assets/partial.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/MAF_20240408_NOLAeclipse02",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/Michael DeMocker",
+      "attribution": "NASA/Michael DeMocker",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "beads",
+      "title": "ลูกปัดเบลี · Madras, Oregon · 21 ส.ค. 2017",
+      "files": [
+        "dist/phenomena/assets/beads.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/NHQ201708210101",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/Aubrey Gemignani",
+      "attribution": "NASA/Aubrey Gemignani",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "hybrid",
+      "title": "เงาคราสผสมจากดาวเทียม Terra · แอฟริกาตะวันตก · 3 พ.ย. 2013, 11:45 UTC",
+      "files": [
+        "dist/phenomena/assets/hybrid.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001356",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/GSFC/Jeff Schmaltz/MODIS Land Rapid Response Team",
+      "attribution": "NASA/GSFC/Jeff Schmaltz/MODIS Land Rapid Response Team",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "diamond",
+      "title": "วงแหวนเพชร · Madras, Oregon · 21 ส.ค. 2017",
+      "files": [
+        "dist/phenomena/assets/diamond.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/NHQ201708210102",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/Aubrey Gemignani",
+      "attribution": "NASA/Aubrey Gemignani",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "lunar_total",
+      "title": "จันทรุปราคาเต็มดวง · Kennedy Space Center, Florida · 8 พ.ย. 2022",
+      "files": [
+        "dist/phenomena/assets/lunar_total.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/NHQ202211080005",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/Joel Kowsky",
+      "attribution": "NASA/Joel Kowsky",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "seasons",
+      "title": "โลกในวันอายันเดือนธันวาคม · GOES-13 และแผนที่ MODIS · 22 ธ.ค. 2011",
+      "files": [
+        "dist/phenomena/assets/seasons.webp",
+        "dist/phenomena/assets/seasons-preview.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001807",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NOAA/NASA GOES Project",
+      "attribution": "NOAA/NASA GOES Project",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "earthshine",
+      "title": "แสงโลกบนดวงจันทร์ · ปรับช่วงความเข้มเพื่อแสดงด้านมืด · ISS · 26 ก.ค. 2024",
+      "files": [
+        "dist/phenomena/assets/earthshine.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/jsc2024e050831",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/Matthew Dominick",
+      "attribution": "NASA/Matthew Dominick",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "moon_crescent",
+      "title": "จันทร์เสี้ยวและดาวศุกร์ ถ่ายจากสถานีอวกาศนานาชาติ · 28 เม.ย. 2003",
+      "files": [
+        "dist/phenomena/assets/moon_crescent.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/iss006e48523",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/Expedition Six",
+      "attribution": "NASA/Expedition Six",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "full_moon",
+      "title": "จันทร์เพ็ญใกล้โลกขณะขึ้น · Washington, DC · 3 ธ.ค. 2017",
+      "files": [
+        "dist/phenomena/assets/full_moon.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/NHQ201712030002",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/Bill Ingalls",
+      "attribution": "NASA/Bill Ingalls",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "aurora",
+      "title": "แสงเหนือจากสถานีอวกาศนานาชาติ เหนือรัฐแมนิโทบา · 30 ต.ค. 2024",
+      "files": [
+        "dist/phenomena/assets/aurora.webp",
+        "dist/phenomena/assets/aurora-preview.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/iss072e159172",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/ISS",
+      "attribution": "NASA/ISS",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "twilight",
+      "title": "แสงสนธยาตามขอบโลกจากสถานีอวกาศนานาชาติ · ชายฝั่งแคลิฟอร์เนีย · 20 เม.ย. 2025",
+      "files": [
+        "dist/phenomena/assets/twilight.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/iss073e0035649",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/ISS",
+      "attribution": "NASA/ISS",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "meteors",
+      "title": "ดาวตกเพอร์เซอิดส์ · เปิดหน้ากล้อง 30 วินาที · Spruce Knob, West Virginia · 10 ส.ค. 2021",
+      "files": [
+        "dist/phenomena/assets/meteors.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/NHQ202108100009",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/Bill Ingalls",
+      "attribution": "NASA/Bill Ingalls",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "conjunction",
+      "title": "ดาวพฤหัสบดีและดาวเสาร์ขณะเข้าใกล้กันประมาณ 0.1° · Washington, DC · 21 ธ.ค. 2020",
+      "files": [
+        "dist/phenomena/assets/conjunction.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/NHQ202012210003",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/Aubrey Gemignani",
+      "attribution": "NASA/Aubrey Gemignani",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "opposition",
+      "title": "ดาวอังคารโดย Hubble · ถ่ายก่อนตำแหน่งตรงข้าม 10 วัน · 12 พ.ค. 2016",
+      "files": [
+        "dist/phenomena/assets/opposition.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://esahubble.org/images/heic1609a/",
+      "terms": "https://esahubble.org/copyright/",
+      "license": "CC BY 4.0",
+      "creator": "NASA, ESA, Hubble Heritage Team (STScI/AURA), J. Bell, M. Wolff",
+      "attribution": "NASA, ESA, Hubble Heritage Team (STScI/AURA), J. Bell, M. Wolff",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "lunar_occultation",
+      "title": "ดาวศุกร์ลับหลังขอบดวงจันทร์ · Washington, DC · 17 มิ.ย. 2026",
+      "files": [
+        "dist/phenomena/assets/lunar_occultation.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/NHQ202606170001",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/Joel Kowsky",
+      "attribution": "NASA/Joel Kowsky",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "mercury_transit",
+      "title": "จุดมืดของดาวพุธใกล้ออกจากหน้าจานดวงอาทิตย์ · Arlington, Virginia · 11 พ.ย. 2019",
+      "files": [
+        "dist/phenomena/assets/mercury_transit.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/NHQ201911110005",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/Bill Ingalls",
+      "attribution": "NASA/Bill Ingalls",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "venus_transit",
+      "title": "ดาวศุกร์ผ่านหน้าดวงอาทิตย์ · 5 มิ.ย. 2012",
+      "files": [
+        "dist/phenomena/assets/venus_transit.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://images.nasa.gov/details/201206050001HQ",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA/Bill Ingalls",
+      "attribution": "NASA/Bill Ingalls",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "halo_moon",
+      "title": "วงทรงกลด 22° รอบดวงจันทร์ · มิดแลนด์ส สหราชอาณาจักร · 2 ธ.ค. 2014",
+      "files": [
+        "dist/phenomena/assets/halo_moon.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://commons.wikimedia.org/wiki/File:22_Degree_Halo_around_the_Moon.jpg",
+      "terms": "https://creativecommons.org/licenses/by/3.0",
+      "license": "CC BY 3.0",
+      "creator": "Stub Mandrel",
+      "attribution": "Stub Mandrel",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "halo_sun",
+      "title": "ภาพจำลองวงทรงกลด 22° รอบดวงอาทิตย์",
+      "files": [
+        "dist/phenomena/assets/halo-diagram.webp"
+      ],
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project diagram",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
+      "checkedOn": "2026-12-12",
+      "modifications": "Rendered illustration",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Original replacement diagram; no pixels from retired photograph.",
+      "retiredFiles": [
+        "dist/phenomena/assets/halo_sun.webp"
+      ]
+    },
+    {
+      "id": "zenith",
+      "title": "เงาสั้นในวันดวงอาทิตย์ใกล้จุดเหนือศีรษะ · เปอร์โตริโก · 12 พ.ค. 2025",
+      "files": [
+        "dist/phenomena/assets/zenith.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://commons.wikimedia.org/wiki/File:May_Lahaina_Noon_(2025).jpg",
+      "terms": "https://creativecommons.org/licenses/by/4.0",
+      "license": "CC BY 4.0",
+      "creator": "Ligocsicnarf89",
+      "attribution": "Ligocsicnarf89",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "kaaba",
+      "title": "กะอ์บะฮ์ที่มักกะฮ์ · ภาพสถานที่ · 9 ม.ค. 2012",
+      "files": [
+        "dist/phenomena/assets/kaaba.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://commons.wikimedia.org/wiki/File:Khana_Kaba,_Makkah_Mukarma_-_panoramio_(4).jpg",
+      "terms": "https://creativecommons.org/licenses/by/3.0",
+      "license": "CC BY 3.0",
+      "creator": "Najamuddin Shahwani",
+      "attribution": "Najamuddin Shahwani",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "tide_in",
+      "title": "น้ำขึ้น · Alma, Bay of Fundy · 8 ก.ค. 2003 เวลา 15:34 ตามกล้อง",
+      "files": [
+        "dist/phenomena/assets/tide_in.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://commons.wikimedia.org/wiki/File:Bay_of_Fundy_-_Tide_In.jpg",
+      "terms": "https://creativecommons.org/licenses/by/2.0",
+      "license": "CC BY 2.0",
+      "creator": "Dylan Kereluk",
+      "attribution": "Dylan Kereluk",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "tide_out",
+      "title": "น้ำลง ณ จุดเดียวกัน · Alma, Bay of Fundy · 8 ก.ค. 2003 เวลา 09:40 ตามกล้อง",
+      "files": [
+        "dist/phenomena/assets/tide_out.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://commons.wikimedia.org/wiki/File:Bay_of_Fundy_-_Tide_Out.jpg",
+      "terms": "https://creativecommons.org/licenses/by/2.0",
+      "license": "CC BY 2.0",
+      "creator": "Dylan Kereluk",
+      "attribution": "Dylan Kereluk",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "lunar_partial",
+      "title": "จันทรุปราคาบางส่วน · เตหะราน · 17 ก.ค. 2019",
+      "files": [
+        "dist/phenomena/assets/lunar_partial.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://commons.wikimedia.org/wiki/File:Partial_Lunar_Eclipse_of_17_July_2019_in_Tehran_(01).jpg",
+      "terms": "https://creativecommons.org/licenses/by/4.0",
+      "license": "CC BY 4.0",
+      "creator": "Mehdi Marizad",
+      "attribution": "Mehdi Marizad",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "lunar_penumbral",
+      "title": "ภาพจำลองความสว่างที่ค่อย ๆ ลดลงบนดวงจันทร์เมื่อเข้าเงามัว",
+      "files": [
+        "dist/phenomena/assets/penumbra-diagram.webp"
+      ],
+      "status": "REPLACED",
+      "source": "https://svs.gsfc.nasa.gov/4720/",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "Project diagram with credited NASA lunar map",
+      "creator": "Al-Falak · พื้นผิว NASA SVS/LRO",
+      "attribution": "Al-Falak · พื้นผิว NASA SVS/LRO",
+      "checkedOn": "2026-12-12",
+      "modifications": "Rendered illustration",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Original replacement diagram; no pixels from retired photograph.",
+      "retiredFiles": [
+        "dist/phenomena/assets/lunar_penumbral.webp"
+      ]
+    },
+    {
+      "id": "analemma",
+      "title": "ภาพซ้อนตำแหน่งดวงอาทิตย์จริงตลอดปี · Bell Laboratories, Murray Hill · ค.ศ. 1998–1999",
+      "files": [
+        "dist/phenomena/assets/analemma.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://commons.wikimedia.org/wiki/File:Analemma_fishburn.tif",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "license": "CC BY-SA 3.0",
+      "creator": "Jfishburn",
+      "attribution": "Jfishburn",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "moon_comparison",
+      "title": "แผนภาพ NASA/JPL-Caltech เปรียบเทียบขนาดปรากฏของจันทร์เพ็ญใกล้และไกลโลก",
+      "files": [
+        "dist/phenomena/assets/moon_comparison.webp"
+      ],
+      "status": "VERIFIED_PUBLIC_DOMAIN",
+      "source": "https://commons.wikimedia.org/wiki/File:NASA_Supermoon_comparison.jpg",
+      "terms": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "license": "Public domain",
+      "creator": "NASA/JPL-Caltech",
+      "attribution": "NASA/JPL-Caltech",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "venus_telescope",
+      "title": "ดาวศุกร์ยามเช้าคู่จันทร์เสี้ยว เหนือหอดูดาวพารานัล · ESO เผยแพร่ 23 ม.ค. 2017",
+      "files": [
+        "dist/phenomena/assets/venus_telescope.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://www.eso.org/public/images/potw1704a/",
+      "terms": "https://creativecommons.org/licenses/by/4.0",
+      "license": "CC BY 4.0",
+      "creator": "R. Wesson/ESO",
+      "attribution": "R. Wesson/ESO",
+      "checkedOn": "2026-12-12",
+      "modifications": "WebP / resized versions",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Source record and linked terms"
+    },
+    {
+      "id": "venus_crescent_scope",
+      "title": "ภาพจำลองดาวศุกร์ในระยะเสี้ยว แสดงด้านที่รับแสงจากดวงอาทิตย์",
+      "files": [
+        "dist/phenomena/assets/venus-phase-diagram.webp"
+      ],
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project diagram",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
+      "checkedOn": "2026-12-12",
+      "modifications": "Rendered illustration",
+      "usedIn": "Phenomena reader, covers and exhibits",
+      "evidence": "Original replacement diagram; no pixels from retired photograph.",
+      "retiredFiles": [
+        "dist/phenomena/assets/venus-crescent-telescope.webp"
+      ]
+    },
+    {
+      "id": "book-battani",
+      "title": "ภาพจากหนังสืออัลฟาลัก battani",
+      "files": [
+        "dist/portraits/battani.webp"
+      ],
+      "status": "OWNER_CONFIRMED_PERMISSION",
+      "source": "index.html#source-falak",
+      "terms": null,
+      "license": "Permission confirmed by site owner",
+      "creator": "นิแวเต๊ะ หะยีวามิง (book author)",
+      "attribution": "นิแวเต๊ะ หะยีวามิง (book author)",
+      "checkedOn": "2026-12-12",
+      "usedIn": "Biography",
+      "modifications": "Scan exported as WebP",
+      "evidence": "คำยืนยันจากเจ้าของเว็บไซต์ในข้อ 2 ของข้อกำหนด"
+    },
+    {
+      "id": "book-biruni",
+      "title": "ภาพจากหนังสืออัลฟาลัก biruni",
+      "files": [
+        "dist/portraits/biruni.webp"
+      ],
+      "status": "OWNER_CONFIRMED_PERMISSION",
+      "source": "index.html#source-falak",
+      "terms": null,
+      "license": "Permission confirmed by site owner",
+      "creator": "นิแวเต๊ะ หะยีวามิง (book author)",
+      "attribution": "นิแวเต๊ะ หะยีวามิง (book author)",
+      "checkedOn": "2026-12-12",
+      "usedIn": "Biography",
+      "modifications": "Scan exported as WebP",
+      "evidence": "Site owner expressly confirms permission for this stamp reproduced from the credited Al-Falak book figure (12 Dec 2026)."
+    },
+    {
+      "id": "book-buzjani",
+      "title": "ภาพจากหนังสืออัลฟาลัก buzjani",
+      "files": [
+        "dist/portraits/buzjani.webp"
+      ],
+      "status": "OWNER_CONFIRMED_PERMISSION",
+      "source": "index.html#source-falak",
+      "terms": null,
+      "license": "Permission confirmed by site owner",
+      "creator": "นิแวเต๊ะ หะยีวามิง (book author)",
+      "attribution": "นิแวเต๊ะ หะยีวามิง (book author)",
+      "checkedOn": "2026-12-12",
+      "usedIn": "Biography",
+      "modifications": "Scan exported as WebP",
+      "evidence": "คำยืนยันจากเจ้าของเว็บไซต์ในข้อ 2 ของข้อกำหนด"
+    },
+    {
+      "id": "book-farghani",
+      "title": "ภาพจากหนังสืออัลฟาลัก farghani",
+      "files": [
+        "dist/portraits/farghani.webp"
+      ],
+      "status": "OWNER_CONFIRMED_PERMISSION",
+      "source": "index.html#source-falak",
+      "terms": null,
+      "license": "Permission confirmed by site owner",
+      "creator": "นิแวเต๊ะ หะยีวามิง (book author)",
+      "attribution": "นิแวเต๊ะ หะยีวามิง (book author)",
+      "checkedOn": "2026-12-12",
+      "usedIn": "Biography",
+      "modifications": "Scan exported as WebP",
+      "evidence": "คำยืนยันจากเจ้าของเว็บไซต์ในข้อ 2 ของข้อกำหนด"
+    },
+    {
+      "id": "book-khwarizmi",
+      "title": "ภาพจากหนังสืออัลฟาลัก khwarizmi",
+      "files": [
+        "dist/portraits/khwarizmi.webp"
+      ],
+      "status": "OWNER_CONFIRMED_PERMISSION",
+      "source": "index.html#source-falak",
+      "terms": null,
+      "license": "Permission confirmed by site owner",
+      "creator": "นิแวเต๊ะ หะยีวามิง (book author)",
+      "attribution": "นิแวเต๊ะ หะยีวามิง (book author)",
+      "checkedOn": "2026-12-12",
+      "usedIn": "Biography",
+      "modifications": "Scan exported as WebP",
+      "evidence": "Site owner expressly confirms permission for this stamp reproduced from the credited Al-Falak book figure (12 Dec 2026)."
+    },
+    {
+      "id": "book-tusi",
+      "title": "ภาพจากหนังสืออัลฟาลัก tusi",
+      "files": [
+        "dist/portraits/tusi.webp"
+      ],
+      "status": "OWNER_CONFIRMED_PERMISSION",
+      "source": "index.html#source-falak",
+      "terms": null,
+      "license": "Permission confirmed by site owner",
+      "creator": "นิแวเต๊ะ หะยีวามิง (book author)",
+      "attribution": "นิแวเต๊ะ หะยีวามิง (book author)",
+      "checkedOn": "2026-12-12",
+      "usedIn": "Biography",
+      "modifications": "Scan exported as WebP",
+      "evidence": "Site owner expressly confirms permission for this stamp reproduced from the credited Al-Falak book figure (12 Dec 2026)."
+    },
+    {
+      "id": "book-ulughbeg",
+      "title": "ภาพจากหนังสืออัลฟาลัก ulughbeg",
+      "files": [
+        "dist/portraits/ulughbeg.webp"
+      ],
+      "status": "OWNER_CONFIRMED_PERMISSION",
+      "source": "index.html#source-falak",
+      "terms": null,
+      "license": "Permission confirmed by site owner",
+      "creator": "นิแวเต๊ะ หะยีวามิง (book author)",
+      "attribution": "นิแวเต๊ะ หะยีวามิง (book author)",
+      "checkedOn": "2026-12-12",
+      "usedIn": "Biography",
+      "modifications": "Scan exported as WebP",
+      "evidence": "Site owner expressly confirms permission for this stamp reproduced from the credited Al-Falak book figure (12 Dec 2026)."
+    },
+    {
+      "id": "zarqali",
+      "title": "ตัวอย่างเครื่องมือแอสโทรเลบ",
+      "files": [
+        "dist/learn-astrolabe.webp"
+      ],
+      "status": "REPLACED",
+      "source": "https://www.metmuseum.org/art/collection/search/444408",
+      "terms": "https://www.metmuseum.org/hubs/open-access",
+      "license": "CC0 / Public Domain",
+      "creator": "The Metropolitan Museum of Art",
+      "attribution": "The Metropolitan Museum of Art",
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/portraits/zarqali.webp"
+      ]
+    },
+    {
+      "id": "shatir",
+      "title": "แผนภาพดวงจันทร์ของอิบนุ อัช-ชาฏิร",
+      "files": [
+        "dist/portraits/shatir.webp"
+      ],
+      "status": "VERIFIED_PUBLIC_DOMAIN",
+      "source": "https://commons.wikimedia.org/wiki/File:Ibn-al-shatir2.gif",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "license": "Public domain mark",
+      "creator": "Wikimedia Commons record",
+      "attribution": "Wikimedia Commons record",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "crab",
+      "title": "crab",
+      "files": [
+        "dist/cosmology-crab.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://esahubble.org/images/heic0515a/",
+      "terms": "https://esahubble.org/copyright/",
+      "license": "CC BY 4.0",
+      "creator": "NASA, ESA, Allison Loll / Jeff Hester (ASU), acknowledgement: Davide De Martin",
+      "attribution": "NASA, ESA, Allison Loll / Jeff Hester (ASU), acknowledgement: Davide De Martin",
+      "checkedOn": "2026-12-12",
+      "modifications": "Converted to WebP, displayed cropped where indicated"
+    },
+    {
+      "id": "mystic",
+      "title": "mystic",
+      "files": [
+        "dist/hubble-mystic-mountain.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://esahubble.org/images/heic1007a/",
+      "terms": "https://esahubble.org/copyright/",
+      "license": "CC BY 4.0",
+      "creator": "NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI)",
+      "attribution": "NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI)",
+      "checkedOn": "2026-12-12",
+      "modifications": "Converted to WebP, displayed cropped where indicated"
+    },
+    {
+      "id": "orion",
+      "title": "orion",
+      "files": [
+        "dist/library-orion.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://www.esahubble.org/images/heic0601a/",
+      "terms": "https://esahubble.org/copyright/",
+      "license": "CC BY 4.0",
+      "creator": "NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team",
+      "attribution": "NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team",
+      "checkedOn": "2026-12-12",
+      "modifications": "Converted to WebP, displayed cropped where indicated"
+    },
+    {
+      "id": "webb",
+      "title": "webb",
+      "files": [
+        "dist/webb-deep-field.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://esawebb.org/images/weic2212a/",
+      "terms": "https://esawebb.org/copyright/",
+      "license": "CC BY 4.0",
+      "creator": "NASA, ESA, CSA, STScI",
+      "attribution": "NASA, ESA, CSA, STScI",
+      "checkedOn": "2026-12-12",
+      "modifications": "Converted to WebP, displayed cropped where indicated"
+    },
+    {
+      "id": "planck",
+      "title": "Planck CMB",
+      "files": [
+        "dist/cosmology-planck.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://www.esa.int/media/planck-cmb-en-374995",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+      "license": "CC BY-SA 3.0 IGO",
+      "creator": "ESA and Planck Collaboration",
+      "attribution": "ESA and Planck Collaboration",
+      "checkedOn": "2026-12-12",
+      "modifications": "Resized WebP under the same license"
+    },
+    {
+      "id": "astrolabe",
+      "title": "Astrolabe of Umar ibn Yusuf",
+      "files": [
+        "dist/learn-astrolabe.webp"
+      ],
+      "status": "VERIFIED_PUBLIC_DOMAIN",
+      "source": "https://www.metmuseum.org/art/collection/search/444408",
+      "terms": "https://www.metmuseum.org/hubs/open-access",
+      "license": "CC0 / Public Domain",
+      "creator": "The Metropolitan Museum of Art",
+      "attribution": "The Metropolitan Museum of Art",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "moon-photo",
+      "title": "FullMoon2010",
+      "files": [
+        "dist/lunar-surface.webp",
+        "dist/lunar-surface-small.webp"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "license": "CC BY-SA 3.0",
+      "creator": "Gregory H. Revera",
+      "attribution": "Gregory H. Revera",
+      "checkedOn": "2026-12-12",
+      "modifications": "Cropped and resized WebP under the same license"
+    },
+    {
+      "id": "lroc",
+      "title": "CGI Moon Kit LROC and LOLA",
+      "files": [
+        "dist/moon-lola.jpg",
+        "dist/moon-lroc.webp",
+        "dist/moon-lroc-2k.webp"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://svs.gsfc.nasa.gov/4720/",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA media guidelines",
+      "creator": "NASA SVS / LRO",
+      "attribution": "NASA SVS / LRO",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "scope-earth_daymap",
+      "title": "พื้นผิวจำลอง earth_daymap",
+      "files": [
+        "dist/phenomena/assets/surfaces/earth_daymap.webp"
+      ],
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
+      "checkedOn": "2026-12-12",
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
+    },
+    {
+      "id": "scope-jupiter",
+      "title": "พื้นผิวจำลอง jupiter",
+      "files": [
+        "dist/phenomena/assets/surfaces/jupiter.webp"
+      ],
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
+      "checkedOn": "2026-12-12",
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
+    },
+    {
+      "id": "scope-mars",
+      "title": "พื้นผิวจำลอง mars",
+      "files": [
+        "dist/phenomena/assets/surfaces/mars.webp"
+      ],
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
+      "checkedOn": "2026-12-12",
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
+    },
+    {
+      "id": "scope-mercury",
+      "title": "พื้นผิวจำลอง mercury",
+      "files": [
+        "dist/phenomena/assets/surfaces/mercury.webp"
+      ],
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
+      "checkedOn": "2026-12-12",
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
+    },
+    {
+      "id": "scope-neptune",
+      "title": "พื้นผิวจำลอง neptune",
+      "files": [
+        "dist/phenomena/assets/surfaces/neptune.webp"
+      ],
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
+      "checkedOn": "2026-12-12",
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
+    },
+    {
+      "id": "scope-saturn",
+      "title": "พื้นผิวจำลอง saturn",
+      "files": [
+        "dist/phenomena/assets/surfaces/saturn.webp"
+      ],
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
+      "checkedOn": "2026-12-12",
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
+    },
+    {
+      "id": "scope-saturn_ring_alpha",
+      "title": "พื้นผิวจำลอง saturn_ring_alpha",
+      "files": [
+        "dist/phenomena/assets/surfaces/saturn_ring_alpha.webp"
+      ],
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
+      "checkedOn": "2026-12-12",
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
+    },
+    {
+      "id": "scope-sun",
+      "title": "พื้นผิวจำลอง sun",
+      "files": [
+        "dist/phenomena/assets/surfaces/sun.webp"
+      ],
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
+      "checkedOn": "2026-12-12",
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
+    },
+    {
+      "id": "scope-uranus",
+      "title": "พื้นผิวจำลอง uranus",
+      "files": [
+        "dist/phenomena/assets/surfaces/uranus.webp"
+      ],
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
+      "checkedOn": "2026-12-12",
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
+    },
+    {
+      "id": "scope-venus-clouds",
+      "title": "พื้นผิวจำลอง venus-clouds",
+      "files": [
+        "dist/phenomena/assets/surfaces/venus-clouds.webp"
+      ],
+      "status": "REPLACED",
+      "source": "https://github.com/rusdanabdullah-commits/Islamic-Astronomy",
+      "terms": null,
+      "license": "Original project illustration",
+      "creator": "Al-Falak",
+      "attribution": "Al-Falak",
+      "checkedOn": "2026-12-12",
+      "modifications": "Generated mathematically",
+      "evidence": "No third-party texture pixels used. Earth coastlines use the existing public-domain Natural Earth geometry."
+    },
+    {
+      "id": "atlas",
+      "title": "ตำแหน่งและเส้นเชื่อมดาว",
+      "files": [
+        "dist/constellation-atlas.json",
+        "dist/sky-star-field.json",
+        "dist/experience.js"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://github.com/astronexus/HYG-Database/tree/c7f7f883fe678cc7680169a50ccd7dcc49b060ce/hyg/CURRENT",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license": "CC BY-SA 4.0 for the derived catalogs",
+      "creator": "Astronexus / Stellarium team",
+      "attribution": "HYG v4.0, Astronexus; modern constellation lines, Stellarium team",
+      "checkedOn": "2026-12-12",
+      "evidence": "HYG CURRENT/LICENSE and Stellarium modern/description.md license the numerical catalogs and stick lines under CC BY-SA 4.0. Both upstream revisions and adaptation notice in the distributed license.",
+      "modifications": "Selected naked-eye star field, projected coordinates, resolved HIP identifiers and compacted line segments."
+    },
+    {
+      "id": "natural-earth",
+      "title": "ขอบเขตแผนที่ฮิลาล",
+      "files": [
+        "dist/hilal-world.json"
+      ],
+      "status": "VERIFIED_PUBLIC_DOMAIN",
+      "source": "https://www.naturalearthdata.com/",
+      "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license": "Public domain",
+      "creator": "Natural Earth",
+      "attribution": "Natural Earth",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "hdx",
+      "title": "Thailand administrative reference points",
+      "files": [
+        "dist/thai-district-points.js"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://data.humdata.org/dataset/cod-ab-tha",
+      "terms": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "license": "CC BY 3.0 IGO",
+      "creator": "OCHA / HDX",
+      "attribution": "OCHA / HDX",
+      "checkedOn": "2026-12-12",
+      "modifications": "Selected ADM2 points converted to JavaScript"
+    },
+    {
+      "id": "tanzil",
+      "title": "Tanzil Uthmani v1.1",
+      "files": [
+        "dist/quran-verses.js"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://tanzil.net/download/",
+      "terms": "https://tanzil.net/docs/text_license",
+      "license": "CC BY 3.0 with verbatim-use conditions",
+      "creator": "Tanzil Project",
+      "attribution": "Tanzil Project",
+      "checkedOn": "2026-12-12",
+      "modifications": "397 selected verse strings preserved verbatim; copyright notice reproduced"
+    },
+    {
+      "id": "rowwad",
+      "title": "Thai translation v1.0.1",
+      "files": [
+        "dist/quran-verses.js"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://quranenc.com/th/browse/thai_rwwad",
+      "terms": "https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub#-republishing-conditions",
+      "license": "QuranEnc verbatim republication terms",
+      "creator": "Rowwad Translation Center",
+      "attribution": "Rowwad Translation Center",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "mukhtasar",
+      "title": "Thai Al Mukhtasar v1.0.4",
+      "files": [
+        "dist/quran-reader.js"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://quranenc.com/th/browse/thai_mokhtasar",
+      "terms": "https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub#-republishing-conditions",
+      "license": "QuranEnc verbatim republication terms",
+      "creator": "Tafsir Center for Quranic Studies / QuranEnc",
+      "attribution": "Tafsir Center for Quranic Studies / QuranEnc",
+      "checkedOn": "2026-12-12",
+      "delivery": "Loaded when requested"
+    },
+    {
+      "id": "ibn-kathir",
+      "title": "Arabic Ibn Kathir digital edition",
+      "files": [],
+      "status": "REPLACED",
+      "source": "https://quran.com/21:30/tafsirs/ar-tafsir-ibn-kathir",
+      "terms": null,
+      "license": null,
+      "creator": "Quran.com",
+      "attribution": "Quran.com",
+      "checkedOn": "2026-12-12",
+      "delivery": "Source link only in new build, former direct on-page rendering removed"
+    },
+    {
+      "id": "hadith-4549",
+      "title": "Bukhari 1900",
+      "files": [
+        "dist/sky-hadith-arabic.js",
+        "dist/sky-hadith-thai.js"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://hadeethenc.com/ar/browse/hadith/4549",
+      "terms": "https://hadeethenc.com/en/home",
+      "license": "HadeethEnc terms for verbatim redistribution",
+      "creator": "HadeethEnc",
+      "attribution": "HadeethEnc",
+      "checkedOn": "2026-12-12",
+      "evidence": "Official terms require reporting notes on the translation, preserving version and attribution, updating translations and appropriate placement. No advance publication notice required. https://hadeethenc.com/en/home"
+    },
+    {
+      "id": "hadith-5989",
+      "title": "Abu Dawud 3905",
+      "files": [
+        "dist/sky-hadith-arabic.js",
+        "dist/sky-hadith-thai.js"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://hadeethenc.com/ar/browse/hadith/5989",
+      "terms": "https://hadeethenc.com/en/home",
+      "license": "HadeethEnc terms for verbatim redistribution",
+      "creator": "HadeethEnc",
+      "attribution": "HadeethEnc",
+      "checkedOn": "2026-12-12",
+      "evidence": "Official terms require reporting notes on the translation, preserving version and attribution, updating translations and appropriate placement. No advance publication notice required. https://hadeethenc.com/en/home"
+    },
+    {
+      "id": "hadith-65010",
+      "title": "Muslim 71",
+      "files": [
+        "dist/sky-hadith-arabic.js",
+        "dist/sky-hadith-thai.js"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://hadeethenc.com/ar/browse/hadith/65010",
+      "terms": "https://hadeethenc.com/en/home",
+      "license": "HadeethEnc terms for verbatim redistribution",
+      "creator": "HadeethEnc",
+      "attribution": "HadeethEnc",
+      "checkedOn": "2026-12-12",
+      "evidence": "Official terms require reporting notes on the translation, preserving version and attribution, updating translations and appropriate placement. No advance publication notice required. https://hadeethenc.com/en/home"
+    },
+    {
+      "id": "hadith-10998",
+      "title": "Musnad Ahmad (Arabic)",
+      "files": [
+        "dist/sky-hadith-arabic.js"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://hadeethenc.com/ar/browse/hadith/10998",
+      "terms": "https://hadeethenc.com/en/home",
+      "license": "HadeethEnc terms for verbatim redistribution",
+      "creator": "HadeethEnc",
+      "attribution": "HadeethEnc",
+      "checkedOn": "2026-12-12",
+      "evidence": "Official terms require reporting notes on the translation, preserving version and attribution, updating translations and appropriate placement. No advance publication notice required. https://hadeethenc.com/en/home"
+    },
+    {
+      "id": "hadith-kurayb",
+      "title": "Muslim 1087 Thai",
+      "files": [
+        "dist/sky-hadith-thai.js"
+      ],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://d1.islamhouse.com/data/th/ih_books/single/th_lismail_eid_adha_tam_wan_arafah.pdf#page=30",
+      "terms": "https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub#-republishing-conditions",
+      "license": "IslamHouse republication terms",
+      "creator": "อิสมาอีล ลุตฟี จะปะกียา; ผู้แปล อุษมาน อิดรีส และซุฟอัม อุษมาน",
+      "attribution": "อิสมาอีล ลุตฟี จะปะกียา; ผู้แปล อุษมาน อิดรีส และซุฟอัม อุษมาน",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "astronomy-engine",
+      "title": "Astronomy Engine",
+      "files": [
+        "dist/astronomy.browser.min.js"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://github.com/cosinekitty/astronomy",
+      "terms": "https://github.com/cosinekitty/astronomy/blob/master/LICENSE",
+      "license": "MIT",
+      "creator": "Don Cross",
+      "attribution": "Don Cross",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "three",
+      "title": "Three.js",
+      "files": [
+        "dist/vendor/three.module.min.js",
+        "dist/vendor/three-LICENSE.txt"
+      ],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://threejs.org/",
+      "terms": "dist/vendor/three-LICENSE.txt",
+      "license": "MIT",
+      "creator": "three.js authors",
+      "attribution": "three.js authors",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "fonts",
+      "title": "Google Fonts delivery",
+      "files": [],
+      "status": "VERIFIED_OPEN_LICENSE",
+      "source": "https://fonts.googleapis.com/",
+      "terms": "https://developers.google.com/fonts/faq",
+      "license": "SIL OFL (font families)",
+      "creator": "Cormorant Garamond, IBM Plex Mono, Manrope and Noto authors",
+      "attribution": "Cormorant Garamond, IBM Plex Mono, Manrope and Noto authors",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "stellarium",
+      "title": "Stellarium Web",
+      "files": [],
+      "status": "VERIFIED_CUSTOM_LICENSE",
+      "source": "https://stellarium-web.org/",
+      "terms": null,
+      "license": "Original service link / embed, no bundled copy",
+      "creator": "Stellarium Web",
+      "attribution": "Stellarium Web",
+      "checkedOn": "2026-12-12",
+      "delivery": "Remote embed"
+    },
+    {
+      "id": "calendars",
+      "title": "ปฏิทินคำนวณและข้อมูลอ้างอิงรายปรากฏการณ์",
+      "files": [
+        "dist/phenomena/meteor-catalog.mjs",
+        "dist/hijri.js"
+      ],
+      "status": "REPLACED",
+      "source": "https://science.nasa.gov/solar-system/meteors-meteorites/",
+      "terms": null,
+      "license": "Original computation from individual astronomical facts",
+      "creator": "Al-Falak",
+      "attribution": "NASA Science (individual shower articles); Al-Falak; cited Thai month announcement",
+      "checkedOn": "2026-12-12",
+      "evidence": "No copied IMO annual tables or IslamicCal dates. Estimate annual solar-longitude recurrence using individual NASA peak-night observations. Thai calendar uses one separately cited announcement date."
+    },
+    {
+      "id": "old-narit",
+      "title": "ภาพจันทร์เสี้ยวเดิม",
+      "files": [],
+      "status": "REPLACED",
+      "source": "https://www.cm108.com/w/?p=14588",
+      "terms": null,
+      "license": null,
+      "creator": "NARIT",
+      "attribution": "NARIT",
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/narit-waxing-crescent.webp"
+      ],
+      "replacement": "moon_crescent"
+    },
+    {
+      "id": "dss-m1",
+      "title": "ภาพ DSS2 m1",
+      "files": [],
+      "status": "REPLACED",
+      "source": "https://aladin.cds.unistra.fr/hips/",
+      "terms": "https://archive.eso.org/dss/dss-copyrights.html",
+      "license": null,
+      "creator": "DSS2 source plate rights vary",
+      "attribution": "DSS2 source plate rights vary",
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/sky-survey/m1.webp"
+      ],
+      "replacement": "crab (article only)"
+    },
+    {
+      "id": "dss-m16",
+      "title": "ภาพ DSS2 m16",
+      "files": [],
+      "status": "REMOVED",
+      "source": "https://aladin.cds.unistra.fr/hips/",
+      "terms": "https://archive.eso.org/dss/dss-copyrights.html",
+      "license": null,
+      "creator": "DSS2 source plate rights vary",
+      "attribution": "DSS2 source plate rights vary",
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/sky-survey/m16.webp"
+      ]
+    },
+    {
+      "id": "dss-m20",
+      "title": "ภาพ DSS2 m20",
+      "files": [],
+      "status": "REMOVED",
+      "source": "https://aladin.cds.unistra.fr/hips/",
+      "terms": "https://archive.eso.org/dss/dss-copyrights.html",
+      "license": null,
+      "creator": "DSS2 source plate rights vary",
+      "attribution": "DSS2 source plate rights vary",
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/sky-survey/m20.webp"
+      ]
+    },
+    {
+      "id": "dss-m42",
+      "title": "ภาพ DSS2 m42",
+      "files": [],
+      "status": "REMOVED",
+      "source": "https://aladin.cds.unistra.fr/hips/",
+      "terms": "https://archive.eso.org/dss/dss-copyrights.html",
+      "license": null,
+      "creator": "DSS2 source plate rights vary",
+      "attribution": "DSS2 source plate rights vary",
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/sky-survey/m42.webp"
+      ]
+    },
+    {
+      "id": "dss-m8",
+      "title": "ภาพ DSS2 m8",
+      "files": [],
+      "status": "REMOVED",
+      "source": "https://aladin.cds.unistra.fr/hips/",
+      "terms": "https://archive.eso.org/dss/dss-copyrights.html",
+      "license": null,
+      "creator": "DSS2 source plate rights vary",
+      "attribution": "DSS2 source plate rights vary",
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/sky-survey/m8.webp"
+      ]
+    },
+    {
+      "id": "dss-ngc1499",
+      "title": "ภาพ DSS2 ngc1499",
+      "files": [],
+      "status": "REMOVED",
+      "source": "https://aladin.cds.unistra.fr/hips/",
+      "terms": "https://archive.eso.org/dss/dss-copyrights.html",
+      "license": null,
+      "creator": "DSS2 source plate rights vary",
+      "attribution": "DSS2 source plate rights vary",
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/sky-survey/ngc1499.webp"
+      ]
+    },
+    {
+      "id": "dss-ngc2237",
+      "title": "ภาพ DSS2 ngc2237",
+      "files": [],
+      "status": "REMOVED",
+      "source": "https://aladin.cds.unistra.fr/hips/",
+      "terms": "https://archive.eso.org/dss/dss-copyrights.html",
+      "license": null,
+      "creator": "DSS2 source plate rights vary",
+      "attribution": "DSS2 source plate rights vary",
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/sky-survey/ngc2237.webp"
+      ]
+    },
+    {
+      "id": "dss-ngc3372",
+      "title": "ภาพ DSS2 ngc3372",
+      "files": [],
+      "status": "REMOVED",
+      "source": "https://aladin.cds.unistra.fr/hips/",
+      "terms": "https://archive.eso.org/dss/dss-copyrights.html",
+      "license": null,
+      "creator": "DSS2 source plate rights vary",
+      "attribution": "DSS2 source plate rights vary",
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/sky-survey/ngc3372.webp"
+      ]
+    },
+    {
+      "id": "dss-ngc7000",
+      "title": "ภาพ DSS2 ngc7000",
+      "files": [],
+      "status": "REMOVED",
+      "source": "https://aladin.cds.unistra.fr/hips/",
+      "terms": "https://archive.eso.org/dss/dss-copyrights.html",
+      "license": null,
+      "creator": "DSS2 source plate rights vary",
+      "attribution": "DSS2 source plate rights vary",
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/sky-survey/ngc7000.webp"
+      ]
+    },
+    {
+      "id": "dss-sh2-240",
+      "title": "ภาพ DSS2 sh2-240",
+      "files": [],
+      "status": "REMOVED",
+      "source": "https://aladin.cds.unistra.fr/hips/",
+      "terms": "https://archive.eso.org/dss/dss-copyrights.html",
+      "license": null,
+      "creator": "DSS2 source plate rights vary",
+      "attribution": "DSS2 source plate rights vary",
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/sky-survey/sh2-240.webp"
+      ]
+    },
+    {
+      "id": "old-crescent",
+      "title": "ภาพที่ไม่ได้เรียกใช้ crescent",
+      "files": [],
+      "status": "REMOVED",
+      "source": null,
+      "terms": null,
+      "license": null,
+      "creator": null,
+      "attribution": null,
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/crescent.webp"
+      ]
+    },
+    {
+      "id": "old-eclipse",
+      "title": "ภาพที่ไม่ได้เรียกใช้ eclipse",
+      "files": [],
+      "status": "REMOVED",
+      "source": null,
+      "terms": null,
+      "license": null,
+      "creator": null,
+      "attribution": null,
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/eclipse.webp"
+      ]
+    },
+    {
+      "id": "old-learn-moon",
+      "title": "ภาพที่ไม่ได้เรียกใช้ learn-moon",
+      "files": [],
+      "status": "REMOVED",
+      "source": null,
+      "terms": null,
+      "license": null,
+      "creator": null,
+      "attribution": null,
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/learn-moon.webp"
+      ]
+    },
+    {
+      "id": "old-quran",
+      "title": "Quran.com Thai 51 and previous Uthmani",
+      "files": [],
+      "status": "REPLACED",
+      "source": "https://api.quran.com/api/v4/resources/translations?language=th",
+      "terms": null,
+      "license": null,
+      "creator": "Quran.com / King Fahad Quran Complex",
+      "attribution": "Quran.com / King Fahad Quran Complex",
+      "checkedOn": "2026-12-12",
+      "replacement": "tanzil / rowwad"
+    },
+    {
+      "id": "old-hadith",
+      "title": "Previously reproduced Sunnah, GenFa, Masjid and PSU texts",
+      "files": [],
+      "status": "REPLACED",
+      "source": "https://sunnah.com/about",
+      "terms": null,
+      "license": null,
+      "creator": "Sunnah.com / GenFa / Masjid Thai / PSU",
+      "attribution": "Sunnah.com / GenFa / Masjid Thai / PSU",
+      "checkedOn": "2026-12-12",
+      "replacement": "Verified HadeethEnc entries or source links"
+    },
+    {
+      "id": "unused-earth",
+      "title": "Unused Earth image",
+      "files": [],
+      "status": "REMOVED",
+      "source": null,
+      "terms": null,
+      "license": null,
+      "creator": null,
+      "attribution": null,
+      "checkedOn": "2026-12-12",
+      "retiredFiles": [
+        "dist/phenomena/assets/earth.webp"
+      ]
+    }
+  ]
+}

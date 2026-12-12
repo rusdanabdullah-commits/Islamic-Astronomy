@@ -1,8 +1,9 @@
 const quranPageSize = 24;
+const quranSourceCredit = '<a href="https://tanzil.net/docs/text_license">Tanzil · อุษมานี v1.1 (CC BY 3.0)</a> · <a href="https://quranenc.com/th/browse/thai_rwwad">คำแปลไทยโดยศูนย์แปลเราว์วาด · QuranEnc v1.0.1</a>';
 const tafsirEditions = {
   mukhtasar: {
     name: 'อัลมุคตะศอร · ภาษาไทย',
-    credit: 'Tafsir Center for Quranic Studies · ฉบับภาษาไทยจาก QuranEnc',
+    credit: 'Tafsir Center for Quranic Studies · ฉบับภาษาไทยจาก QuranEnc (รุ่นที่ตรวจสอบ v1.0.4)',
     lang: 'th', dir: 'ltr',
     endpoint: ref => `https://quranenc.com/api/v1/translation/aya/thai_mokhtasar/${ref.replace(':', '/')}`
   },
@@ -10,7 +11,7 @@ const tafsirEditions = {
     name: 'อิบนุกะษีร · ภาษาอาหรับ',
     credit: 'تفسير القرآن العظيم لابن كثير · ฉบับภาษาอาหรับจาก Quran.com',
     lang: 'ar', dir: 'rtl',
-    endpoint: ref => `https://api.quran.com/api/v4/tafsirs/14/by_ayah/${ref}`
+    source: ref => `https://quran.com/${ref}/tafsirs/ar-tafsir-ibn-kathir`
   }
 };
 const tafsirRequests = new Map();
@@ -22,9 +23,8 @@ function quranText(value) {
 function renderQuranModal(container) {
   container.innerHTML = `
     <section class="reader-prose reader-intro">
-      <p class="reader-arabic" lang="ar" dir="rtl">السماء في القرآن الكريم</p>
       <p>คลังอายัตเกี่ยวกับฟากฟ้า ดวงดาว ดวงอาทิตย์ ดวงจันทร์ และปรากฏการณ์บนฟ้า คัดจากคำหลักภาษาอาหรับในคลังศัพท์และเพิ่มอายัตบริบทที่เกี่ยวข้อง บางอายัตใช้ภาพเปรียบหรือกล่าวถึงนิมิต ควรอ่านพร้อมบริบทของซูเราะฮ์</p>
-      <p class="reader-meta">คำแปลไทยจากศูนย์กษัตริย์ฟะฮัดตามที่เผยแพร่บน Quran.com เลือกอ่านอัลมุคตะศอรฉบับไทยจาก QuranEnc หรืออิบนุกะษีรภาษาอาหรับจาก Quran.com ใต้อายัต</p>
+      <p class="reader-meta">${quranSourceCredit} · อ่านอัลมุคตะศอรในเว็บหรือเปิดอิบนุกะษีรที่ต้นทาง</p>
     </section>
     <div class="reader-controls">
       <label for="verseTopic">เลือกหัวข้อ</label>
@@ -109,6 +109,7 @@ function renderQuranVerse([ref, tags, arabic, thai]) {
     <p class="reader-meta">${tags.map(index => QURAN_SKY_TOPICS[index]).join(' · ')}</p>
     <blockquote lang="ar" dir="rtl">${quranText(arabic)}</blockquote>
     <p>${quranText(thai)}</p>
+    <p class="reader-meta">${quranSourceCredit}</p>
     ${renderTafsirPanel(ref)}
   </article>`;
 }
@@ -152,20 +153,11 @@ function fetchTafsir(ref, key) {
         if (response.status === 404) return null;
         if (!response.ok) throw new Error('Tafsir unavailable');
         const data = await response.json();
-        if (key === 'mukhtasar') {
-          const {result} = data;
-          if (result == null) return null;
-          if (`${result.sura}:${result.aya}` !== ref) throw new Error('QuranEnc ayah mismatch');
-          return typeof result.translation === 'string' && result.translation.trim() ?
-            {text: result.translation, footnotes: result.footnotes} : null;
-        }
-        const {tafsir} = data;
-        if (tafsir == null) return null;
-        if (Number(tafsir.resource_id) !== 14 || !Object.hasOwn(tafsir.verses ?? {}, ref)) {
-          throw new Error('Quran.com tafsir mismatch');
-        }
-        return typeof tafsir.text === 'string' && tafsir.text.trim() ?
-          {html: tafsir.text, covered: Object.keys(tafsir.verses)} : null;
+        const {result} = data;
+        if (result == null) return null;
+        if (`${result.sura}:${result.aya}` !== ref) throw new Error('QuranEnc ayah mismatch');
+        return typeof result.translation === 'string' && result.translation.trim() ?
+          {text: result.translation, footnotes: result.footnotes} : null;
       }).catch(error => {
         tafsirRequests.delete(cacheKey);
         throw error;
@@ -175,24 +167,6 @@ function fetchTafsir(ref, key) {
   return tafsirRequests.get(cacheKey);
 }
 
-function originalTafsirMarkup(html) {
-  // Preserve source text and textual structure, without loading remote markup or attributes.
-  const template = document.createElement('template');
-  template.innerHTML = html;
-  const allowed = new Set(['P', 'DIV', 'SPAN', 'BR', 'H2', 'H3', 'H4', 'OL', 'UL', 'LI',
-    'EM', 'STRONG', 'B', 'I', 'SUP', 'SUB', 'BLOCKQUOTE']);
-  const fragment = document.createDocumentFragment();
-  function copy(node, parent) {
-    if (node.nodeType === Node.TEXT_NODE) parent.append(document.createTextNode(node.data));
-    if (node.nodeType !== Node.ELEMENT_NODE || /^(SCRIPT|STYLE|IFRAME|TEMPLATE)$/.test(node.tagName)) return;
-    const element = allowed.has(node.tagName) ? document.createElement(node.tagName) : parent;
-    if (element !== parent) parent.append(element);
-    for (const child of node.childNodes) copy(child, element);
-  }
-  for (const node of template.content.childNodes) copy(node, fragment);
-  return fragment;
-}
-
 async function showTafsirEdition(panel) {
   const key = panel.querySelector('.tafsir-edition').value;
   const section = panel.querySelector(`[data-tafsir-edition="${key}"]`);
@@ -200,6 +174,15 @@ async function showTafsirEdition(panel) {
   if (section.dataset.tafsirState) return;
 
   const status = section.querySelector('.tafsir-status');
+  const edition = tafsirEditions[key];
+  if (edition.source) {
+    const link = document.createElement('a');
+    link.href = edition.source(panel.dataset.tafsirRef);
+    link.textContent = 'อ่านตัฟซีรอิบนุกะษีรภาษาอาหรับที่ Quran.com';
+    status.replaceChildren(link);
+    section.dataset.tafsirState = 'ready';
+    return;
+  }
   section.dataset.tafsirState = 'loading';
   status.textContent = 'กำลังโหลดตัฟซีร…';
   try {
@@ -208,14 +191,11 @@ async function showTafsirEdition(panel) {
       status.textContent = 'ไม่พบข้อมูลตัฟซีรฉบับนี้สำหรับอายัตนี้';
     } else {
       const content = section.querySelector('.quran-tafsir-text');
-      if (source.html) content.replaceChildren(originalTafsirMarkup(source.html));
-      else content.textContent = source.text;
+      content.textContent = source.text;
       const footnotes = section.querySelector('.tafsir-footnotes');
       footnotes.textContent = source.footnotes ?? '';
       footnotes.hidden = !footnotes.textContent;
-      status.textContent = source.covered?.length > 1
-        ? `ต้นฉบับอธิบายรวมอายัต ${source.covered[0]} ถึง ${source.covered.at(-1)}`
-        : '';
+      status.textContent = '';
     }
     section.dataset.tafsirState = 'ready';
   } catch {

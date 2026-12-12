@@ -129,30 +129,33 @@ const skySurahNames = {
 
 function renderSkyQuranVerse(ref) {
   const surahName = skySurahNames[ref.split(':')[0]];
+  const [, , arabic, thai] = quranVerseByRef.get(ref);
   return `<section class="sky-quran-verse">
     <h4>ซูเราะฮ์${surahName} <bdi>${ref}</bdi></h4>
-    ${renderSkyArabicText('quran', skyHadithQuranArabic[ref], 'ตัวบทอัลกุรอาน · Quran.com')}
+    ${renderSkyArabicText('quran', arabic, '<a href="https://tanzil.net/docs/text_license">ตัวบทอัลกุรอาน · Tanzil</a>')}
     <h5>คำแปลความหมายภาษาไทย</h5>
-    <p lang="th">${escapeHtmlStr(skyQuranThai[ref])}</p>
-    <p class="reader-meta">คำแปลฉบับศูนย์กษัตริย์ฟะฮัด · Quran.com</p>
+    <p lang="th">${escapeHtmlStr(thai)}</p>
+    <p class="reader-meta">${quranSourceCredit}</p>
   </section>`;
 }
 
-function renderSkyHadithFull(entry) {
-  const [url, label] = entry.source;
+function renderSkyHadithTexts(url, label) {
   const translation = skyHadithThai[url];
+  const arabic = skyHadithArabic[url];
+  return `
+    <h4>คำแปลภาษาไทย</h4>
+    ${translation?.text ? `<blockquote class="sky-thai-text" lang="th">${escapeHtmlStr(translation.text)}</blockquote>` :
+      '<p class="reader-meta">ยังไม่ได้จัดแสดงคำแปลที่ยืนยันสิทธิ์และตรงกับรายงานนี้</p>'}
+    ${translation ? `<p class="reader-meta"><a href="${translation.url}">${translation.credit}</a>${translation.scope ? ' · ' + translation.scope : ''}</p>` : ''}
+    <h4>ตัวบทภาษาอาหรับ</h4>
+    ${arabic ? renderSkyArabicText('hadith', arabic.text, `<a href="${arabic.url}">${arabic.credit}</a>`) : ''}
+    <p class="reader-meta"><a href="${url}">ดูตัวบทที่แหล่งอ้างอิง · ${label}</a></p>`;
+}
+
+function renderSkyHadithFull(entry) {
   return `<details class="reader-disclosure reader-section" data-sky-full>
-    <summary><strong>อ่านหะดีษฉบับเต็ม</strong></summary>
-    <div class="reader-entry">
-      <h4>คำแปลภาษาไทย</h4>
-      ${translation ? `
-        ${translation.scope ? `<p class="reader-meta">${translation.scope}</p>` : ''}
-        <blockquote class="sky-thai-text" lang="th">${escapeHtmlStr(translation.text)}</blockquote>
-        <p class="reader-meta">${translation.credit}</p>`
-      : '<p class="reader-meta">ยังไม่มีคำแปลไทยที่ตรวจสอบแหล่งเผยแพร่ได้สำหรับรายงานนี้</p>'}
-      <h4>ตัวบทภาษาอาหรับ</h4>
-      ${renderSkyArabicText('hadith', skyHadithArabic[url], label + ' · ' + new URL(url).hostname)}
-    </div>
+    <summary><strong>ตัวบทและคำแปล</strong></summary>
+    <div class="reader-entry">${renderSkyHadithTexts(...entry.source)}</div>
   </details>`;
 }
 
@@ -203,7 +206,7 @@ function renderSkyHadithModal(container) {
         ${content}
       </article>`;
     container.querySelector('[data-sky-back]').addEventListener('click', goBack.action);
-    container.scrollTop = 0;
+    container.scrollIntoView({block: 'start', behavior: 'instant'});
     container.querySelector('article h3').focus({preventScroll: true});
   }
 

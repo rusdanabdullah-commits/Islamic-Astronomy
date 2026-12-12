@@ -928,6 +928,8 @@
   <link rel="stylesheet" href="learn.css">
   <link rel="stylesheet" href="experience.css">
   <link rel="stylesheet" href="home-motion.css">
+  <link rel="stylesheet" href="phenomena/style.css">
+  <link rel="stylesheet" href="exhibition.css">
   <link rel="stylesheet" href="instruments.css">
 </head>
 <body>
@@ -941,7 +943,7 @@
       <a class="wordmark" href="#home" aria-label="Al-Falak หน้าหลัก">AL-FALAK</a>
       <nav id="desktop-navigation" class="site-nav" aria-label="เมนูหลัก">
         <a href="#home">หน้าหลัก</a>
-        <details class="nav-disclosure explore-menu">
+        <details class="nav-disclosure explore-menu" data-nav-group="library">
           <summary>คลังความรู้</summary>
           <div class="nav-panel mega-panel">
             <section><h2><a href="#astronomy">ดาราศาสตร์</a></h2><p>ทำความรู้จักดาวและระบบพิกัดฟ้า</p>
@@ -951,23 +953,32 @@
             <section><h2><a href="#universe">จักรวาลวิทยา</a></h2><p>แบบจำลองเอกภพและคำถามทางปรัชญา</p>
               <a href="#cosmology">การกำเนิดจักรวาล</a><a href="#apologetics">มุมมองต่อจักรวาลและความเชื่อ</a></section>
             <section><h2><a href="#observation">การศึกษาท้องฟ้า</a></h2><p>จันทร์เสี้ยวและตำแหน่งวัตถุท้องฟ้า</p>
-              <a href="#hilal">การเห็นจันทร์เสี้ยว</a><a href="#stellarium">ท้องฟ้าเวลานี้ใน Stellarium</a></section>
+              <a href="#stellarium">ท้องฟ้าเวลานี้ใน Stellarium</a></section>
           </div>
         </details>
-        <details class="nav-disclosure">
+        <details class="nav-disclosure" data-nav-group="tools">
           <summary>เครื่องมือ</summary>
           <div class="nav-panel compact-panel">
-            <a href="#tools">เครื่องมือทั้งหมด</a><a href="#instruments">เครื่องมือดาราศาสตร์โบราณ</a><a href="#qibla">ทิศกิบลัต</a><a href="#prayer">เวลาละหมาด</a><a href="#hijri">ปฏิทินฮิจเราะห์</a><a href="#hilal">คาดการณ์จันทร์เสี้ยว</a>
+            <a href="#tools">เครื่องมือทั้งหมด</a><a href="#instruments">เครื่องมือดาราศาสตร์โบราณ</a><a href="#qibla">ทิศกิบลัต</a><a href="#prayer">เวลาละหมาด</a><a href="#hijri">ปฏิทินฮิจเราะห์</a>
           </div>
         </details>
-        <details class="nav-disclosure">
+        <details class="nav-disclosure" data-nav-group="observation">
           <summary>การสังเกต</summary>
           <div class="nav-panel compact-panel">
             <a href="#observation">ภาพรวมการสังเกต</a><a href="#hilal">คาดการณ์จันทร์เสี้ยว</a><a href="#stellarium">ท้องฟ้าเวลานี้ใน Stellarium</a>
           </div>
         </details>
-        <a href="#about">เกี่ยวกับ</a>
+        <a href="#phenomena" data-phenomena-nav>ปรากฏการณ์</a>
+        <details class="nav-disclosure" data-nav-group="about">
+          <summary>เกี่ยวกับ</summary>
+          <div class="nav-panel compact-panel">
+            <a href="#about">เกี่ยวกับ Al-Falak</a><a href="#contact">ช่องทางติดต่อ</a><a href="#reference-index-title">แหล่งอ้างอิงและเครดิต</a>
+          </div>
+        </details>
       </nav>
+      <button class="site-search-trigger" type="button" data-site-search aria-haspopup="dialog" aria-controls="site-search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg><span>ค้นหา</span>
+      </button>
       <button id="open-navigation" class="menu-button" type="button" aria-haspopup="dialog" aria-controls="mobile-navigation" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> เมนู
       </button>
@@ -976,6 +987,13 @@
   <dialog class="mobile-navigation" id="mobile-navigation" aria-labelledby="mobile-nav-title">
     <div class="mobile-nav-heading"><h2 id="mobile-nav-title">เมนู Al-Falak</h2><button type="button" id="close-navigation" autofocus>ปิดเมนู</button></div>
     <nav class="site-nav" aria-label="เมนูมือถือ"></nav>
+  </dialog>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title">
+    <header><h2 id="site-search-title">ค้นหาใน Al-Falak</h2><form method="dialog"><button type="submit">ปิด</button></form></header>
+    <label for="site-search-query">หัวข้อ บุคคล หรือเครื่องมือ</label>
+    <input id="site-search-query" type="search" placeholder="เช่น ออโรรา, qibla, خسوف" autocomplete="off" autofocus>
+    <p data-search-status role="status"></p>
+    <ul data-search-results></ul>
   </dialog>
   <aside id="welcome-nudge" class="welcome-nudge" aria-label="ชวนสำรวจท้องฟ้า" hidden inert>
     <div><strong>คืนนี้อยากสำรวจอะไร?</strong><p>เริ่มจากกิจกรรมสั้น ๆ ในคลังความรู้</p><a href="#library">เปิดคลังความรู้</a></div>
@@ -999,7 +1017,7 @@
             <img src="lunar-surface.webp" srcset="lunar-surface-small.webp 820w, lunar-surface.webp 1920w" sizes="(max-width: 799px) 88vw, 48vw" width="1920" height="1825" fetchpriority="high" alt="ภาพถ่ายดวงจันทร์เต็มดวง">
           </div>
           <div class="moon-controls" hidden>
-            <span>ลากหรือกดลูกศรเพื่อหมุน</span>
+            <span>ลากดวงจันทร์หรือกดลูกศรเพื่อหมุน</span>
             <button type="button" data-moon-action="in">ซูมเข้า</button>
             <button type="button" data-moon-action="out">ซูมออก</button>
             <button type="button" data-moon-action="reset">คืนมุมมอง</button>
@@ -1060,7 +1078,7 @@
         </button>
         <button class="hub-card" type="button" onclick="openModal('quran')">
           <div>
-            <h3>السماء في القرآن (ดาราศาสตร์ในอัลกุรอาน)</h3>
+            <h3 lang="ar" dir="rtl">السماء في القرآن الكريم</h3>
             <p>คลังโองการอัลกุรอานที่กล่าวถึงฟากฟ้า แผ่นดิน ดวงอาทิตย์ ดวงจันทร์ การนับเวลา และการใคร่ครวญ</p>
           </div>
         </button>
@@ -1108,17 +1126,45 @@
             <p>ทายกลุ่มดาว ลองเปลี่ยนเวลามองฟ้า หรือย้อนดูว่าจักรวาลเริ่มต้นอย่างไร</p>
             <div class="learn-launch-links"><a href="#stars88">ทายกลุ่มดาว</a><a href="#stellarium">ท้องฟ้าเวลานี้เป็นอย่างไร</a><a href="#cosmology">สำรวจจักรวาล</a></div>
           </div>
-          <figure><img src="hubble-mystic-mountain.webp" width="1280" height="1178" loading="lazy" decoding="async" alt="เสาก๊าซและฝุ่นสีทองในเนบิวลากระดูกงูเรือ ถ่ายด้วยกล้องฮับเบิล"><figcaption><a href="https://science.nasa.gov/asset/hubble/mystic-mountain-bright-pillar-in-the-carina-nebula/">Mystic Mountain · กล้องฮับเบิล</a><br><span>NASA, ESA, M. Livio และทีม Hubble 20th Anniversary (STScI)</span></figcaption></figure>
+          <figure><img src="hubble-mystic-mountain.webp" width="1280" height="1178" loading="lazy" decoding="async" alt="เสาก๊าซและฝุ่นสีทองในเนบิวลากระดูกงูเรือ ถ่ายด้วยกล้องฮับเบิล"><figcaption><a href="https://esahubble.org/images/heic1007a/">Mystic Mountain · กล้องฮับเบิล</a><br><span>NASA, ESA, M. Livio และทีม Hubble 20th Anniversary (STScI)</span> · <a href="https://esahubble.org/copyright/">CC BY 4.0</a> · WebP</figcaption></figure>
         </div>
-        <div class="category-grid">
-          <article id="astronomy" class="category-panel"><h3>ดาราศาสตร์</h3><p>ตั้งแต่ชื่อดาวไปจนถึงระบบพิกัดที่ใช้ระบุตำแหน่งบนท้องฟ้า</p>
-            <a href="#stars88">กลุ่มดาวทั้ง 88 กลุ่ม</a><a href="#sphere">ทรงกลมท้องฟ้า</a></article>
-          <article id="heritage" class="category-panel"><h3>ดาราศาสตร์อิสลาม</h3><p>ผลงานของนักดาราศาสตร์มุสลิม ชื่อดาวภาษาอาหรับ และฟากฟ้าในอัลกุรอาน</p>
-            <a href="#history">ประวัติศาสตร์และบุคคลสำคัญ</a><a href="#sky-hadith">หะดีษอัลฟาลักและเมาะญีซาต</a><a href="#instruments">ทดลองเครื่องมือโบราณ</a><a href="#stars88">ชื่อดาวภาษาอาหรับ</a><a href="#quran">อัสมาอฺฟิลกุรอาน <bdi lang="ar" dir="rtl">السماء في القرآن</bdi></a></article>
-          <article id="universe" class="category-panel"><h3>จักรวาลวิทยา</h3><p>การกำเนิดและวิวัฒนาการของเอกภพ เชื่อมโยงกับคำถามทางวิทยาศาสตร์ ปรัชญา และศาสนา</p>
-            <a href="#cosmology">การกำเนิดจักรวาล</a><a href="#apologetics">มุมมองต่อจักรวาลและความเชื่อ</a></article>
-          <article class="category-panel"><h3>การศึกษาท้องฟ้า</h3><p>อ่านค่าการคาดการณ์จันทร์เสี้ยวและสำรวจตำแหน่งวัตถุท้องฟ้า</p>
-            <a href="#observation">การสังเกตท้องฟ้า</a></article>
+        <section id="featured-phenomena" class="sky-exhibition" aria-labelledby="featured-phenomena-title">
+          <header><h2 id="featured-phenomena-title">ปรากฏการณ์บนท้องฟ้า</h2><a href="#phenomena">ดูครบทั้ง 19 เรื่อง <span class="exhibit-arrow" aria-hidden="true"></span></a></header>
+          <div class="sky-exhibition-grid" data-sky-exhibits></div>
+        </section>
+        <div class="category-grid" data-knowledge-exhibits>
+          <article id="astronomy" class="category-panel">
+            <figure>
+              <img src="library-orion.webp" width="1280" height="1280" loading="lazy" decoding="async" alt="เมฆก๊าซสีแดงและดาวจำนวนมากในเนบิวลานายพราน">
+              <figcaption>เนบิวลานายพราน · <a href="https://www.esahubble.org/images/heic0601a/">NASA, ESA, M. Robberto (STScI/ESA) และทีม Hubble Space Telescope Orion Treasury Project</a> · <a href="https://www.esahubble.org/copyright/">CC BY 4.0</a> · ครอปและแปลงเป็น WebP</figcaption>
+            </figure>
+            <div class="category-copy"><h3>ดาราศาสตร์</h3><p>ตั้งแต่ชื่อดาวไปจนถึงระบบพิกัดที่ใช้ระบุตำแหน่งบนท้องฟ้า</p>
+              <a href="#stars88">กลุ่มดาวทั้ง 88 กลุ่ม</a><a href="#sphere">ทรงกลมท้องฟ้า</a></div>
+          </article>
+          <article id="heritage" class="category-panel">
+            <figure>
+              <img src="learn-astrolabe.webp" loading="lazy" decoding="async" alt="แอสโทรแลบทองเหลืองของอุมัร อิบนุ ยูซุฟ">
+              <figcaption>แอสโทรแลบ ค.ศ. 1291 · <a href="https://www.metmuseum.org/art/collection/search/444408">The Metropolitan Museum of Art · CC0</a></figcaption>
+            </figure>
+            <div class="category-copy"><h3>ดาราศาสตร์อิสลาม</h3><p>ผลงานของนักดาราศาสตร์มุสลิม ชื่อดาวภาษาอาหรับ และฟากฟ้าในอัลกุรอาน</p>
+              <a href="#history">ประวัติศาสตร์และบุคคลสำคัญ</a><a href="#sky-hadith">หะดีษอัลฟาลักและเมาะญีซาต</a><a href="#instruments">ทดลองเครื่องมือโบราณ</a><a href="#stars88">ชื่อดาวภาษาอาหรับ</a><a href="#quran" lang="ar" dir="rtl">السماء في القرآن الكريم</a></div>
+          </article>
+          <article id="universe" class="category-panel">
+            <figure>
+              <img src="webb-deep-field.webp" loading="lazy" decoding="async" alt="กาแล็กซีและส่วนโค้งของเลนส์ความโน้มถ่วงในภาพสนามลึกของกล้องเวบบ์">
+              <figcaption>สนามลึก SMACS 0723 · <a href="https://esawebb.org/images/weic2212a/">NASA, ESA, CSA, STScI</a> · <a href="https://esawebb.org/copyright/">CC BY 4.0</a> · ครอปและแปลงเป็น WebP</figcaption>
+            </figure>
+            <div class="category-copy"><h3>จักรวาลวิทยา</h3><p>การกำเนิดและวิวัฒนาการของเอกภพ เชื่อมโยงกับคำถามทางวิทยาศาสตร์ ปรัชญา และศาสนา</p>
+              <a href="#cosmology">การกำเนิดจักรวาล</a><a href="#apologetics">มุมมองต่อจักรวาลและความเชื่อ</a></div>
+          </article>
+          <article class="category-panel">
+            <figure>
+              <img src="phenomena/assets/moon_crescent.webp" loading="lazy" decoding="async" alt="จันทร์เสี้ยวและดาวศุกร์จากสถานีอวกาศนานาชาติ">
+              <figcaption>ภาพประกอบจันทร์เสี้ยวและดาวศุกร์จากสถานีอวกาศนานาชาติ · 28 เม.ย. 2003 · <a href="https://images.nasa.gov/details/iss006e48523">NASA / Expedition Six</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">เงื่อนไขการใช้สื่อ NASA</a> · WebP</figcaption>
+            </figure>
+            <div class="category-copy"><h3>การศึกษาท้องฟ้า</h3><p>อ่านค่าการคาดการณ์จันทร์เสี้ยวและสำรวจตำแหน่งวัตถุท้องฟ้า</p>
+              <a href="#observation">การสังเกตท้องฟ้า</a></div>
+          </article>
         </div>
       </div>
     </section>
@@ -1129,7 +1175,6 @@
           <article class="tool-card"><h3>ทิศกิบลัต</h3><p>มุมจากทิศเหนือจริงและระยะถึงกะอ์บะฮ์</p><a href="#qibla">คำนวณทิศกิบลัต</a></article>
           <article class="tool-card"><h3>เวลาละหมาด</h3><p>ตารางรายวันตามพิกัดและเกณฑ์ที่เลือก</p><a href="#prayer">คำนวณเวลาละหมาด</a></article>
           <article class="tool-card"><h3>ปฏิทินฮิจเราะห์</h3><p>เทียบวันที่ย้อนหลังและล่วงหน้า</p><a href="#hijri">เปิดปฏิทิน</a></article>
-          <article class="tool-card"><h3>การเห็นจันทร์เสี้ยว</h3><p>เวลาตกและผลตามเกณฑ์ที่เลือก</p><a href="#hilal">คาดการณ์การเห็นจันทร์เสี้ยว</a></article>
           <article class="tool-card"><h3>เครื่องมือดาราศาสตร์โบราณ</h3><p>ทดลองเอียงรูบูอฺมูญัยยับ หมุนแอสโทรแลบ และอ่านเงานาฬิกาแดด</p><a href="#instruments">เปิดห้องทดลอง</a></article>
         </div>
       </div>
@@ -1140,8 +1185,8 @@
         <div class="observation-list">
           <article class="observation-feature">
             <figure>
-              <img src="narit-waxing-crescent.webp" width="1200" height="801" loading="lazy" decoding="async" alt="จันทร์เสี้ยวข้างขึ้น ขอบสว่างบางทางขวา ส่วนมืดเห็นจาง ๆ จากแสงโลก และมีดาวพฤหัสบดีอยู่ทางซ้าย">
-              <figcaption>จันทร์เสี้ยวข้างขึ้นและแสงโลก · 28 พ.ย. 2562 ณ อุทยานดาราศาสตร์สิรินธร จ.เชียงใหม่ · ภาพจาก NARIT เผยแพร่ผ่าน <a href="https://www.cm108.com/w/?p=14588">CM108</a></figcaption>
+              <img src="phenomena/assets/moon_crescent.webp" loading="lazy" decoding="async" alt="จันทร์เสี้ยวและดาวศุกร์จากสถานีอวกาศนานาชาติ">
+              <figcaption>ภาพประกอบจันทร์เสี้ยวและดาวศุกร์จากสถานีอวกาศนานาชาติ · 28 เม.ย. 2003 · <a href="https://images.nasa.gov/details/iss006e48523">NASA / Expedition Six</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">เงื่อนไขการใช้สื่อ NASA</a> · WebP</figcaption>
             </figure>
             <div><h3>จันทร์เสี้ยวแรก</h3><p>ตรวจเวลาดวงอาทิตย์ตก เวลาดวงจันทร์ตก และโซนการมองเห็นตามพิกัดที่เลือก</p><a href="#hilal">เปิดเครื่องมือจันทร์เสี้ยว</a></div>
           </article>
@@ -1151,21 +1196,44 @@
     </section>
     <section id="about" class="editorial-section about-section" aria-labelledby="about-title">
       <div class="editorial-container">
-        <h2 id="about-title">เกี่ยวกับ Al-Falak</h2>
-        <p>Al-Falak รวบรวมบทความและเครื่องมือเพื่อเรียนรู้ดาราศาสตร์อิสลามในภาษาไทย พร้อมคำศัพท์ภาษาอาหรับและชื่อสากล เนื้อหาครอบคลุมประวัติศาสตร์ จักรวาลวิทยา และการสังเกตท้องฟ้าจากตำแหน่งของผู้ใช้</p>
-        <div class="about-links"><a href="#sources">แหล่งอ้างอิง</a><a href="#contact">ความคิดเห็นบนอุปกรณ์นี้</a></div>
+        <div class="about-layout">
+          <div>
+            <h2 id="about-title">เกี่ยวกับ Al-Falak</h2>
+            <p>Al-Falak รวบรวมบทความและเครื่องมือเพื่อเรียนรู้ดาราศาสตร์อิสลามในภาษาไทย พร้อมคำศัพท์ภาษาอาหรับและชื่อสากล สำหรับนักศึกษาและผู้สนใจทั่วไป</p>
+            <p>เราเชื่อมการสังเกตท้องฟ้าที่ทำได้ด้วยตัวเองเข้ากับประวัติศาสตร์ จักรวาลวิทยา และการใช้ดาราศาสตร์ในชีวิตประจำวัน เช่น การหาทิศกิบลัต การคำนวณเวลาละหมาด และการคาดการณ์เห็นหิลาล</p>
+            <div class="about-links"><a href="#reference-index-title">แหล่งอ้างอิงและเครดิต</a><a href="#contact">ติดต่อ Al-Falak</a></div>
+          </div>
+          <figure class="about-photo">
+            <img src="phenomena/assets/twilight.webp" loading="lazy" decoding="async" alt="แสงสนธยาเรียงเป็นชั้นสีตามขอบโลก มองจากสถานีอวกาศนานาชาติ">
+            <figcaption>แสงสนธยาตามขอบโลก · <a href="https://images.nasa.gov/details/iss073e0035649">NASA/ISS</a></figcaption>
+          </figure>
+        </div>
+        <nav class="about-paths" aria-label="เริ่มใช้งาน Al-Falak">
+          <a href="#library"><strong>เรียนรู้</strong><span>บทความและมรดกดาราศาสตร์อิสลาม</span></a>
+          <a href="#tools"><strong>ทดลอง</strong><span>เครื่องมือและวิธีคำนวณทีละขั้น</span></a>
+          <a href="#observation"><strong>สังเกต</strong><span>จันทร์เสี้ยวและท้องฟ้าตามตำแหน่งของคุณ</span></a>
+        </nav>
       </div>
     </section>
   </main>
   <footer id="sources" class="editorial-footer">
   <div class="editorial-container">
-    <h2>แหล่งอ้างอิงและเครดิตภาพ</h2>
+    <section class="site-contact" aria-labelledby="footer-contact-title">
+      <h2 id="footer-contact-title">ติดต่อ Al-Falak</h2>
+      <ul class="contact-channels" id="footer-contact-channels">
+        <li><a href="mailto:Islamicastronomy.psu.pn@gmail.com"><span>อีเมล</span><strong lang="en">Islamicastronomy.psu.pn@gmail.com</strong></a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61573768125081" lang="en"><span>Facebook</span><strong>Islamic Astronomy psu pattani</strong></a></li>
+        <li><a href="https://www.instagram.com/islamic_astronomy_psu.pattani/" lang="en"><span>Instagram</span><strong>@islamic_astronomy_psu.pattani</strong></a></li>
+      </ul>
+    </section>
+    <h2 id="reference-index-title">แหล่งอ้างอิง เครดิต และสิทธิ์การใช้สื่อ</h2>
+    <p>สิทธิ์ของสื่อและข้อมูลจากบุคคลที่สามเป็นไปตามเงื่อนไขของเจ้าของผลงานแต่ละรายการ</p>
     <div class="sources-index">
       <section><h3>ประวัติศาสตร์ เครื่องมือ และอัลกุรอาน</h3><ul>
-          <li id="source-falak">อัลฟาลัก ดาราศาสตร์ปฏิบัติสำหรับมุสลิม · นิแวเต๊ะ หะยีวามิง · ISBN 974-90879-6-8 · บทที่ 1 และภาพ 1.1–1.6</li>
+          <li id="source-falak">อัลฟาลัก ดาราศาสตร์ปฏิบัติสำหรับมุสลิม · นิแวเต๊ะ หะยีวามิง · ISBN 974-90879-6-8 · บทที่ 1 และภาพ 1.1–1.6 · เจ้าของเว็บไซต์ยืนยันการอนุญาต</li>
           <li>ดาราศาสตร์อิสลาม · ผศ.ดร.นารีมัส เจะและ · ฉบับปรับปรุง สิงหาคม 2568 (เอกสารประกอบจากผู้จัดทำเว็บไซต์)</li>
           <li><bdi lang="ar">السماء في القرآن الكريم</bdi> · เอกสารแปล บทที่ 4 ส่วนที่ 1 · จักรวาลวิทยา อ้างอิงหน้า PDF 1–2 และ 13–18</li>
-          <li><a href="https://quran.com/">Quran.com · ข้อความอุษมานี คำแปลไทยจากศูนย์กษัตริย์ฟะฮัด และลิงก์รายอายัต</a></li>
+          <li><a href="https://tanzil.net/docs/text_license">ตัวบท Tanzil · อุษมานี v1.1 (CC BY 3.0 และเงื่อนไขคงตัวบท)</a> · <a href="https://quranenc.com/th/browse/thai_rwwad">คำแปลไทยโดยศูนย์แปลเราว์วาด · QuranEnc v1.0.1</a></li>
           <li><a href="https://corpus.quran.com/">Quranic Arabic Corpus · คำหลักที่ใช้คัดอายัต</a></li>
           <li><a href="https://quranenc.com/th/browse/thai_mokhtasar">QuranEnc · อัลมุคตะศอร ฉบับภาษาไทย</a> · <a href="https://www.tafsir.sa/publication/5294/al-mkhtsr-fy-at-tfsyr">Tafsir Center for Quranic Studies · ผู้จัดทำต้นฉบับ</a></li>
           <li><a href="https://quran.com/21:30/tafsirs/ar-tafsir-ibn-kathir">Quran.com · ตัฟซีรอิบนุกะษีรฉบับภาษาอาหรับ</a></li>
@@ -1177,14 +1245,15 @@
           <li>ก้อหรี บุตรหลำ · การศึกษาวิเคราะห์คุณลักษณะของผู้ศรัทธาในสูเราะฮฺ อัลมุอฺมินูน อายะฮฺที่ 1-11 · มหาวิทยาลัยสงขลานครินทร์ (2550) หน้า 288</li>
           <li><a href="https://www.hsm.ox.ac.uk/prayer">History of Science Museum, Oxford · ดาราศาสตร์และการละหมาด</a></li>
           <li><a href="https://www.islam.museum/en/invention/sine-quadrant/">Museum With No Frontiers · รูบูอฺมูญัยยับ</a></li>
-          <li><a href="https://www.islam.museum/en/object/astrolabe-umar-ibn-yusuf/">Museum With No Frontiers / The Met · แอสโทรเลบของอุมัร อิบนุ ยูซุฟ และเครดิตภาพ</a></li>
+          <li><a href="https://www.metmuseum.org/art/collection/search/444408">The Metropolitan Museum of Art · แอสโทรเลบของอุมัร อิบนุ ยูซุฟ และเครดิตภาพ</a></li>
           <li><a href="https://resources.metmuseum.org/resources/metpublications/pdf/Masterpieces_from_the_Department_of_Islamic_Art_in_The_Metropolitan_Museum_of_Art.pdf">The Met · Masterpieces from the Department of Islamic Art</a></li>
           <li><a href="https://sundialsoc.org.uk/all-about-sundials/how-sundials-work/how-sundials-work-part-2/">British Sundial Society · หลักการของนาฬิกาแดด</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Puente_de_Azarquiel._Toledo.jpg">Wikimedia Commons · ภาพสะพานอาซาร์เกียล โดย Jl FilpoC (CC BY 3.0)</a></li>
           <li><a href="https://commons.wikimedia.org/wiki/File:Ibn-al-shatir2.gif">Wikimedia Commons · แผนภาพดวงจันทร์ของอิบนุ อัช-ชาฏิร (สาธารณสมบัติ)</a></li>
       </ul></section>
       <section><h3>จักรวาล กลุ่มดาว และท้องฟ้าจำลอง</h3><ul>
-          <li><a href="https://images.nasa.gov/details/PIA16873">ESA และ Planck Collaboration · แผนที่รังสีไมโครเวฟพื้นหลัง</a></li>
+          <li><a href="https://www.stkc.go.th/sites/default/files/ebook/1689745362.pdf#page=6">สถาบันวิจัยดาราศาสตร์แห่งชาติ · คู่มือปรากฏการณ์ทางดาราศาสตร์ หน้า 4–9</a> · สุริยุปราคา</li>
+          <li><a href="https://esahubble.org/images/heic0515a/">เนบิวลาปู · NASA, ESA, Allison Loll/Jeff Hester และขอบคุณ Davide De Martin</a> · <a href="https://esahubble.org/copyright/">CC BY 4.0</a> · WebP</li>
+          <li><a href="https://www.esa.int/media/planck-cmb-en-374995">ESA และ Planck Collaboration · แผนที่รังสีไมโครเวฟพื้นหลัง</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a> · ย่อขนาดและแปลงเป็น WebP ภายใต้สัญญาอนุญาตเดิม</li>
           <li><a href="https://science.nasa.gov/universe/overview/">NASA · ประวัติและการขยายตัวของเอกภพ</a> · <a href="https://science.nasa.gov/earth/facts/">การก่อตัวของโลก</a></li>
           <li><a href="https://openstax.org/books/astronomy-2e/pages/26-5-the-expanding-universe">OpenStax Astronomy 2e · การขยายตัวของเอกภพ</a> · <a href="https://ui.adsabs.harvard.edu/abs/1929PNAS...15..168H/abstract">Edwin Hubble · บทความ ค.ศ. 1929</a></li>
           <li><a href="https://openstax.org/books/astronomy-2e/pages/24-2-spacetime-and-gravity">OpenStax · ปริภูมิ-เวลาและแรงโน้มถ่วง</a> · <a href="https://openstax.org/books/astronomy-2e/pages/24-3-tests-of-general-relativity">การทดสอบสัมพัทธภาพทั่วไป</a> · <a href="https://openstax.org/books/astronomy-2e/pages/29-1-the-age-of-the-universe">แบบจำลองเอกภพสถิตและอายุเอกภพ</a> · <a href="https://doi.org/10.1007/BF01332580">Alexander Friedmann · บทความ ค.ศ. 1922</a></li>
@@ -1197,15 +1266,14 @@
           <li><a href="https://science.nasa.gov/universe/stars/">NASA · วัฏจักรของดาวฤกษ์</a></li>
           <li><a href="https://science.nasa.gov/solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/">NASA · การหาดาวเหนือจากดาวชี้ในกลุ่มดาวหมีใหญ่</a></li>
           <li><a href="https://assa.saao.ac.za/wp-content/uploads/sites/23/2024/01/Celestial-direction-finding.pdf">Astronomical Society of Southern Africa · Celestial Direction Finding</a></li>
-          <li><a href="https://aladin.cds.unistra.fr/hips/">CDS / STScI · ภาพสำรวจ DSS2 สี</a></li>
           <li><a href="https://astronomycenter.net/pdf/polasik.pdf">Polašik · ที่มาชื่อดาวเข็มขัดนายพราน</a></li>
           <li><a href="https://assets.cambridge.org/97805217/14051/excerpt/9780521714051_excerpt.pdf">Cambridge University Press · ที่มาชื่อ Rigel, Fomalhaut และ Sirius</a></li>
           <li><a href="https://plato.stanford.edu/entries/cosmology/">Stanford Encyclopedia of Philosophy · Philosophy of Cosmology</a></li>
           <li><a href="https://thaiastro.nectec.or.th/library/article/88-iau-constellations/">สมาคมดาราศาสตร์ไทย · ชื่อกลุ่มดาว 88 กลุ่ม</a></li>
           <li><a href="https://iauarchive.eso.org/public/themes/constellations/">IAU · ขอบเขตกลุ่มดาว</a></li>
           <li><a href="https://iauarchive.eso.org/public/themes/naming_stars/">IAU · Working Group on Star Names</a></li>
-          <li><a href="https://github.com/ofrohn/d3-celestial">D3-Celestial · ชื่ออาหรับ ตำแหน่งดาว และเส้นเชื่อม</a></li>
-          <li><a href="constellation-data-license.txt">D3-Celestial · เงื่อนไขการใช้ข้อมูล</a></li>
+          <li><a href="https://github.com/ofrohn/d3-celestial">D3-Celestial · ชื่อกลุ่มดาวภาษาอาหรับ</a></li>
+          <li><a href="constellation-data-license.txt">HYG · Stellarium · เครดิตและสิทธิ์ชุดข้อมูลดาว</a></li>
           <li><a href="https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above">OpenStax Astronomy 2e · The Sky Above</a></li>
           <li><a href="https://stellarium.com/sky/">Stellarium Web · ท้องฟ้าจำลอง</a></li>
       </ul></section>
@@ -1222,14 +1290,13 @@
           <li><a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth · ขอบเขตแผนที่</a></li>
           <li><a href="https://www.islamicbangkok.or.th/?p=9768">ประกาศปฏิทินไทยที่เว็บใช้เทียบ · คณะกรรมการอิสลามประจำกรุงเทพมหานคร</a></li>
           <li><a href="https://www.ummulqura.org.sa/en">ปฏิทินอุมมุลกุรอ · ซาอุดีอาระเบีย</a></li>
-          <li><a href="https://www.islamiccal.com/en/gregorian-calendar/qatar/2026/december/">IslamicCal · ตารางกาตาร์ที่เว็บใช้เทียบสำหรับเดือนธันวาคม 2026</a></li>
       </ul></section>
       <section><h3>ภาพถ่ายและพื้นผิว 3D</h3><ul>
           <li><a href="https://svs.gsfc.nasa.gov/4720/">NASA Scientific Visualization Studio · CGI Moon Kit, พื้นผิว LROC และระดับภูมิประเทศ LOLA</a></li>
           <li><a href="https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg">Gregory H. Revera · ภาพดวงจันทร์สำรอง FullMoon2010 (CC BY-SA 3.0; ครอปและปรับขนาด)</a></li>
-          <li><a href="https://science.nasa.gov/asset/hubble/mystic-mountain-bright-pillar-in-the-carina-nebula/">NASA, ESA, M. Livio และทีม Hubble 20th Anniversary (STScI) · Mystic Mountain</a></li>
-          <li><a href="https://science.nasa.gov/asset/webb/webbs-first-deep-field-nircam-compass-image/">NASA, ESA, CSA, STScI · ภาพสนามลึกของเจมส์ เวบบ์</a></li>
-          <li><a href="https://www.cm108.com/w/?p=14588">NARIT · ภาพจันทร์เสี้ยวข้างขึ้นและแสงโลก 28 พ.ย. 2562 เผยแพร่ผ่าน CM108</a></li>
+          <li><a href="https://esahubble.org/images/heic1007a/">NASA, ESA, M. Livio และทีม Hubble 20th Anniversary (STScI) · Mystic Mountain</a> · <a href="https://esahubble.org/copyright/">CC BY 4.0</a> · WebP</li>
+          <li><a href="https://www.esahubble.org/images/heic0601a/">NASA, ESA, M. Robberto (STScI/ESA) และทีม Hubble Space Telescope Orion Treasury Project · เนบิวลานายพราน</a> · <a href="https://www.esahubble.org/copyright/">CC BY 4.0</a></li>
+          <li><a href="https://esawebb.org/images/weic2212a/">NASA, ESA, CSA, STScI · ภาพสนามลึกของเจมส์ เวบบ์</a> · <a href="https://esawebb.org/copyright/">CC BY 4.0</a> · WebP</li>
       </ul></section>
     </div>
   </div>
@@ -1259,10 +1326,22 @@
   <script src="hilal-map.js"></script>
   <script src="hijri.js"></script>
   <script>
-    function openStartHub() {
-      if (location.hash !== '#menu') {
-        history.pushState({alfalakMenuEntry: true}, '', '#menu');
-      }
+    function pushMenuRoute(hash, trigger) {
+      if (location.hash === hash) return;
+      const nav = trigger?.closest('.site-nav');
+      const origin = {
+        scroll: window.scrollY,
+        nav: nav?.closest('#mobile-navigation') ? 'mobile' : nav ? 'desktop' : trigger?.closest('#site-search') ? 'search' : null,
+        group: trigger?.closest('[data-nav-group]')?.dataset.navGroup,
+        href: trigger?.getAttribute('href'),
+      };
+      history.scrollRestoration = 'manual';
+      history.replaceState({...history.state, alfalakOrigin: origin}, '');
+      history.pushState({alfalakMenuEntry: true}, '', hash);
+    }
+
+    function openStartHub(trigger = document.activeElement) {
+      pushMenuRoute('#menu', trigger);
       closeModal(false);
       const hub = document.getElementById('startHubBackdrop');
       hub.inert = false;
@@ -1280,8 +1359,29 @@
       hub.classList.remove('is-open');
     }
 
-    const sections = new Set(['cosmology', 'quran', 'history', 'sky-hadith', 'stars88', 'sphere', 'stellarium', 'instruments', 'hilal', 'qibla', 'prayer', 'hijri', 'apologetics', 'contact']);
+    const sections = new Set(['phenomena', 'cosmology', 'quran', 'history', 'sky-hadith', 'stars88', 'sphere', 'stellarium', 'instruments', 'hilal', 'qibla', 'prayer', 'hijri', 'apologetics', 'contact']);
+    const menuParents = {
+      phenomena: '#featured-phenomena',
+      cosmology: '#universe', apologetics: '#universe',
+      history: '#heritage', quran: '#heritage', 'sky-hadith': '#heritage',
+      stars88: '#astronomy', sphere: '#astronomy',
+      qibla: '#tools', prayer: '#tools', hijri: '#tools', instruments: '#tools',
+      stellarium: '#observation', hilal: '#observation',
+      contact: '#about', menu: '#library',
+    };
     let previousFocus;
+    function modalRoute(key) {
+      if (sections.has(key)) return [key, ''];
+      const match = /^phenomena\/([a-z-]+)$/.exec(key || '');
+      return match ? ['phenomena', match[1]] : null;
+    }
+
+    function updatePhenomenaNav(active) {
+      for (const link of document.querySelectorAll('[data-phenomena-nav]')) {
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+    }
     function goBackFromMenu() {
       const readerBack = {
         '#history': '[data-scholar-back]',
@@ -1294,23 +1394,31 @@
         backButton.click();
         return;
       }
+      returnToMenuOrigin();
+    }
+
+    function returnToMenuOrigin() {
       if (history.state?.alfalakMenuEntry) {
         history.back();
         return;
       }
-      history.replaceState(null, '', '#home');
-      closeStartHub(false);
-      closeModal(false);
-      document.getElementById('home').scrollIntoView?.();
+      const route = location.hash.slice(1);
+      const parent = route.startsWith('phenomena/') ? '#phenomena' : menuParents[route] || '#home';
+      history.replaceState(null, '', parent);
+      syncRoute();
+      document.querySelector(parent)?.scrollIntoView({block: 'start', behavior: 'instant'});
     }
 
     function closeModal(clearRoute = true) {
+      if (clearRoute && modalRoute(location.hash.slice(1))) {
+        returnToMenuOrigin();
+        return;
+      }
       closeCalculationWorksheet();
+      closePhenomenaReader(document.getElementById('modalBodyContent'));
+      updatePhenomenaNav(false);
       document.getElementById('stellariumFrame')?.remove();
       document.getElementById('instrument-3d-host')?.dispatchEvent(new Event('instrument-close'));
-      if (clearRoute && sections.has(location.hash.slice(1))) {
-        history.replaceState(null, '', location.pathname + location.search);
-      }
       document.body.classList.remove('dialog-open');
       if (previousFocus?.isConnected) {
         const disclosure = previousFocus.closest('details:not([open])');
@@ -1322,6 +1430,7 @@
       const overlay = document.getElementById('mainModalOverlay');
       overlay.inert = true;
       overlay.classList.remove('is-open');
+      document.dispatchEvent(new Event('alfalak-routechange'));
       document.getElementById('cosmo3dCanvas')?.dispatchEvent(new Event('cosmology-close'));
     }
 
@@ -2363,30 +2472,46 @@
     /* ====================================================================
        6. MODAL CONTENT RENDERERS (ALL 9 MODULES)
        ==================================================================== */
-    function openModal(sectionKey) {
+    function openModal(sectionKey, slug = '', trigger = document.activeElement) {
       if (!sections.has(sectionKey)) return;
+      closePhenomenaReader(document.getElementById('modalBodyContent'));
+      updatePhenomenaNav(sectionKey === 'phenomena');
       closeCalculationWorksheet();
-      if (location.hash !== '#' + sectionKey) history.pushState({alfalakMenuEntry: true}, '', '#' + sectionKey);
+      const sectionHash = '#' + sectionKey + (slug ? '/' + slug : '');
+      pushMenuRoute(sectionHash, trigger);
+      document.dispatchEvent(new Event('alfalak-routechange'));
       if (!document.body.classList.contains('dialog-open')) previousFocus = document.activeElement;
       document.body.classList.add('dialog-open');
       closeStartHub(false);
       document.getElementById('cosmo3dCanvas')?.dispatchEvent(new Event('cosmology-close'));
 
       const overlay = document.getElementById('mainModalOverlay');
-      const reading = ['history', 'quran', 'sky-hadith', 'stars88', 'apologetics', 'cosmology', 'sphere', 'instruments', 'contact'].includes(sectionKey);
+      const reading = ['phenomena', 'history', 'quran', 'sky-hadith', 'stars88', 'apologetics', 'cosmology', 'sphere', 'instruments', 'contact'].includes(sectionKey);
       overlay.classList.toggle('library-overlay', reading);
       overlay.dataset.section = sectionKey;
       const badge = document.getElementById('modalBadge');
       const title = document.getElementById('modalTitle');
-      const body = document.getElementById('modalBodyContent');
+      title.lang = sectionKey === 'quran' ? 'ar' : 'th';
+      title.dir = sectionKey === 'quran' ? 'rtl' : 'ltr';
+      const scroller = document.getElementById('modalBodyContent');
+      scroller.replaceChildren();
+      const body = sectionKey==='phenomena' ? scroller : document.createElement('div');
+      if(body!==scroller) {
+        body.className='modal-menu-content';
+        scroller.append(body);
+      }
 
-      if (sectionKey === 'cosmology') {
+      if (sectionKey === 'phenomena') {
+        badge.textContent = 'ASTRONOMICAL PHENOMENA';
+        title.textContent = 'ปรากฏการณ์ทางดาราศาสตร์';
+        renderPhenomenaModal(body, slug);
+      } else if (sectionKey === 'cosmology') {
         badge.textContent = "COSMOLOGY & AL-QURAN";
         title.textContent = "การกำเนิดและวิวัฒนาการของจักรวาล";
         renderCosmologyDirectory(body);
       } else if (sectionKey === 'quran') {
-        badge.textContent = "السماء في القرآن الكريم";
-        title.textContent = "ฟากฟ้าในอัลกุรอาน";
+        badge.textContent = "AL-FALAK";
+        title.textContent = "السماء في القرآن الكريم";
         renderQuranModal(body);
       } else if (sectionKey === 'history') {
         badge.textContent = "ISLAMIC ASTRONOMY HISTORY";
@@ -2433,15 +2558,16 @@
         title.textContent = "มุมมองต่อจักรวาลและความเชื่อ";
         renderCosmologyBelief(body);
       } else if (sectionKey === 'contact') {
-        badge.textContent = "COMMUNITY COMMENTS";
-        title.textContent = "ความคิดเห็นที่บันทึกในเบราว์เซอร์นี้";
+        badge.textContent = "CONTACT";
+        title.textContent = "ติดต่อ Al-Falak";
         renderContactModal(body);
       }
 
+      if(body!==scroller && sectionKey!=='contact') body.insertAdjacentHTML('beforebegin',menuPhotoCover(sectionKey,title.textContent));
       if (typeof renderLearningActivity === 'function') renderLearningActivity(body, sectionKey);
       overlay.inert = false;
       overlay.classList.add('is-open');
-      body.scrollTop = 0;
+      scroller.scrollTop = 0;
       overlay.querySelector('.modal-sheet').focus({preventScroll: true});
     }
 
@@ -2496,7 +2622,7 @@
             </details>
           </article>`;
         container.querySelector('[data-scholar-back]').addEventListener('click', () => showDirectory(person.id));
-        container.scrollTop = 0;
+        container.scrollIntoView({block: 'start', behavior: 'instant'});
         container.querySelector('article h3').focus({preventScroll:true});
       }
 
@@ -2506,7 +2632,7 @@
     function renderStars88Modal(container) {
       container.innerHTML = `
         <section class="reader-prose reader-intro"><p>
-            องค์การดาราศาสตร์สากลแบ่งท้องฟ้าออกเป็น 88 กลุ่มดาว ค้นชื่อไทยตาม <a href="https://thaiastro.nectec.or.th/library/article/88-iau-constellations/">สมาคมดาราศาสตร์ไทย</a> ชื่ออาหรับและเส้นเชื่อมดาวใช้ข้อมูล <a href="https://github.com/ofrohn/d3-celestial">D3-Celestial</a> อ่านเรื่องชื่อและขอบเขตเพิ่มเติมที่ <a href="https://iauarchive.eso.org/public/themes/constellations/">IAU</a>
+            องค์การดาราศาสตร์สากลแบ่งท้องฟ้าออกเป็น 88 กลุ่มดาว ค้นชื่อไทยตาม <a href="https://thaiastro.nectec.or.th/library/article/88-iau-constellations/">สมาคมดาราศาสตร์ไทย</a> ตำแหน่งดาวจาก HYG และเส้นเชื่อมจาก Stellarium · ชื่ออาหรับจาก <a href="https://github.com/ofrohn/d3-celestial">D3-Celestial</a> อ่านเรื่องชื่อและขอบเขตเพิ่มเติมที่ <a href="https://iauarchive.eso.org/public/themes/constellations/">IAU</a>
           </p></section>
         <div class="reader-controls star-controls">
           <label for="starSearchInput">ค้นหาชื่อหรือคำสำคัญ
@@ -3019,105 +3145,49 @@
     /* --------------------------------------------------------------------
        MODULE 10: COMMUNITY COMMENTS & DISCUSSION BOARD (ติดต่อ / แสดงความคิดเห็น)
        -------------------------------------------------------------------- */
-    function getStoredComments() {
-      try {
-        const raw = localStorage.getItem('alfalak_community_comments_v1');
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed.filter(entry => entry?.isUser === true);
-        }
-      } catch (e) {}
-      return [];
-    }
-
-    function saveStoredComments(list) {
-      try {
-        localStorage.setItem('alfalak_community_comments_v1', JSON.stringify(list));
-      } catch (e) {}
-    }
-
-    let currentStarRating = 5;
-
     function renderContactModal(container) {
-      const comments = getStoredComments();
       container.innerHTML = `
-        <p class="reader-prose reader-intro">เขียนคำถามหรือข้อเสนอแนะไว้บนอุปกรณ์นี้ · <span id="totalCommentsCount">${comments.length}</span> รายการ</p>
-        <div class="reader-discussion">
-          <section class="reader-section">
-            <h3>เขียนความคิดเห็น</h3>
-            <form id="commentForm" onsubmit="handlePostComment(event)">
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="commentAuthor">ชื่อผู้แสดงความคิดเห็น *</label>
-                  <input type="text" id="commentAuthor" class="seaglass-input" placeholder="ระบุชื่อหรือนามแฝงของคุณ..." required />
-                </div>
-                <div class="form-group">
-                  <label for="commentRole">สถานะ / บทบาท</label>
-                  <select id="commentRole" class="seaglass-select">
-                    <option value="ผู้สนใจดาราศาสตร์อิสลาม">ผู้สนใจดาราศาสตร์อิสลาม</option>
-                    <option value="นักเรียน / นักศึกษา">นักเรียน / นักศึกษา</option>
-                    <option value="ครู / อาจารย์ผู้สอน">ครู / อาจารย์ผู้สอน</option>
-                    <option value="บุคลากรประจำมัสยิด">บุคลากรประจำมัสยิด</option>
-                    <option value="นักดาราศาสตร์สมัครเล่น">นักดาราศาสตร์สมัครเล่น</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="commentTopic">หมวดหมู่ที่พูดถึง</label>
-                  <select id="commentTopic" class="seaglass-select">
-                    <option value="ภาพรวมเว็บไซต์และการออกแบบ">ภาพรวมเว็บไซต์และการออกแบบ</option>
-                    <option value="การกำเนิดจักรวาล & อัลกุรอาน">การกำเนิดจักรวาล & อัลกุรอาน</option>
-                    <option value="ประวัติศาสตร์ดาราศาสตร์อิสลาม">ประวัติศาสตร์ดาราศาสตร์อิสลาม</option>
-                    <option value="ชื่อดวงดาวภาษาอาหรับ 88 กลุ่มดาว">ชื่อดวงดาวภาษาอาหรับ 88 กลุ่มดาว</option>
-                    <option value="การคำนวณทิศกิบลัต & เวลาละหมาด">การคำนวณทิศกิบลัต & เวลาละหมาด</option>
-                    <option value="ปฏิทินฮิจเราะห์ & การดูจันทร์เสี้ยว">ปฏิทินฮิจเราะห์ & การดูจันทร์เสี้ยว</option>
-                    <option value="มุมมองต่อจักรวาลและความเชื่อ">มุมมองต่อจักรวาลและความเชื่อ</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label>ระดับความพึงพอใจ</label>
-                  <div id="starRatingSelect" style="display:flex;gap:6px;height:42px;align-items:center;">
-                    ${[1,2,3,4,5].map(n => `
-                      <button type="button" class="stage-btn ${n<=currentStarRating?'active':''}" style="padding:6px 11px;font-size:14px;" onclick="selectCommentRating(${n})">${n}</button>
-                    `).join('')}
-                  </div>
-                </div>
-              </div>
-
-              <div class="form-group" style="margin-bottom:16px;">
-                <label for="commentText">ข้อความแสดงความคิดเห็น *</label>
-                <textarea id="commentText" class="seaglass-textarea" placeholder="แบ่งปันความคิดเห็น คำถาม หรือข้อเสนอแนะของคุณที่นี่..." required></textarea>
-              </div>
-
-              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-                <button type="submit" class="action-btn">
-                  โพสต์ความคิดเห็น
-                </button>
-              </div>
+        <section class="contact-directory" aria-labelledby="contact-directory-title">
+          <header>
+            <h3 id="contact-directory-title">พูดคุยกับทีม Al-Falak</h3>
+            <p>ส่งคำถามเกี่ยวกับบทเรียน แจ้งจุดที่ควรแก้ไข หรือเสนอหัวข้อที่อยากเรียนรู้ทางอีเมล ติดตามกิจกรรมและภาพท้องฟ้าผ่าน Facebook และ Instagram ได้ครับ</p>
+          </header>
+          <ul class="contact-channels">${document.getElementById('footer-contact-channels').innerHTML}</ul>
+          <nav class="contact-related" aria-label="ข้อมูลเกี่ยวกับเว็บไซต์">
+            <a href="#about">เกี่ยวกับโครงการ</a>
+            <a href="#reference-index-title">แหล่งอ้างอิงและเครดิตภาพ</a>
+          </nav>
+        </section>
+        <section class="community-feedback" aria-labelledby="community-title">
+          <h3 id="community-title">ความคิดเห็นและคะแนนจากผู้ใช้งาน</h3>
+          <p>ส่งความคิดเห็นได้ด้วยนามแฝง ข้อความและคะแนนจะแสดงต่อสาธารณะ โปรดหลีกเลี่ยงข้อมูลส่วนตัว</p>
+          <div class="community-columns">
+            <form class="community-form" data-community-form>
+              <label>ชื่อหรือนามแฝง<input name="name" maxlength="45" autocomplete="nickname" required></label>
+              <fieldset>
+                <legend>ให้คะแนนเว็บไซต์</legend>
+                <div class="community-stars">${[1,2,3,4,5].map(value => `<label>
+                  <input type="radio" name="rating" value="${value}" aria-label="${value} ดาว" required>
+                  <span aria-hidden="true">★</span></label>`).join('')}</div>
+              </fieldset>
+              <label>ความคิดเห็น<textarea name="message" rows="4" maxlength="1000" required></textarea></label>
+              <button class="reader-action" type="submit">ส่งความคิดเห็น</button>
+              <p data-community-status role="status"></p>
             </form>
-
-            <div id="commentStatusBox" style="display:none;margin-top:14px;" class="quran-box"></div>
-          </section>
-
-          <section class="reader-section">
-            <h3>รายการความคิดเห็น</h3>
-            <div id="commentsFeedList"></div>
-          </section>
-        </div>
+            <div class="community-feed">
+              <h4>ความคิดเห็นล่าสุด</h4>
+              <p class="reader-meta" data-community-summary></p>
+              <div data-community-list></div>
+            </div>
+          </div>
+          <details class="reader-disclosure local-notes" data-community-local hidden>
+            <summary><strong>บันทึกส่วนตัวจากรุ่นก่อน</strong></summary>
+            <p class="reader-meta">ข้อความเหล่านี้อยู่บนอุปกรณ์นี้</p>
+            <div data-community-local-list></div>
+          </details>
+        </section>
       `;
-
-      renderCommentsFeed();
-    }
-
-    function selectCommentRating(rating) {
-      currentStarRating = rating;
-      const wrap = document.getElementById('starRatingSelect');
-      if (!wrap) return;
-      wrap.innerHTML = [1,2,3,4,5].map(n => `
-        <button type="button" class="stage-btn ${n===currentStarRating?'active':''}" style="padding:6px 11px;font-size:14px;" onclick="selectCommentRating(${n})">${n}</button>
-      `).join('');
+      mountCommunityFeedback(container);
     }
 
     function escapeHtmlStr(str) {
@@ -3129,110 +3199,39 @@
         .replace(/'/g, "&#039;");
     }
 
-    function renderCommentsFeed() {
-      const feed = document.getElementById('commentsFeedList');
-      const countEl = document.getElementById('totalCommentsCount');
-      const comments = getStoredComments();
-      if (countEl) countEl.textContent = comments.length;
-      if (!feed) return;
-
-      if (comments.length === 0) {
-        feed.innerHTML = `<div style="text-align:center;color:#aaa;padding:30px;">ยังไม่มีความคิดเห็น มาร่วมเขียนความคิดเห็นคนแรกกันเลย!</div>`;
-        return;
-      }
-
-      feed.innerHTML = comments.map(c => `
-        <article class="reader-comment">
-          <header><strong>${escapeHtmlStr(c.name)}</strong><span class="reader-meta">${escapeHtmlStr(c.time)}</span></header>
-          <p class="reader-meta">${escapeHtmlStr(c.role)} · ${escapeHtmlStr(c.topic)} · ${c.rating || 5}/5</p>
-          <p class="reader-comment-message">${escapeHtmlStr(c.message)}</p>
-          <button type="button" class="reader-action" aria-pressed="${Boolean(c.liked)}" onclick="toggleLikeComment('${c.id}')">ถูกใจ (${c.likes || 0})</button>
-          ${c.isUser ? `<button type="button" class="reader-action" onclick="deleteUserComment('${c.id}')">ลบความคิดเห็น</button>` : ''}
-        </article>
-      `).join('');
-    }
-
-    function handlePostComment(e) {
-      if (e) e.preventDefault();
-      const nameInput = document.getElementById('commentAuthor');
-      const roleInput = document.getElementById('commentRole');
-      const topicInput = document.getElementById('commentTopic');
-      const textInput = document.getElementById('commentText');
-
-      const name = (nameInput?.value || "").trim();
-      const role = (roleInput?.value || "ผู้ใช้งานทั่วไป").trim();
-      const topic = (topicInput?.value || "ภาพรวมเว็บไซต์").trim();
-      const message = (textInput?.value || "").trim();
-
-      if (!name || !message) return;
-
-      const now = new Date();
-      const timeStr = `${now.toLocaleDateString('th-TH', { day:'numeric', month:'short', year:'numeric' })} เวลา ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} น.`;
-
-      const comments = getStoredComments();
-      comments.unshift({
-        id: "u_" + Date.now(),
-        name,
-        role,
-        topic,
-        rating: currentStarRating,
-        message,
-        time: timeStr,
-        likes: 0,
-        liked: false,
-        isUser: true
-      });
-
-      saveStoredComments(comments);
-      if (textInput) textInput.value = "";
-      renderCommentsFeed();
-
-      const statusBox = document.getElementById('commentStatusBox');
-      if (statusBox) {
-        statusBox.style.display = 'block';
-        statusBox.innerHTML = `<strong style="color:#4ade80;">✅ โพสต์ความคิดเห็นของคุณเรียบร้อยแล้ว ขอบคุณที่ร่วมแบ่งปันความคิดเห็นครับ!</strong>`;
-      }
-    }
-
-    function toggleLikeComment(commentId) {
-      const comments = getStoredComments();
-      const target = comments.find(c => c.id === commentId);
-      if (target) {
-        target.liked = !target.liked;
-        target.likes = Math.max(0, (target.likes || 0) + (target.liked ? 1 : -1));
-        saveStoredComments(comments);
-        renderCommentsFeed();
-      }
-    }
-
-    function deleteUserComment(commentId) {
-      const comments = getStoredComments().filter(c => c.id !== commentId);
-      saveStoredComments(comments);
-      renderCommentsFeed();
-    }
     function syncRoute() {
       const key = location.hash.slice(1);
       if (key === 'menu') {
         openStartHub();
-      } else if (sections.has(key)) {
-        openModal(key);
+      } else if (modalRoute(key)) {
+        openModal(...modalRoute(key));
       } else {
+        const origin = history.state?.alfalakOrigin;
+        const hash = location.hash;
         closeStartHub(false);
         closeModal(false);
+        if (origin) requestAnimationFrame(() => {
+          if (location.hash !== hash || history.state?.alfalakOrigin?.scroll !== origin.scroll) return;
+          window.scrollTo({top: origin.scroll, behavior: 'instant'});
+          document.dispatchEvent(new CustomEvent('alfalak-restore-navigation', {detail: origin}));
+        });
+        else history.scrollRestoration = 'auto';
       }
     }
     document.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target.closest('a[href^="#"]');
       const key = link?.hash.slice(1);
-      if (!sections.has(key)) return;
+      const route = modalRoute(key);
+      if (!route && key !== 'menu') return;
       event.preventDefault();
-      openModal(key);
+      if (route) openModal(...route, link);
+      else openStartHub(link);
     });
     addEventListener('hashchange', syncRoute);
     addEventListener('DOMContentLoaded', syncRoute);
     document.addEventListener('keydown', event => {
-      if (document.querySelector('#calculationWorksheet[open]')) return;
+      if (document.querySelector('#calculationWorksheet[open], .phen-lightbox[open]')) return;
       const hub = document.querySelector('#startHubBackdrop.is-open');
       const modalOpen = document.body.classList.contains('dialog-open');
       if (event.key === 'Escape' && (hub || modalOpen)) {
@@ -3264,11 +3263,19 @@
   <script src="quran-reader.js?v=surah-names"></script>
   <script src="reading-directory.js"></script>
   <script src="cosmology-belief.js"></script>
+  <script src="phenomena/catalog.js"></script>
+  <script src="phenomena/lessons.js"></script>
+  <script src="phenomena/covers.js"></script>
+  <script src="phenomena/lesson-notes.js"></script>
+  <script src="phenomena/extended-reader.js"></script>
+  <script src="phenomena/reader.js"></script>
   <script src="learn.js?v=integrated-readers"></script>
   <script src="stellarium.js"></script>
   <script src="instrument-practice.js"></script>
   <script src="instruments.js"></script>
   <script src="navigation.js"></script>
+  <script src="community.js"></script>
+  <script src="exhibition.js"></script>
   <script type="module" src="moon-viewer.js?v=astronaut"></script>
 </body>
 </html>

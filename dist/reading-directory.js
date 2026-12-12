@@ -2,13 +2,12 @@
 function bindReadingDirectory(container, openArticle) {
   const directory = container.firstElementChild;
   const buttons = [...directory.querySelectorAll('[data-open-reading]')];
-  const scroll = () => { container.scrollTop = 0; };
   for (const button of buttons) {
     button.addEventListener('click', () => {
       const detail = document.createElement('section');
       detail.innerHTML = `<button type="button" class="reader-action" data-reading-back>กลับไปที่รายการ</button>${openArticle(Number(button.dataset.openReading))}`;
       directory.replaceWith(detail);
-      scroll();
+      container.scrollIntoView({block: 'start', behavior: 'instant'});
       const heading = detail.querySelector('h3');
       if (heading) {
         heading.tabIndex = -1;

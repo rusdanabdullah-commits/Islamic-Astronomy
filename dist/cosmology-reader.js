@@ -4,13 +4,14 @@ function cosmologySourceLinks(sources) {
 
 function renderCosmologyVerses(references) {
   return references.map(([ref, thaiName]) => {
-    const [, , arabic, thai] = QURAN_SKY_VERSES.find(verse => verse[0] === ref);
+    const [, , arabic, thai] = quranVerseByRef.get(ref);
     const [, arabicName] = QURAN_SURAH_NAMES[Number(ref.split(':')[0])];
     return `
       <figure class="reader-verse">
         <figcaption>ซูเราะฮ์ ${thaiName} <bdi lang="ar" dir="rtl">${arabicName}</bdi> · <a href="https://quran.com/${ref}">${ref}</a></figcaption>
         <blockquote class="reader-arabic" lang="ar" dir="rtl">${arabic}</blockquote>
-        <p>${thai}</p>
+        <p>${quranText(thai)}</p>
+        <p class="reader-meta">${quranSourceCredit}</p>
       </figure>`;
   }).join('');
 }
@@ -26,9 +27,14 @@ const QURAN_CREATION_STAGES = [
 ];
 
 function renderCosmologyPhoto(file, caption) {
+  const rights = {
+    'cosmology-crab.webp': '<a href="https://esahubble.org/images/heic0515a/">ต้นฉบับ</a> · <a href="https://esahubble.org/copyright/">CC BY 4.0</a> · แปลงเป็น WebP',
+    'cosmology-planck.webp': '<a href="https://www.esa.int/media/planck-cmb-en-374995">ต้นฉบับ</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a> · ย่อขนาดและแปลงเป็น WebP',
+    'webb-deep-field.webp': '<a href="https://esawebb.org/images/weic2212a/">ต้นฉบับ</a> · <a href="https://esawebb.org/copyright/">CC BY 4.0</a> · WebP',
+  }[file];
   return `<figure class="cosmology-inline-photo">
     <img src="${file}" alt="${caption}" loading="lazy" decoding="async">
-    <figcaption class="reader-meta">${caption}</figcaption>
+    <figcaption class="reader-meta">${caption}${rights ? ' · ' + rights : ''}</figcaption>
   </figure>`;
 }
 
@@ -57,7 +63,7 @@ function renderCosmologyDirectory(container) {
       <div class="reader-prose">
         <h3 tabindex="-1">${stage.name} <bdi lang="ar" dir="rtl">${stage.ar}</bdi></h3>
         ${renderCosmologyVerses(stage.refs)}
-        <p class="reader-meta">ตัวบทและคำแปลไทยจากคลังอัลกุรอานของเว็บ · Quran.com และศูนย์กษัตริย์ฟะฮัด</p>
+        <p class="reader-meta">${quranSourceCredit}</p>
         <h4>อ่านตามเอกสารอัสมาอฺฟิลกุรอาน</h4>
         <p>${stage.text}</p>
         <h4>${stage.match}</h4>
