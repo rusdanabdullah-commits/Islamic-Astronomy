@@ -4,6 +4,7 @@ import {
 } from '../phenomena-science.mjs';
 
 export default {
+  defaultView:'ground',
   controls:[range('x','ตำแหน่งตามแนวโคจร (รัศมีเงามืด)',-3,3,0,.02),range('node','เยื้องจากศูนย์เงา',0,1.85,0,.01),range('tilt','ความเอียงแนวผ่านเงา',0,12,5.145,.005),views],
   guide:[['เต็มดวง', {x:0,node:.15,view:'ground'}],['บางส่วน',{x:0,node:1.09,view:'ground'}],['เงามัว',{x:0,node:1.62,view:'space'}],['ออกจากเงา',{x:2.3,node:0,view:'space'}]],
   build(s) {

@@ -52,6 +52,14 @@ function panelColor(ctx) {
   for (const [p, color] of [[0, '#7c512f'], [.27, '#dfb873'], [.55, '#c28e50'], [.75, '#eed098'], [1, '#865935']]) tone.addColorStop(p, color);
   ctx.fillStyle = tone;
   ctx.fillRect(0, 0, 512, 512);
+  // Fine circular machining marks stay attached to the engraved plate while it rotates.
+  ctx.save();
+  ctx.lineWidth=.28;
+  for(let r=7;r<360;r+=1.72){
+    ctx.strokeStyle=r%5<2?'rgba(255,233,179,.16)':'rgba(78,49,28,.10)';
+    circle(ctx,r);
+  }
+  ctx.restore();
   ctx.strokeStyle = '#573924';
   ctx.fillStyle = '#38261a';
   ctx.lineWidth = 1;
@@ -150,6 +158,21 @@ function astrolabePlate(ctx, latitude, back) {
       previous = xy;
     }
   }
+  // Lines of constant azimuth intersect the altitude circles on the tympan.
+  ctx.strokeStyle='#775c40';
+  ctx.lineWidth=.55;
+  for(let az=0;az<360;az+=15){
+    const a=az*rad;
+    ctx.beginPath();
+    for(let altitude=0;altitude<=90;altitude+=2){
+      const h=altitude*rad;
+      const dec=Math.asin(Math.sin(phi)*Math.sin(h)+Math.cos(phi)*Math.cos(h)*Math.cos(a));
+      const hour=Math.atan2(-Math.cos(h)*Math.sin(a),Math.sin(h)*Math.cos(phi)-Math.cos(h)*Math.sin(phi)*Math.cos(a));
+      const xy=altitudeOnPlate(hour/rad,dec/rad);
+      if(altitude===0)ctx.moveTo(...xy);else ctx.lineTo(...xy);
+    }
+    ctx.stroke();
+  }
   ctx.restore();
   paintText(ctx, latitude.toFixed(2) + '° N', 256, 164, 12);
 }
@@ -179,9 +202,17 @@ function quadrantPlate(ctx) {
   }
 }
 
+// An open sight vane leaves the line of sight visible when reading the alidade.
+function sightVane(parent,x,y,z){
+  for(const side of [-1,1]){
+    solid(parent,new T.BoxGeometry(.053,.12,.023),edge,x,y,z+side*.065);
+    solid(parent,new T.BoxGeometry(.053,.022,.15),edge,x,y+side*.052,z);
+  }
+}
+
 function makeQuadrant(scene) {
   const group = new T.Group();
-  group.position.set(-.6, 1.75, 0);
+  group.position.set(-.6, 2.18, 0);
   scene.add(group);
   const shape = new T.Shape();
   shape.moveTo(0, 0);
@@ -190,12 +221,10 @@ function makeQuadrant(scene) {
   shape.closePath();
   solid(group, new T.ExtrudeGeometry(shape, {depth: .075, steps: 1, bevelThickness: .015, bevelSize: .012, bevelSegments: 2, curveSegments: 80}), brass);
   solid(group, new T.PlaneGeometry(1.973, 1.973), engraved(quadrantPlate), .929, -.929, .093);
-  for (const x of [.31, 1.18]) {
-    solid(group, new T.BoxGeometry(.15, .17, .21), edge, x, .09, .025);
-    solid(group, new T.BoxGeometry(.095, .055, .215), ink, x, .106, .03);
-  }
-  const drop = rod(scene, [-.6, 1.75, .16], [-.6, -.32, .16], .009, cord);
-  const weight = solid(scene, new T.OctahedronGeometry(.09), edge, -.6, -.35, .16);
+  for (const x of [.31,1.18]) sightVane(group,x,.09,.07);
+  disc(group,.055,.055,.13,edge);
+  const drop = rod(scene, [-.6, 2.18, .16], [-.6, .18, .16], .009, cord);
+  const weight = solid(scene, new T.OctahedronGeometry(.09), edge, -.6, .14, .16);
   return {change(state) {
     group.rotation.z = -state.angle * rad;
     drop.visible = weight.visible = true;
@@ -229,7 +258,7 @@ function makeAstrolabe(scene) {
   alidade.position.z = -.14;
   group.add(alidade);
   rod(alidade, [-1.12, 0, 0], [1.12, 0, 0], .038, steel);
-  for (const x of [-.7, .7]) solid(alidade, new T.BoxGeometry(.09, .095, .16), edge, x, 0, -.065);
+  for (const x of [-.7, .7]) sightVane(alidade,x,0,-.09);
   disc(group, .08, .065, .20, edge);
   disc(group, .08, .065, -.21, edge);
   let lastLatitude;
@@ -325,7 +354,6 @@ export function createInstrumentScene(host) {
   let mode;
   let state;
   let disposed = false;
-  let drag;
   let frame;
   let lastWidth, lastHeight;
   const staticObjects = new Set(scene.children);
@@ -346,10 +374,11 @@ export function createInstrumentScene(host) {
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
       }
+      const fitted=distance/Math.min(1,camera.aspect);
       camera.position.set(
-        center.x + Math.sin(azimuth) * Math.cos(elevation) * distance,
-        center.y + Math.sin(elevation) * distance,
-        center.z + Math.cos(azimuth) * Math.cos(elevation) * distance
+        center.x + Math.sin(azimuth) * Math.cos(elevation) * fitted,
+        center.y + Math.sin(elevation) * fitted,
+        center.z + Math.cos(azimuth) * Math.cos(elevation) * fitted
       );
       camera.lookAt(center);
       renderer.render(scene, camera);
@@ -371,10 +400,11 @@ export function createInstrumentScene(host) {
   }
 
   function preset(view) {
-    azimuth = view === 'top' ? 0 : .26;
-    elevation = view === 'top' ? 1.565 : mode === 'sundial' ? .75 : .23;
-    center = new T.Vector3(0, mode === 'sundial' ? .05 : 1.16, 0);
-    distance = mode === 'sundial' ? 5.9 : 6.1;
+    const reading=view==='top';
+    azimuth = reading ? 0 : .26;
+    elevation = reading ? (mode==='sundial'?1.565:0) : mode === 'sundial' ? .75 : .23;
+    center = new T.Vector3(0, mode === 'sundial' ? .05 : mode==='quadrant'?1.26:1.39, 0);
+    distance = reading ? 5.1 : 6.1;
     paint();
   }
 
@@ -397,7 +427,7 @@ export function createInstrumentScene(host) {
     sunlight.visible = sunDisc.visible = beam.visible = lit;
     sky.intensity = lit ? 1.72 : 1.28;
     sunlight.position.copy(direction).multiplyScalar(10);
-    const target = mode === 'quadrant' ? new T.Vector3(-.6, 1.75, 0) : mode === 'astrolabe' ? new T.Vector3(0, 1.37, 0) : new T.Vector3(0, .16, 0);
+    const target = mode === 'quadrant' ? new T.Vector3(-.6, 2.18, 0) : mode === 'astrolabe' ? new T.Vector3(0, 1.37, 0) : new T.Vector3(0, .16, 0);
     sunDisc.position.copy(target).addScaledVector(direction, 2.10);
     beam.geometry.setFromPoints([sunDisc.position, target]);
     beam.computeLineDistances();
@@ -413,20 +443,24 @@ export function createInstrumentScene(host) {
     elevation = Math.max(-.16, Math.min(1.565, elevation + dy));
     paint();
   }
+  const contacts=new Map();
+  const gap=()=>{const [a,b]=contacts.values();return Math.hypot(a.x-b.x,a.y-b.y);};
   canvas.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || drag) return;
-    drag = {id: event.pointerId, x: event.clientX, y: event.clientY};
+    if(event.button!==0||contacts.size===2)return;
+    contacts.set(event.pointerId,{x:event.clientX,y:event.clientY});
     canvas.setPointerCapture?.(event.pointerId);
   });
   canvas.addEventListener('pointermove', event => {
-    if (drag?.id !== event.pointerId) return;
-    orbit((drag.x - event.clientX) * .008, (event.clientY - drag.y) * .008);
-    drag.x = event.clientX;
-    drag.y = event.clientY;
+    const prev=contacts.get(event.pointerId);
+    if(!prev)return;
+    const before=contacts.size===2?gap():0;
+    contacts.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if(contacts.size===1)orbit((prev.x-event.clientX)*.008,(event.clientY-prev.y)*.008);
+    else if(before>0&&gap()>0)zoom(Math.log(before/gap()));
   });
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(type, event => {
-    if (drag?.id === event.pointerId) drag = null;
-  });
+  for(const event of ['pointerup','pointercancel','lostpointercapture']){
+    canvas.addEventListener(event,e=>contacts.delete(e.pointerId));
+  }
   canvas.addEventListener('wheel', event => {
     event.preventDefault();
     zoom(event.deltaY * .0014);

@@ -4,6 +4,7 @@ import {
 } from '../phenomena-science.mjs';
 
 export default {
+  defaultView:'ground',
   timed:true,spinner:'offset',controls:[timeSlide(-250,250),views],
   guide:[['ช่วงความสว่างสูงสุดจากแบบจำลอง',{},'venusPeak'],['ช่วงมุมห่างมากที่สุด',{},'venusElongation'],['เปรียบเทียบเฟสจากพื้นโลก',{view:'ground'}]],
   build(s,state,A){

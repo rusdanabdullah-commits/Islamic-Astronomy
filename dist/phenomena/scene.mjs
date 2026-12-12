@@ -5,7 +5,7 @@ export function createPhenomenaScene(host, {center = [4.15, 0, 0], radius = 11, 
   const gl = renderer.getContext();
   const rendererInfo = gl.getExtension('WEBGL_debug_renderer_info');
   const software = rendererInfo && /swiftshader|llvmpipe|software/i.test(gl.getParameter(rendererInfo.UNMASKED_RENDERER_WEBGL));
-  renderer.setPixelRatio(software ? .8 : Math.min(window.devicePixelRatio || 1, 1.65));
+  renderer.setPixelRatio(software ? .8 : Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = T.SRGBColorSpace;
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(40, 1, .1, 90);
@@ -16,7 +16,7 @@ export function createPhenomenaScene(host, {center = [4.15, 0, 0], radius = 11, 
   host.prepend(renderer.domElement);
   let yaw = -.22, pitch = .48, zoom = 1;
   let defaultYaw = yaw, defaultPitch = pitch, defaultZoom=1, framing;
-  let active;
+  let active, fixedDirection=false;
   let frame = 0;
   let alive = true;
   let canvasWidth = 0, canvasHeight = 0;
@@ -74,13 +74,13 @@ export function createPhenomenaScene(host, {center = [4.15, 0, 0], radius = 11, 
   const {signal} = input;
   if(smooth) document.addEventListener('visibilitychange', draw, {signal});
   host.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || !event.isPrimary) return;
+    if (fixedDirection || event.button !== 0 || !event.isPrimary) return;
     motion=undefined;
     host.setPointerCapture(event.pointerId);
     active = [event.clientX, event.clientY];
   }, {signal});
   host.addEventListener('pointermove', event => {
-    if (!active || !host.hasPointerCapture(event.pointerId)) return;
+    if (fixedDirection || !active || !host.hasPointerCapture(event.pointerId)) return;
     yaw -= (event.clientX - active[0]) * .009;
     pitch = Math.max(-1.3, Math.min(1.3, pitch + (event.clientY - active[1]) * .009));
     active = [event.clientX, event.clientY];
@@ -106,7 +106,7 @@ export function createPhenomenaScene(host, {center = [4.15, 0, 0], radius = 11, 
   host.addEventListener('keydown', event => {
     const moves = {ArrowLeft: [-.14, 0], ArrowRight: [.14, 0], ArrowUp: [0, .14], ArrowDown: [0, -.14]};
     const move = moves[event.key];
-    if (!move) return;
+    if (!move || fixedDirection) return;
     event.preventDefault();
     motion=undefined;
     yaw += move[0];
@@ -149,5 +149,5 @@ export function createPhenomenaScene(host, {center = [4.15, 0, 0], radius = 11, 
     renderer.forceContextLoss();
     renderer.domElement.remove();
   }
-  return {T, scene, lighting, canvas:renderer.domElement, draw, changeZoom, reset, orient, dispose, get alive() {return alive;}};
+  return {setFixedDirection(value){fixedDirection=value;},T, scene, lighting, canvas:renderer.domElement, draw, changeZoom, reset, orient, dispose, get alive() {return alive;}};
 }

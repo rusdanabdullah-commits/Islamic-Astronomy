@@ -2,6 +2,7 @@ import {DAY_MS, KAABA, fullMoons, solarNoonAlignment} from './phenomena-science.
 import {loadPhenomenonModel} from './models.mjs';
 import {nextApparentApproach} from './event-geometry.mjs';
 import {sceneGuides} from './scene-guide.mjs';
+import {addGroundScene, groundCamera, horizonCamera} from './ground-scenes.mjs';
 import {localDiagram} from './local-diagrams.mjs';
 
 const utc = time => time.toISOString().slice(0,16).replace('T',' ')+' UTC';
@@ -107,6 +108,7 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
   }
   if(id==='opposition') state.time=A.SearchRelativeLongitude(values.body,0,date).date;
   if(id==='planetary-transit') state.time=A.SearchTransit(values.body,date).start.date;
+  let diagramSelected=false;
   let view, model, timer, frame, disposed=false, step=-1, visible=true, webglRequested=false, webglUnavailable=false;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const signal=new AbortController();
@@ -123,16 +125,17 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
       <div><strong data-model-title></strong><p data-model-cue></p></div>
       ${viewControl?controlMarkup(viewControl):''}
     </div>
-    ${definition.quick?`<div class="phen-scenario-buttons" role="group" aria-label="เลือกตัวอย่าง">${definition.guide.map(([title],index)=>`<button type="button" class="reader-action" data-model-scenario="${index}" aria-pressed="false">${title}</button>`).join('')}</div><p data-model-scenario-note class="reader-meta" aria-live="polite" hidden></p>`:''}
+    ${definition.guide.length?`<div class="phen-scenario-buttons" role="group" aria-label="เลือกตัวอย่าง">${definition.guide.map(([title],index)=>`<button type="button" class="reader-action" data-model-scenario="${index}" aria-pressed="false">${title}</button>`).join('')}</div><p data-model-scenario-note class="reader-meta" aria-live="polite" hidden></p>`:''}
     <div class="phen-lab-controls" role="group" aria-label="ควบคุมฉาก">
       <button class="reader-action" type="button" data-model-play aria-pressed="false">เล่นการเปลี่ยนแปลง</button>
       <button class="reader-action" type="button" data-model-reset>คืนค่าเริ่มต้น</button>
-      ${definition.diagramOnly?'':'<label class="phen-label-toggle"><input type="checkbox" data-model-labels checked> ป้ายในฉาก</label>'}
+      <label class="phen-label-toggle"><input type="checkbox" data-model-labels checked> ป้ายในฉาก</label>
       <button class="reader-action" type="button" data-model-fullscreen>ขยายฉาก</button>
-      ${definition.diagramOnly?'':`<button class="reader-action" type="button" data-model-zoom="0.8" aria-label="ซูมเข้า" disabled>＋</button>
-      <button class="reader-action" type="button" data-model-zoom="1.25" aria-label="ซูมออก" disabled>−</button>`}
+      <button class="reader-action" type="button" data-model-zoom="0.8" aria-label="ซูมเข้า" disabled>＋</button>
+      <button class="reader-action" type="button" data-model-zoom="1.25" aria-label="ซูมออก" disabled>−</button>
     </div>
     ${definition.quick?sceneControls:''}
+    <button type="button" class="reader-action" data-model-chart hidden>ดูแผนภาพประกอบ</button>
     <div data-model-visual>
       <div data-model-diagram tabindex="0" role="region" aria-label="แบบจำลองจากพื้นโลก" hidden></div>
       <div class="phen-model-stage" tabindex="0" role="region" aria-label="ฉากแบบจำลอง ลากหรือใช้ปุ่มลูกศรเพื่อหมุน" data-model-stage${definition.diagramOnly?' hidden':''}>
@@ -182,7 +185,7 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
       find('time').closest('fieldset').hidden=!natural||values.mode!=='local';
       play.disabled=!natural||values.mode==='local';
     }
-    try {model=definition.build(values,state,A);}
+    try {model=definition.build(values,state,A);addGroundScene(model);}
     catch {find('error').textContent='คำนวณเงื่อนไขนี้ไม่ได้ ลองเปลี่ยนวันหรือตั้งค่าใหม่';return;}
     find('error').textContent='';
     find('metrics').innerHTML=model.metrics.map(([key,value])=>`<div><dt>${key}</dt><dd>${value}</dd></div>`).join('');
@@ -200,11 +203,14 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
   function renderVisual(camera){
     const hasDiagram=Boolean(model.diagram);
     const target=find('diagram');
-    target.hidden=!hasDiagram;
-    stage.hidden=hasDiagram;
-    for(const button of zooms) button.disabled=hasDiagram||!view;
-    if(find('labels')) find('labels').closest('label').hidden=hasDiagram;
-    if(hasDiagram){
+    const showChart=hasDiagram&&(diagramSelected||webglUnavailable);
+    find('chart').hidden=!hasDiagram||webglUnavailable;
+    find('chart').textContent=showChart?'ดูฉากสามมิติ':'ดูแผนภาพประกอบ';
+    target.hidden=!showChart;
+    stage.hidden=showChart;
+    for(const button of zooms) button.disabled=showChart||!view;
+    if(find('labels')) find('labels').closest('label').hidden=showChart;
+    if(showChart){
       target.innerHTML=localDiagram(model.diagram);
       find('mode').textContent='';
       return;
@@ -212,14 +218,19 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
     stage.dataset.sky=model.skyStyle||'space';
     stage.style.setProperty('--phen-sky',model.sky ?? 0);
     if(view) {
-      view.render(model,camera);
-      find('mode').textContent='ลากเพื่อหมุน หรือใช้ปุ่มลูกศรเมื่อโฟกัสฉาก';
+      const groundFrame=['twilight','dawn'].includes(model.diagram?.kind)?horizonCamera:groundCamera;
+      view.render(model,hasDiagram?groundFrame:camera);
+      const help=model.front?'ภาพตามแนวสายตา · ใช้ปุ่มซูมหรือกางสองนิ้วเพื่อดูรายละเอียด':'ลากเพื่อหมุน หรือใช้ปุ่มลูกศรเมื่อโฟกัสฉาก';
+      find('mode').textContent=help;
+      stage.setAttribute('aria-label',help);
     } else {
       flat.innerHTML=fallback(model,camera);
       find('mode').textContent=webglUnavailable?'แผนภาพสำรองแบบสองมิติ':'กำลังเปิดฉากสามมิติ';
       load3D();
     }
   }
+
+  find('chart').addEventListener('click',()=>{diagramSelected=!diagramSelected;schedule();},events);
 
   function load3D(){
     if(webglRequested) return;
@@ -228,7 +239,7 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
       if(disposed||!host.isConnected) return;
       view=module.mountModelView(stage,useFallback);
       flat.hidden=true;
-      if(!model.diagram) renderVisual(guidebook[values.view||'space'][2]);
+      renderVisual(guidebook[values.view||'space'][2]);
     }).catch(()=>{if(!disposed) useFallback();});
   }
 
@@ -246,7 +257,7 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
   play.addEventListener('click',()=>{
     if(timer){stop();return;}
     if(!spinner||!visible) return;
-    if(definition.quick) guide(-1);
+    guide(-1);
     play.setAttribute('aria-pressed','true');
     play.textContent='หยุด';
     const interval=motion.matches?350:105;
@@ -262,7 +273,7 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
   for(const el of sliders) el.addEventListener('input',()=>{
     stop();
     values[el.dataset.modelControl]=el.type==='range'?Number(el.value):el.value;
-    if(definition.quick) guide(-1);
+    guide(-1);
     schedule();
   },events);
 
@@ -271,7 +282,7 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
       const next=new Date(find('time').value+'+07:00');
       if(!find('time').validity.valid || !Number.isFinite(+next)) return;
       state.time=next;
-      if(definition.quick) guide(-1);
+      guide(-1);
       find('events')?.replaceChildren();
       stop();schedule();
     },events);
@@ -356,7 +367,7 @@ export async function mountPhenomenaLab(host,id,provinces=[]) {
   find('prev').addEventListener('click',()=>guide(step-1),events);
   find('next').addEventListener('click',()=>guide(step+1),events);
   find('done').addEventListener('click',()=>guide(-1),events);
-  find('reset').addEventListener('click',()=>{stop();state={...initial};values={...defaults};guide(-1);view?.reset();find('events')?.replaceChildren();sync();schedule();},events);
+  find('reset').addEventListener('click',()=>{stop();diagramSelected=false;state={...initial};values={...defaults};guide(-1);view?.reset();find('events')?.replaceChildren();sync();schedule();},events);
   for(const zoom of zooms) zoom.addEventListener('click',()=>view?.changeZoom(+zoom.dataset.modelZoom),events);
   const lab=host.firstElementChild;
   find('fullscreen').addEventListener('click',async ()=>{

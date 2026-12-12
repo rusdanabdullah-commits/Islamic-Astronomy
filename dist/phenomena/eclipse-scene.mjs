@@ -12,7 +12,7 @@ export function createEclipseView(host,onLoss) {
 
   function body(radius, color, unlit = false) {
     const Material = unlit ? T.MeshBasicMaterial : T.MeshStandardMaterial;
-    const mesh = new T.Mesh(new T.SphereGeometry(radius, 48, 32), new Material({color}));
+    const mesh = new T.Mesh(new T.SphereGeometry(radius, 88, 56), new Material({color}));
     scene.add(mesh);
     return mesh;
   }
@@ -54,7 +54,7 @@ export function createEclipseView(host,onLoss) {
     new T.MeshBasicMaterial({color: 0x607fd1, side: T.DoubleSide, transparent: true, opacity: .24, depthWrite: false}),
     new T.MeshBasicMaterial({color: 0xe89c48, side: T.DoubleSide, transparent: true, opacity: .24, depthWrite: false}),
   ];
-  const ring = 36;
+  const ring = 96;
   const coneIndices = [];
   for (let row = 0; row < 2; row++) {
     for (let p = 0; p < ring; p++) {

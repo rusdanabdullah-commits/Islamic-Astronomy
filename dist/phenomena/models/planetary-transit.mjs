@@ -4,6 +4,7 @@ import {
 } from '../phenomena-science.mjs';
 
 export default {
+  defaultView:'ground',
   timed:true,spinner:'position',controls:[pick('body','ดาวเคราะห์',[['Mercury','ดาวพุธ'],['Venus','ดาวศุกร์']]),range('position','แนวข้ามจานดวงอาทิตย์',-1.45,1.45,0,.01),range('impact','ระยะเยื้องศูนย์กลางจาน',0,1.5,.41,.01),views],
   guide:[['แนวการผ่านเห็นจากอวกาศ',{view:'space',position:-1.12}],['ดาวเคราะห์ปรากฏบนจาน',{view:'ground',position:0}],['ร่วมทิศวงในที่พลาดจานอาทิตย์',{view:'ground',impact:1.4}]],
   build(s,state,A){

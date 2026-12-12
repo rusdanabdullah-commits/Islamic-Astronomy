@@ -5,6 +5,7 @@ import {
 } from '../phenomena-science.mjs';
 
 export default {
+  defaultView:'ground',
   timed:true,spinner:'offset',controls:[pick('body','วัตถุแรก',[['Moon','ดวงจันทร์'],['Venus','ดาวศุกร์'],...planets]),pick('other','วัตถุที่สอง',[['Venus','ดาวศุกร์'],['Sun','ดวงอาทิตย์'],['Jupiter','ดาวพฤหัสบดี'],['Moon','ดวงจันทร์'],['Mars','ดาวอังคาร'],['Saturn','ดาวเสาร์']]),timeSlide(-30,30),pick('rays','แนวสายตา',[['show','แสดง'],['hide','ซ่อน']]),views],
   guide:[['ค้นช่วงเข้าใกล้ปรากฏของคู่ที่เลือก',{},'closest'],['ดวงจันทร์ร่วมทิศกับดวงอาทิตย์',{body:'Moon',other:'Sun'},'newMoon'],['ดูทิศจากโลก',{view:'space'}],['เทียบขนาดมุมและขอบฟ้า',{view:'ground'}]],
   build(s,state,A){
@@ -26,18 +27,23 @@ export default {
         if(s.rays==='show')m.line([[0,0,0],p],i?color.gold:color.axis,.85);
       }
     } else {
-      const offset=Math.min(2.05,Math.max(0.04,separation*.043));
+      // A tangent frame at the first object preserves sky position angle even across north.
+      const az=obs[0].azimuth*Math.PI/180, alt=obs[0].altitude*Math.PI/180;
+      const east=[Math.cos(az),0,-Math.sin(az)];
+      const up=[-Math.sin(alt)*Math.sin(az),Math.cos(alt),-Math.sin(alt)*Math.cos(az)];
+      const project=axis=>directions[1].reduce((sum,d,i)=>sum+d*axis[i],0);
+      const angle=Math.atan2(project(up),project(east));
+      const span=Math.min(2.2,separation*.68);
+      const spots=[-1,1].map(sign=>[sign*span*Math.cos(angle)/2,sign*span*Math.sin(angle)/2,.04]);
       m.skyStyle='horizon';
       m.sky=0;
-      m.line([[-2.35,-.65,0],[2.35,-.65,0]],color.guide,.56);
-      const spots=obs.map((h,i)=>[(i===0?-1:1)*offset,Math.max(-.81,Math.min(1.28,h.altitude/55)),.04]);
       for(const [i,spot] of spots.entries()){
         const texture=names[i].toLowerCase();
-        m.ball(spot,names[i]==='Sun'?.16:.085,i?color.gold:color.axis,bodyNames[names[i]],{unlit:true,texture});
+        m.ball(spot,Math.min(names[i]==='Sun'?.16:.085,Math.max(.021,span*.23)),i?color.gold:color.axis,bodyNames[names[i]],{unlit:true,texture});
       }
       if(s.rays==='show'&&s.body!==s.other)m.line(spots,color.guide,.67);
       m.marks.push([[0,-1.12,0],`มุมห่าง ${n(separation,3)}°`]);
-      m.hint='ตำแหน่งบนภาพฉายขยายมุมเพื่อแยกวัตถุ อ่านมุมห่างจริงจากตัวเลขใต้ฉาก';
+      m.hint='ด้านบนของภาพคือทิศขึ้นบนท้องฟ้าของผู้สังเกต ภาพขยายเพื่อเทียบทิศของวัตถุทั้งคู่ อ่านมุมห่างจริงจากตัวเลขใต้ฉาก';
     }
     labelTime(m,t);
     m.metric('มุมห่างที่ศูนย์กลางโลก',s.body===s.other?'เลือกวัตถุสองชนิดเพื่อเปรียบเทียบ':n(A.AngleBetween(a,b))+'°');

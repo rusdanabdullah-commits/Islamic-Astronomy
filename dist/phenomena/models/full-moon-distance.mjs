@@ -4,6 +4,7 @@ import {
 } from '../phenomena-science.mjs';
 
 export default {
+  defaultView:'ground',
   timed:true,controls:[range('month','ลำดับวันเพ็ญในปี',1,13,1),views],
   guide:[['เปรียบเทียบวันเพ็ญที่ไกลที่สุด',{},'farFull'],['เปรียบเทียบวันเพ็ญที่ใกล้ที่สุด',{},'nearFull']],
   build(s,state,A) {

@@ -82,6 +82,7 @@ function drawCrystal(model,s,apex,inside,exit){
 }
 
 export default {
+  defaultView:'ground',
   controls:[types,paths,range('index','ดัชนีหักเหของผลึก',1.28,1.35,1.31,.001),range('incidence','มุมตกกระทบบนผิวผลึก (°)',24,83,41),range('orientation','หมุนฉากผลึก (°)',-90,90,0),range('altitude','มุมเงยดวงอาทิตย์สำหรับซันด็อก (°)',0,35,8),views],
   spinner:'orientation',
   guide:[

@@ -2,6 +2,34 @@ import {createPhenomenaScene} from './scene.mjs';
 import {discMaterial, atmosphereMaterial, sunMaterial} from './phenomena-shaders.mjs';
 import {createSurfaceLibrary} from './surfaces.mjs';
 
+// Textures are generated in scene coordinates, so shoreline detail stays attached to the beach.
+function coastMaterial(T,patch){
+  return new T.ShaderMaterial({
+    side:T.DoubleSide,
+    uniforms:{water:{value:patch.surface==='water'},shore:{value:patch.shore??0},hour:{value:patch.hour??0}},
+    vertexShader:`varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`
+      varying vec3 p;uniform bool water;uniform float shore;uniform float hour;
+      float hash(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
+      float noise2(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);
+        return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+      void main(){
+        float grain=noise2(p.xz*72.),slow=noise2(p.xz*3.);
+        vec3 sand=mix(vec3(.48,.32,.16),vec3(.81,.64,.40),.26+.30*grain+.44*slow);
+        vec3 col=sand;
+        if(water){
+          float depth=max(0.,shore-p.x),wave=sin(19.*p.x+3.*sin(2.9*p.z+hour)+1.6*slow+hour*2.);
+          col=mix(vec3(.22,.52,.45),vec3(.018,.17,.23),smoothstep(0.,3.4,depth));
+          col+=vec3(.18,.27,.25)*smoothstep(.76,.99,wave)*(.12+.52*slow);
+          float foam=1.-smoothstep(.012,.085,depth-.045*slow);
+          col=mix(col,vec3(.83,.91,.84),foam);
+        }
+        gl_FragColor=vec4(col,1.);
+        #include <colorspace_fragment>
+      }`,
+  });
+}
+
 export function mountModelView(stage, onLoss) {
   let labels=[];
   const retiredMaterials=[];
@@ -45,7 +73,7 @@ export function mountModelView(stage, onLoss) {
   stage.append(annotations);
   const root = new T.Group();
   scene.add(root);
-  const globe = new T.SphereGeometry(1, 56, 32);
+  const globe = new T.SphereGeometry(1, 88, 56);
   const quad = new T.PlaneGeometry(2,2);
   const ring = new T.RingGeometry(1.28,2.32,96);
   const ringUv=ring.getAttribute('uv'), ringPosition=ring.getAttribute('position');
@@ -66,6 +94,7 @@ export function mountModelView(stage, onLoss) {
   }
 
   function render(model, frame) {
+    engine.setFixedDirection(Boolean(model.front));
     if(frame!==currentFrame) engine.orient(frame);
     current = model;
     currentFrame = frame;
@@ -78,7 +107,7 @@ export function mountModelView(stage, onLoss) {
         const leader=document.createElementNS(leaders.namespaceURI,'path');
         leaders.append(leader);
         annotations.append(label);
-        return {point:new T.Vector3(...point),label,leader,extent:(Array.from(text).length*6+14)/2};
+        return {point:new T.Vector3(...point),label,leader,extent:Math.max(20,(label.getBoundingClientRect().width||Array.from(text).length*6+14)/2)};
       });
     }else model.marks.forEach(([point],index)=>labels[index].point.set(...point));
     clear();
@@ -117,11 +146,37 @@ export function mountModelView(stage, onLoss) {
         objects.push(bands);root.add(bands);
       }
     }
+    for(const {position,size,color} of model.blocks||[]){
+      const mesh=new T.Mesh(new T.BoxGeometry(...size),new T.MeshStandardMaterial({color,roughness:.78}));
+      mesh.position.set(...position);
+      objects.push(mesh);root.add(mesh);
+    }
+    for(const sky of model.skies||[]){
+      const material=new T.ShaderMaterial({
+        side:T.DoubleSide,
+        uniforms:{type:{value:sky.kind==='false'?0:sky.kind==='true'?1:2},alt:{value:sky.altitude}},
+        vertexShader:'varying vec2 pos;void main(){pos=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+        fragmentShader:`
+          varying vec2 pos; uniform int type; uniform float alt;
+          void main(){
+            float h=pos.y, x=pos.x-.5;
+            float daylight=smoothstep(-18.,4.,alt);
+            vec3 base=mix(vec3(.006,.011,.032),vec3(.09,.28,.53),type==2?daylight:0.);
+            float band=exp(-12.*h*h-3.*x*x);
+            float pillar=exp(-x*x/(.003+.012*(1.-h))-2.7*h);
+            vec3 col=base+(type==0?vec3(.34,.38,.42)*pillar:type==1?vec3(.80,.44,.17)*band:vec3(.98,.46,.16)*band*daylight);
+            gl_FragColor=vec4(col,1.);
+            #include <colorspace_fragment>
+          }`,
+      });
+      const mesh=new T.Mesh(new T.PlaneGeometry(sky.width,2.65),material);
+      mesh.position.set(sky.x,1.32,-.15);objects.push(mesh);root.add(mesh);
+    }
     for(const patch of model.patches||[]){
       const [a,b,c,d]=patch.vertices;
       const geometry=new T.BufferGeometry();
       geometry.setAttribute('position',new T.Float32BufferAttribute([...a,...b,...c,...a,...c,...d],3));
-      const mesh=new T.Mesh(geometry,new T.MeshBasicMaterial({color:patch.color,side:T.DoubleSide,transparent:true,opacity:patch.opacity??.82}));
+      const mesh=new T.Mesh(geometry,patch.surface?coastMaterial(T,patch):new T.MeshBasicMaterial({color:patch.color,side:T.DoubleSide,transparent:true,opacity:patch.opacity??.82}));
       objects.push(mesh);root.add(mesh);
     }
     for(const ribbon of model.ribbons || []){

@@ -156,7 +156,7 @@ function solarShadow(A,s,state,isKaaba) {
   const direction=angle(h.azimuth+180);
   const q=isKaaba?bearing(lat,lon,...KAABA):null;
   const remote=isKaaba?horizontal(A,'Sun',t,...KAABA):null;
-  m.diagram={kind:'shadow',local:{altitude:h.altitude,direction,azimuth:h.azimuth,length,pole,q},remote:remote&&{altitude:remote.altitude}};
+  m.diagram={kind:'shadow',local:{altitude:h.altitude,direction,azimuth:h.azimuth,length,pole,q},remote:remote&&{altitude:remote.altitude,azimuth:remote.azimuth}};
   labelTime(m,t);
   m.metric('ดวงอาทิตย์ ณ จุดสังเกต · มุมเงย / มุมทิศ',`${n(h.altitude)}° / ${n(h.azimuth)}°`);
   if(!isKaaba) m.metric('เที่ยงสุริยะจริงใกล้เวลาที่เลือก',clock(noon.date));

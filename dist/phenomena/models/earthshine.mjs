@@ -3,6 +3,7 @@ import {
 } from '../phenomena-science.mjs';
 
 export default {
+  defaultView:'ground',
   timed:true, spinner:'offset',controls:[range('offset','เลื่อนดิถีจากวันอ้างอิง (วัน)',-7,7,2,.1),range('albedo','สัดส่วนแสงที่โลกสะท้อนโดยประมาณ',0,.6,.3,.01),pick('ray','เส้นทางแสง',[['show','แสดง'],['hide','ซ่อน']]),views],
   guide:[['แสงสะท้อนโลกใกล้จันทร์เสี้ยว',{offset:2,view:'ground',albedo:.3}],['ตัดแสงสะท้อนจากโลก',{albedo:0}],['เพิ่มการสะท้อนเพื่อเปรียบเทียบ',{albedo:.6}]],
   build(s,state,A) {

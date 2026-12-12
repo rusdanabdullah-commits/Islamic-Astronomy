@@ -4,6 +4,7 @@ import {
 } from '../phenomena-science.mjs';
 
 export default {
+  defaultView:'ground',
   timed:true,spinner:'offset',controls:[range('offset','วันจากวันเริ่มต้น',0,29.6,0,.1),views],
   guide:[['จันทร์ดับ',{},'newMoon'],['เสี้ยวข้างขึ้น',{offset:3.7,view:'ground'}],['ครึ่งดวงข้างขึ้น',{offset:7.4,view:'ground'}],['ค่อนดวงข้างขึ้น',{offset:11.1,view:'ground'}],['เต็มดวง',{offset:14.8,view:'ground'}],['ค่อนดวงข้างแรม',{offset:18.5,view:'ground'}],['ครึ่งดวงข้างแรม',{offset:22.1,view:'ground'}],['เสี้ยวข้างแรม',{offset:26,view:'ground'}]],
   build(s,state,A) {

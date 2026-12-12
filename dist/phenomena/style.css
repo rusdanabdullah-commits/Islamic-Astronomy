@@ -267,3 +267,6 @@
 @media(min-width:660px){
   .phen-diagram-pair figure:nth-child(3):last-child { grid-column:1/-1; max-width:350px; }
 }
+
+.phen-general-lab [data-model-stage], .phen-space { touch-action:none; }
+.phen-general-lab [data-model-chart] { margin-bottom:.5rem; }

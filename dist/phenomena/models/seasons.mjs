@@ -42,7 +42,7 @@ export default {
       const trajectory=Array.from({length:49},(_,i)=>horizontal(A,'Sun',new Date(+noon+(i-24)*1800000),state.lat,state.lon));
       const events=A.Seasons(t.getUTCFullYear());
       const closest=seasonalEvents.find(([key])=>Math.abs(events[key].date-t)<60000);
-      g.diagram={kind:'seasons',altitudes:trajectory.map(point=>point.altitude),hours,dayAz,noonAlt:90-Math.abs(lat-eq.dec),event:closest?.[1]};
+      g.diagram={kind:'seasons',trajectory,altitudes:trajectory.map(point=>point.altitude),hours,dayAz,noonAlt:90-Math.abs(lat-eq.dec),event:closest?.[1]};
       g.metrics=m.metrics;return g;
     }
     return m;

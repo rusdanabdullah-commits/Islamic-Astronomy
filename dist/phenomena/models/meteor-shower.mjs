@@ -6,7 +6,7 @@ import {showers} from '../meteor-catalog.mjs';
 
 export default {
   timed:true,spinner:'position',controls:[pick('shower','ฝนดาวตก',Object.entries(showers).map(([k,v])=>[k,v.label])),range('position','ความคืบหน้าบนทางเดินจำลอง',0,100,30),range('light','แสงเมืองในฉาก (ระดับจำลอง)',0,9,1),range('moonlight','แสงจันทร์ในฉาก (%)',0,100,0),views],
-  guide:[['ดูโลกตัดแนวเศษอนุภาค',{view:'space',position:58}],['เส้นดาวตกดูเหมือนย้อนไปหาจุดกระจายเดียว',{view:'ground',position:71}],['เปรียบเทียบฉากฟ้าสว่างจากเมืองและดวงจันทร์',{view:'ground',light:8,moonlight:80}]],
+  guide:[['ดูโลกตัดแนวเศษอนุภาค',{view:'space',position:25}],['เส้นดาวตกดูเหมือนย้อนไปหาจุดกระจายเดียว',{view:'ground',position:71}],['เปรียบเทียบฉากฟ้าสว่างจากเมืองและดวงจันทร์',{view:'ground',light:8,moonlight:80}]],
   build(s,state,A) {
     const m=scene('เส้นทางเป็นการทดลองทิศทาง ตำแหน่งดาวตกแต่ละดวงและจำนวนที่เห็นจริงไม่ได้พยากรณ์จากแบบจำลองนี้');
     const d=showers[s.shower];

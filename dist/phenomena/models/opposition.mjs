@@ -20,9 +20,12 @@ export default {
       const path=cached(['opposition-track',s.body,+state.time].join(':'),()=>Array.from({length:61},(_,i)=>projection(A.GeoVector(s.body,new Date(+state.time+(i-30)*2.5*DAY_MS),true))));
       m.line([[-2.25,0,0],[2.25,0,0]],color.guide,.32);
       m.line([[0,-1.6,0],[0,1.6,0]],color.guide,.32);
-      m.line(path,color.axis,.93);
-      m.ball(projection(d.geo),.125,color.gold,bodyNames[s.body],{unlit:true,texture:s.body.toLowerCase()});
-      m.hint='จุดดาวฉายเทียบทิศจากศูนย์กลางโลกเมื่อวันอ้างอิง เส้นเป็นตำแหน่งก่อนและหลังวันนั้น';
+      const extent=Math.max(.001,...path.map(([x,y])=>Math.max(Math.abs(x)/2,Math.abs(y)/1.35)));
+      const fit=([x,y,z])=>[x/extent,y/extent,z];
+      m.line(path.map(fit),color.axis,.93);
+      for(let i=0;i<path.length;i+=6)m.ball(fit(path[i]),.027,color.guide,'',{unlit:true});
+      m.ball(fit(projection(d.geo)),.077,color.gold,bodyNames[s.body],{unlit:true,texture:s.body.toLowerCase()});
+      m.hint='จุดดาวฉายเทียบทิศจากศูนย์กลางโลกเมื่อวันอ้างอิง จุดเล็กห่างกัน 15 วันตามแนวเดินของดาว ลองเลื่อนเวลาแล้วตามจุดดาวผ่านช่วงที่ย้อนทิศ';
     }else planetaryView(m,A,t,s.body);
     labelTime(m,t);m.metric('มุมห่างจากดวงอาทิตย์',n(d.elong)+'°');
     m.metric('ระยะจากโลก / ขนาดเชิงมุม',`${n(d.info.geo_dist,4)} AU / ${n(d.arcsec)}″`);

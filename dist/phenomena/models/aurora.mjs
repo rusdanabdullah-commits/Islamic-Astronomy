@@ -4,6 +4,7 @@ import {
 } from '../phenomena-science.mjs';
 
 export default {
+  defaultView:'ground',
   spinner:'travel',
   controls:[range('activity','การรบกวนสนามแม่เหล็ก (กรณีจำลอง)',0,9,3),range('altitude','ความสูงของชั้นเปล่งแสง (กม.)',85,350,115,5),pick('species','ชนิดของตัวเปล่งแสง',[['oxygen','ออกซิเจนอะตอม'],['nitrogen','ไนโตรเจนเชิงโมเลกุล']]),pick('hemisphere','ซีกแม่เหล็ก',[['north','เหนือ'],['south','ใต้']]),pick('field','เส้นสนาม',[['show','แสดง'],['hide','ซ่อน']]),range('travel','ตำแหน่งอนุภาคบนเส้นสนาม',0,100,50),views],
   guide:[['ออกซิเจนชั้นต่ำ',{altitude:115,species:'oxygen'}],['ออกซิเจนชั้นสูง',{altitude:260,species:'oxygen',view:'ground'}],['สนามถูกรบกวนมากขึ้น',{activity:8}]],
