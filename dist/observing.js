@@ -58,8 +58,8 @@ function odehZone(v) {
 }
 
 const hilalCriteria = {
-  odeh: {name: 'Odeh', note: 'ประเมิน ณ เวลาดวงอาทิตย์ตก + 4/9 ของช่วงเวลาจนถึงดวงจันทร์ตก', source: 'https://www.astronomycenter.net/pdf/2006_cri.pdf'},
-  thai: {name: 'ไทย · สมาคมดาราศาสตร์ไทย (Yallop)', note: 'ใช้รหัส A–F แบบตารางสมาคมดาราศาสตร์ไทย โดยคำนวณดัชนี Yallop ณ เวลาที่เหมาะสม และให้รหัส F เมื่อมุมห่างต่ำกว่า 7°', source: 'https://thaiastro.nectec.or.th/skyevnt/crescent/2026/pattani.html'},
+  odeh: {name: 'Odeh', note: 'ใช้มุมที่จุดสังเกต (topocentric) ณ เวลาดวงอาทิตย์ตก + 4/9 ของช่วงเวลาจนถึงดวงจันทร์ตก', source: 'https://www.astronomycenter.net/pdf/2006_cri.pdf'},
+  thai: {name: 'ไทย · สมาคมดาราศาสตร์ไทย (Yallop)', note: 'ใช้รหัส A–F แบบตารางสมาคมดาราศาสตร์ไทย ใช้มุมห่างจากศูนย์กลางโลก (geocentric) ในดัชนี Yallop ณ เวลาที่เหมาะสม และให้รหัส F เมื่อมุมห่างต่ำกว่า 7°', source: 'https://thaiastro.nectec.or.th/skyevnt/crescent/2026/pattani.html'},
   mabims: {name: 'MABIMS 2021', note: 'ณ เวลาดวงอาทิตย์ตก มุมเงยปรากฏของดวงจันทร์จากจุดสังเกต ≥ 3° และมุมห่างจากศูนย์กลางโลก ≥ 6.4°', source: 'https://muftiwp.gov.my/ms/artikel/bayan-al-falak/5359-bayan-al-falak-siri-ke-7-penerimaan-kriteria-baharu-mabims-dalam-penentuan-kalendar-hijri'}
 };
 
@@ -228,7 +228,7 @@ let hilalCalendarLink;
 function renderHilalModal(container) {
   const request = hilalCalendarLink;
   hilalCalendarLink = null;
-  container.innerHTML = `<section class="glass-panel">
+  container.innerHTML = `<section class="glass-panel"><p>ผลคาดการณ์ใช้วางแผนสังเกต วันเริ่มเดือนจริงในไทยขึ้นกับการเห็นจันทร์เสี้ยวและประกาศของสำนักจุฬาราชมนตรี</p>
     ${locationControl('calculateHilalByDate')}
     <div class="form-group">
       <label for="hilalCriterion">เกณฑ์คาดการณ์</label>
@@ -269,6 +269,21 @@ function showNextCrescentEvening() {
   document.getElementById('hilal-map-point').textContent = 'ไม่พบวันถัดไปในช่วงปีที่รองรับ';
 }
 
+function crescentHorizonChart({azimuth, altitude}) {
+  // West-facing azimuth increases to the right. Use the same scale on both axes.
+  const visible = azimuth >= 180 && azimuth <= 360 && altitude >= -20;
+  const x = 20 + 2 * (azimuth - 180);
+  const y = 190 - 2 * altitude;
+  const label = `ดวงจันทร์ ณ อาทิตย์ตก มุมทิศ ${azimuth.toFixed(1)}° จากเหนือจริง มุมเงยเชิงเรขาคณิต ${altitude.toFixed(1)}°`;
+  return `<figure><svg viewBox="0 0 400 248" width="100%" role="img" aria-label="${label}">
+    <rect x="20" y="10" width="360" height="180" fill="#183547"/>
+    <rect x="20" y="190" width="360" height="40" fill="#37493f"/>
+    <path d="M20 190 H380" stroke="white"/>
+    ${visible ? `<circle cx="${x}" cy="${y}" r="4" fill="#ffdb85"/>` : ''}
+    <g font-size="12" fill="currentColor"><text x="20" y="246">ใต้ 180°</text><text x="200" y="246" text-anchor="middle">ตะวันตก 270°</text><text x="380" y="246" text-anchor="end">เหนือ 360°</text></g>
+    </svg><figcaption>${label} · ${visible ? 'จุดสีทองแสดงตำแหน่ง เส้นขาวคือขอบฟ้า' : 'ดวงจันทร์อยู่นอกขอบเขตภาพ'}</figcaption></figure>`;
+}
+
 function calculateHilalByDate() {
   const place = selectedLocation();
   const input = document.getElementById('hilalDate');
@@ -299,6 +314,7 @@ function calculateHilalByDate() {
     <h3>${method.name}</h3>
     <p>${hilalMapLegend(criterion)[zone].text}</p>
     <p>${place.name} · ${place.lat.toFixed(4)}°, ${place.lon.toFixed(4)}°</p>
+    ${crescentHorizonChart(result.sunsetHorizon)}
     <dl class="reading-grid">
       <div><dt>ดวงอาทิตย์ตก</dt><dd>${formatTimeHM(localHours(result.sunset, start))}</dd></div>
       <div><dt>ดวงจันทร์ตก</dt><dd>${formatTimeHM(localHours(result.setting, start))}${result.setting?.date >= result.midnightEnd ? ' (วันถัดไป)' : ''}</dd></div>

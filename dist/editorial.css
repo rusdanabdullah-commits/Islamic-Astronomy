@@ -326,3 +326,5 @@ html:has(.hub-backdrop.is-open) { overflow: hidden; }
 .sources-index li { margin-block: .45rem; }
 @media (min-width: 760px) { .sources-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .moon-stage:focus:not(:focus-visible) { outline: none; }
+
+#activate-moon[hidden] { display: none; }

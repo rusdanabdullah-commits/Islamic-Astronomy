@@ -1,6 +1,18 @@
 const hijriAbbreviations = ['Muh', 'Saf', 'Rab I', 'Rab II', 'Jam I', 'Jam II', 'Raj', 'Sha', 'Ram', 'Shw', 'Dhu Q', 'Dhu H'];
-const thaiJamII = {start: '2026-11-11', month: 6, year: 1448};
-const thaiAnnouncement = 'https://www.islamicbangkok.or.th/?p=9768';
+// Published determinations by the Sheikhul Islam of Thailand, archived by the Bangkok committee.
+const thaiMonthNotices = [
+  ['2023-03-23', 9, 1444, 8299],
+  ['2023-04-22', 10, 1444, 8445],
+  ['2024-03-12', 9, 1445, 9075],
+  ['2025-03-02', 9, 1446, 9163],
+  ['2025-03-31', 10, 1446, 9167],
+  ['2026-02-19', 9, 1447, 9527],
+  ['2026-03-21', 10, 1447, 9624],
+  ['2026-11-11', 6, 1448, 9768],
+].map(([date, month, year, id]) => ({
+  time: Date.parse(date + 'T00:00:00Z'), month, year,
+  source: 'https://www.islamicbangkok.or.th/?p=' + id,
+}));
 const doha = {name: 'โดฮา', lat: 25.2854, lon: 51.531, offset: 3};
 const ummAlQura = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
   timeZone: 'UTC', month: 'numeric', day: 'numeric', year: 'numeric'
@@ -60,16 +72,17 @@ function projectedCalendar(date, location, useThaiAnnouncement) {
   const end = monthStart + 68 * DAY;
   const start = new Date(monthStart - 68 * DAY);
   const starts = [];
-  const announcementTime = civilMidnight(thaiJamII.start);
+
   let event = astronomy.SearchMoonPhase(0, start, 31);
   while (event && +event.date < end) {
     const candidate = calendarMonthStart(event, location);
-    if (useThaiAnnouncement && Math.abs(+event.date - announcementTime) < 3 * DAY) {
-      starts.push({time: announcementTime, month: thaiJamII.month, year: thaiJamII.year, announced: true, method: 'announcement'});
+    const notice = useThaiAnnouncement && thaiMonthNotices.find(item => Math.abs(+event.date - item.time) < 3 * DAY);
+    if (notice) {
+      starts.push({...notice, anchorTime: notice.time, announced: true, method: 'announcement'});
     } else {
       const previous = starts.at(-1);
       const followsAnchor = previous && (previous.announced || previous.anchored) &&
-        +event.date - announcementTime < 100 * DAY;
+        +event.date - previous.anchorTime < 100 * DAY;
       if (followsAnchor) {
         const evening29 = previous.time + 28 * DAY;
         const zone = calendarEvening(civilDate(evening29), location);
@@ -78,7 +91,7 @@ function projectedCalendar(date, location, useThaiAnnouncement) {
           time: evening29 + (visibilityAllowsStart(zone) ? 1 : 2) * DAY,
           month,
           year: previous.year + (month === 1 ? 1 : 0),
-          anchored: true, method: 'anchored', evening: evening29, zone, previous: previous.time
+          anchored: true, anchorTime: previous.anchorTime, method: 'anchored', evening: evening29, zone, previous: previous.time
         });
       } else if (candidate) {
         if (previous && candidate.time - previous.time === 28 * DAY) {
@@ -119,10 +132,17 @@ function formatHijriDay(value, includeYear = true) {
 function renderHijriModal(container) {
   container.innerHTML = `<section class="glass-panel hijri-calendar">
     ${locationControl('calculateBirthHijri')}
-    <div class="hijri-controls">
+    <p>วันเริ่มเดือนจริงในประเทศไทยขึ้นกับการเห็นจันทร์เสี้ยวและประกาศของสำนักจุฬาราชมนตรี ส่วนวันที่ตามแบบจำลองเป็นผลประมาณการ</p><div class="hijri-controls">
       <label for="hijriDate">วันที่ ค.ศ.<input id="hijriDate" type="date" min="1900-01-01" max="2100-12-31" value="${hijriState.date || thaiDate()}" onchange="calculateBirthHijri()"></label>
       <button type="button" class="action-btn" onclick="selectHijriDate(thaiDate())">วันนี้</button>
     </div>
+    <details><summary>กรอกวันเกิดเป็น พ.ศ.</summary>
+      <form id="buddhist-birth" class="hijri-controls">
+        <label>วัน <input name="day" type="number" min="1" max="31" required></label>
+        <label>เดือน <input name="month" type="number" min="1" max="12" required></label>
+        <label>ปี พ.ศ. <input name="year" type="number" min="2443" max="2643" required></label>
+        <button class="action-btn">แปลงวันที่</button><span role="status"></span>
+      </form></details>
     <div id="birthHijriOutput" aria-live="polite"></div>
     <div class="hijri-month-nav">
       <button type="button" class="hijri-nav-btn" id="hijriPrevious" aria-label="เดือนก่อนหน้า" onclick="changeHijriMonth(-1)">‹</button>
@@ -133,11 +153,23 @@ function renderHijriModal(container) {
     <div id="monthlyHijriGrid"></div>
     <section class="hijri-reference">
       <p>ไทยใช้ประกาศเริ่มเดือนที่มีข้อมูลในไซต์ และใช้ Odeh สำหรับวันประมาณการ · กาตาร์ใช้แบบจำลอง Odeh ที่พิกัดโดฮา วันที่ตามประกาศท้องถิ่นอาจต่างจากผลประมาณการ</p>
-      <p><a href="${thaiAnnouncement}" target="_blank" rel="noopener">ประกาศไทย 1 Jam II 1448</a> ·
+      <p><a href="https://www.skthai.org/" target="_blank" rel="noopener">สำนักจุฬาราชมนตรี</a> ·
         <a href="https://www.ummulqura.org.sa/en" target="_blank" rel="noopener">อุมมุลกุรอ (ซาอุดีอาระเบีย)</a> ·
         <a href="https://www.astronomycenter.net/pdf/2006_cri.pdf" target="_blank" rel="noopener">Odeh</a></p>
     </section>
   </section>`;
+  const birth = container.querySelector('#buddhist-birth');
+  birth.addEventListener('submit', event => {
+    event.preventDefault();
+    const fields = new FormData(birth);
+    const year = Number(fields.get('year')) - 543;
+    const month = Number(fields.get('month'));
+    const day = Number(fields.get('day'));
+    const date = new Date(Date.UTC(year, month - 1, day));
+    const valid = date.getUTCMonth() === month - 1;
+    birth.querySelector('[role="status"]').textContent = valid ? 'วันที่ ค.ศ. ' + civilDate(date) : 'วันที่นี้ไม่มีในปีที่เลือก';
+    if (valid) selectHijriDate(civilDate(date));
+  });
   calculateBirthHijri();
 }
 
@@ -212,12 +244,13 @@ function calculateBirthHijri() {
   } else if (thai?.day === 30) {
     forecast = 'ตามแบบจำลอง เดือนเดิมครบ 30 วัน';
   }
-  output.innerHTML = `<div class="hijri-comparisons" role="group" aria-label="เปรียบเทียบปฏิทินของวันที่เลือก">
+  output.innerHTML = `${date < "2002-01-01" ? "<p>การคำนวณย้อนหลังสำหรับวันที่ก่อน ค.ศ. 2002</p>" : ""}<div class="hijri-comparisons" role="group" aria-label="เปรียบเทียบปฏิทินของวันที่เลือก">
     ${Object.entries(calendarSources).map(([source, name]) => `
       <button type="button" aria-pressed="${source === hijriState.source}" onclick="setHijriCalendar('${source}')">
         <span>${name}</span><strong lang="en">${formatHijriDay(values[source])}</strong><small>${notes[source]}</small>
       </button>`).join('')}
     </div>
+    ${thai?.announced ? `<p><a href="${thai.source}" target="_blank" rel="noopener">ประกาศจุฬาราชมนตรีกำหนดวันที่ 1 ของเดือนนี้</a> · สำเนาเผยแพร่โดยสำนักงานคณะกรรมการอิสลามประจำกรุงเทพมหานคร</p>` : ''}
     <div class="hijri-evening"><div><strong>ผลคาดการณ์ช่วงเย็นในไทย · Odeh</strong>
       <p>${legend}${forecast ? ' · ' + forecast : ''}</p></div>
       <button type="button" class="hijri-nav-btn" onclick="openCalendarForecast()" ${thaiPlace ? '' : 'disabled'}>ดูพิกัดและแผนที่</button>

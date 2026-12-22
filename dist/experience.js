@@ -14,7 +14,7 @@ function scholarVisual(id) {
   if (!portraitSources[id]) return '';
   return `<div class="scholar-visuals">${portraitSources[id].map(([file, caption, credit, url]) => `
     <figure><img src="portraits/${file}.webp" alt="${caption}" loading="lazy" decoding="async">
-      <figcaption>${caption}<br>${url ? `<a href="${url}" target="_blank" rel="noopener">${credit}</a>` : credit}</figcaption>
+      <figcaption>${url ? caption : "ภาพประกอบทางประวัติศาสตร์ · " + caption}<br>${url ? `<a href="${url}" target="_blank" rel="noopener">${credit}</a>` : credit}</figcaption>
     </figure>`).join('')}</div>`;
 }
 
@@ -40,7 +40,7 @@ const starNameMeanings = {
   Alnilam: 'สายไข่มุก',
   Rigel: 'เท้าของนายพราน',
   Fomalhaut: 'ปากปลา',
-  Sirius: 'ผู้ส่องประกาย'
+  Sirius: 'ชื่อ Sirius มาจากภาษากรีก ชื่ออาหรับคือ الشِّعْرَى (อัช-ชิอฺรอ) ในอัลกุรอาน 53:49'
 };
 
 function loadSkyField() {

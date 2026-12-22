@@ -5,9 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Al-Falak | ดาราศาสตร์อิสลาม</title>
   <meta name="description" content="คำนวณทิศกิบลัต เวลาละหมาด และปฏิทินฮิจเราะห์ พร้อมคาดการณ์จันทร์เสี้ยวตามตำแหน่งและสำรวจคลังความรู้ดาราศาสตร์อิสลาม">
+  <link rel="icon" href="lunar-surface-small.webp" type="image/webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:title" content="Al-Falak | ดาราศาสตร์อิสลาม">
+  <meta property="og:description" content="สำรวจท้องฟ้า คำนวณเวลาละหมาด ทิศกิบลัต และการเห็นจันทร์เสี้ยวตามพิกัดของคุณ">
+  <meta property="og:url" content="https://islamic-astronomy-pi.vercel.app/">
+  <meta property="og:image" content="https://islamic-astronomy-pi.vercel.app/library-orion.webp">
+  <meta property="og:image:alt" content="เนบิวลานายพรานจากกล้องฮับเบิล">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Mono:wght@500&family=Manrope:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Mono:wght@500&family=Manrope:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
     :root {
       --u: min(calc(100vw / 1448), calc(100dvh / 1086));
@@ -949,11 +957,9 @@
             <section><h2><a href="#astronomy">ดาราศาสตร์</a></h2><p>ทำความรู้จักดาวและระบบพิกัดฟ้า</p>
               <a href="#stars88">กลุ่มดาวทั้ง 88 กลุ่ม</a><a href="#sphere">ทรงกลมท้องฟ้าและระบบพิกัด</a></section>
             <section><h2><a href="#heritage">ดาราศาสตร์อิสลาม</a></h2><p>ประวัติศาสตร์และมรดกทางความคิด</p>
-              <a href="#history">ประวัติศาสตร์และนักดาราศาสตร์</a><a href="#sky-hadith">หะดีษอัลฟาลักและเมาะญีซาต</a><a href="#stars88">ชื่อดาวฤกษ์ภาษาอาหรับ</a><a href="#quran" lang="ar" dir="rtl">السماء في القرآن الكريم</a></section>
+              <a href="#history">ประวัติศาสตร์และนักดาราศาสตร์</a><a href="#sky-hadith">หะดีษอัลฟาลักและเมาะญีซาต</a><a href="#stars88">ชื่อดาวฤกษ์ภาษาอาหรับ</a><a href="#quran"><bdi lang="ar" dir="rtl">السماء في القرآن الكريم</bdi> · ท้องฟ้าในอัลกุรอาน</a></section>
             <section><h2><a href="#universe">จักรวาลวิทยา</a></h2><p>แบบจำลองเอกภพและคำถามทางปรัชญา</p>
               <a href="#cosmology">การกำเนิดจักรวาล</a><a href="#apologetics">มุมมองต่อจักรวาลและความเชื่อ</a></section>
-            <section><h2><a href="#observation">การศึกษาท้องฟ้า</a></h2><p>จันทร์เสี้ยวและตำแหน่งวัตถุท้องฟ้า</p>
-              <a href="#stellarium">ท้องฟ้าเวลานี้ใน Stellarium</a></section>
           </div>
         </details>
         <details class="nav-disclosure" data-nav-group="tools">
@@ -1016,6 +1022,7 @@
           <div class="moon-stage" role="group" aria-label="แบบจำลองดวงจันทร์กับนักบินอวกาศ ใช้ปุ่มลูกศรเพื่อหมุน">
             <img src="lunar-surface.webp" srcset="lunar-surface-small.webp 820w, lunar-surface.webp 1920w" sizes="(max-width: 799px) 88vw, 48vw" width="1920" height="1825" fetchpriority="high" alt="ภาพถ่ายดวงจันทร์เต็มดวง">
           </div>
+          <button type="button" class="falak-button" id="activate-moon" hidden>หมุนดวงจันทร์แบบ 3D</button>
           <div class="moon-controls" hidden>
             <span>ลากดวงจันทร์หรือกดลูกศรเพื่อหมุน</span>
             <button type="button" data-moon-action="in">ซูมเข้า</button>
@@ -1090,12 +1097,12 @@
         </button>
       </div>
 
-      <div class="hub-section-label">ระบบคำนวณดาราศาสตร์ปฏิบัติ (ครบ 77 จังหวัดทั่วไทย)</div>
+      <div class="hub-section-label">ระบบคำนวณดาราศาสตร์ปฏิบัติตามจังหวัดและอำเภอ</div>
       <div class="hub-grid">
         <button class="hub-card" type="button" onclick="openModal('qibla')">
           <div>
             <h3>คำนวณทิศกิบลัต</h3>
-            <p>เลือกจังหวัดของคุณเพื่อคำนวณมุมทิศกิบลัต ระยะทางโค้งวงกลมใหญ่ถึงมักกะฮ์ และแสดงวิธีทำละเอียด</p>
+            <p>เลือกจังหวัดและอำเภอของคุณเพื่อคำนวณมุมทิศกิบลัต ระยะทางโค้งวงกลมใหญ่ถึงมักกะฮ์ และแสดงวิธีทำละเอียด</p>
           </div>
         </button>
         <button class="hub-card" type="button" onclick="openModal('prayer')">
@@ -1147,7 +1154,7 @@
               <figcaption>แอสโทรแลบ ค.ศ. 1291 · <a href="https://www.metmuseum.org/art/collection/search/444408">The Metropolitan Museum of Art · CC0</a></figcaption>
             </figure>
             <div class="category-copy"><h3>ดาราศาสตร์อิสลาม</h3><p>ผลงานของนักดาราศาสตร์มุสลิม ชื่อดาวภาษาอาหรับ และฟากฟ้าในอัลกุรอาน</p>
-              <a href="#history">ประวัติศาสตร์และบุคคลสำคัญ</a><a href="#sky-hadith">หะดีษอัลฟาลักและเมาะญีซาต</a><a href="#instruments">ทดลองเครื่องมือโบราณ</a><a href="#stars88">ชื่อดาวภาษาอาหรับ</a><a href="#quran" lang="ar" dir="rtl">السماء في القرآن الكريم</a></div>
+              <a href="#history">ประวัติศาสตร์และบุคคลสำคัญ</a><a href="#sky-hadith">หะดีษอัลฟาลักและเมาะญีซาต</a><a href="#instruments">ทดลองเครื่องมือโบราณ</a><a href="#stars88">ชื่อดาวภาษาอาหรับ</a><a href="#quran"><bdi lang="ar" dir="rtl">السماء في القرآن الكريم</bdi> · ท้องฟ้าในอัลกุรอาน</a></div>
           </article>
           <article id="universe" class="category-panel">
             <figure>
@@ -1156,14 +1163,6 @@
             </figure>
             <div class="category-copy"><h3>จักรวาลวิทยา</h3><p>การกำเนิดและวิวัฒนาการของเอกภพ เชื่อมโยงกับคำถามทางวิทยาศาสตร์ ปรัชญา และศาสนา</p>
               <a href="#cosmology">การกำเนิดจักรวาล</a><a href="#apologetics">มุมมองต่อจักรวาลและความเชื่อ</a></div>
-          </article>
-          <article class="category-panel">
-            <figure>
-              <img src="phenomena/assets/moon_crescent.webp" loading="lazy" decoding="async" alt="จันทร์เสี้ยวและดาวศุกร์จากสถานีอวกาศนานาชาติ">
-              <figcaption>ภาพประกอบจันทร์เสี้ยวและดาวศุกร์จากสถานีอวกาศนานาชาติ · 28 เม.ย. 2003 · <a href="https://images.nasa.gov/details/iss006e48523">NASA / Expedition Six</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">เงื่อนไขการใช้สื่อ NASA</a> · WebP</figcaption>
-            </figure>
-            <div class="category-copy"><h3>การศึกษาท้องฟ้า</h3><p>อ่านค่าการคาดการณ์จันทร์เสี้ยวและสำรวจตำแหน่งวัตถุท้องฟ้า</p>
-              <a href="#observation">การสังเกตท้องฟ้า</a></div>
           </article>
         </div>
       </div>
@@ -1200,8 +1199,11 @@
           <div>
             <h2 id="about-title">เกี่ยวกับ Al-Falak</h2>
             <p>Al-Falak รวบรวมบทความและเครื่องมือเพื่อเรียนรู้ดาราศาสตร์อิสลามในภาษาไทย พร้อมคำศัพท์ภาษาอาหรับและชื่อสากล สำหรับนักศึกษาและผู้สนใจทั่วไป</p>
-            <p>เราเชื่อมการสังเกตท้องฟ้าที่ทำได้ด้วยตัวเองเข้ากับประวัติศาสตร์ จักรวาลวิทยา และการใช้ดาราศาสตร์ในชีวิตประจำวัน เช่น การหาทิศกิบลัต การคำนวณเวลาละหมาด และการคาดการณ์เห็นหิลาล</p>
-            <div class="about-links"><a href="#reference-index-title">แหล่งอ้างอิงและเครดิต</a><a href="#contact">ติดต่อ Al-Falak</a></div>
+            <p>เราเชื่อมการสังเกตท้องฟ้าที่ทำได้ด้วยตัวเองเข้ากับประวัติศาสตร์ จักรวาลวิทยา และการใช้ดาราศาสตร์ในชีวิตประจำวัน เช่น การหาทิศกิบลัต การคำนวณเวลาละหมาด และการคาดการณ์เห็นฮิลาล</p>
+            <p>ผู้จัดทำ · Islamic Astronomy PSU Pattani<br>ฉบับตรวจทาน 2.1 · อัปเดต 2026-12-22</p>
+            <p>แจ้งข้อผิดพลาดได้ทาง <a href="mailto:Islamicastronomy.psu.pn@gmail.com">อีเมลผู้จัดทำ</a> กรุณาระบุชื่อเมนูและผลที่พบ</p>
+            <details><summary>คำศัพท์ที่ใช้ในเว็บ</summary><table><thead><tr><th>คำ</th><th>ความหมาย</th></tr></thead><tbody><tr><td>ฮิลาล (หิลาล)</td><td>จันทร์เสี้ยวที่ใช้สังเกตเพื่อกำหนดต้นเดือน</td></tr><tr><td>ซุบฮิ</td><td>ละหมาดยามรุ่งอรุณ</td></tr><tr><td>อิชาอ์</td><td>ละหมาดกลางคืนหลังสิ้นแสงสนธยา</td></tr><tr><td>กิบลัต</td><td>ทิศที่มุ่งสู่กะอ์บะฮ์</td></tr><tr><td>อัลกุรอาน</td><td>คัมภีร์ของศาสนาอิสลาม</td></tr></tbody></table></details>
+            <div class="about-links"><a href="/privacy.html">นโยบายความเป็นส่วนตัว</a><a href="#reference-index-title">แหล่งอ้างอิงและเครดิต</a><a href="#contact">ติดต่อ Al-Falak</a></div>
           </div>
           <figure class="about-photo">
             <img src="phenomena/assets/twilight.webp" loading="lazy" decoding="async" alt="แสงสนธยาเรียงเป็นชั้นสีตามขอบโลก มองจากสถานีอวกาศนานาชาติ">
@@ -1227,12 +1229,12 @@
       </ul>
     </section>
     <h2 id="reference-index-title">แหล่งอ้างอิง เครดิต และสิทธิ์การใช้สื่อ</h2>
-    <p>สิทธิ์ของสื่อและข้อมูลจากบุคคลที่สามเป็นไปตามเงื่อนไขของเจ้าของผลงานแต่ละรายการ</p>
+    <p>สิทธิ์ของสื่อและข้อมูลจากบุคคลที่สามเป็นไปตามเงื่อนไขของเจ้าของผลงานแต่ละรายการ การระบุ NASA เป็นเครดิตภาพ มิได้แสดงว่า NASA รับรองเว็บไซต์</p>
     <div class="sources-index">
       <section><h3>ประวัติศาสตร์ เครื่องมือ และอัลกุรอาน</h3><ul>
-          <li id="source-falak">อัลฟาลัก ดาราศาสตร์ปฏิบัติสำหรับมุสลิม · นิแวเต๊ะ หะยีวามิง · ISBN 974-90879-6-8 · บทที่ 1 และภาพ 1.1–1.6 · เจ้าของเว็บไซต์ยืนยันการอนุญาต</li>
+          <li id="source-falak">อัลฟาลัก ดาราศาสตร์ปฏิบัติสำหรับมุสลิม · นิแวเต๊ะ หะยีวามิง · ISBN 974-90879-6-8 · บทที่ 1 และภาพ 1.1–1.6 · ใช้โดยได้รับอนุญาตจากผู้เขียน (นิแวเต๊ะ หะยีวามิง) สำหรับเผยแพร่ออนไลน์โดยไม่หวังผลกำไร</li>
           <li>ดาราศาสตร์อิสลาม · ผศ.ดร.นารีมัส เจะและ · ฉบับปรับปรุง สิงหาคม 2568 (เอกสารประกอบจากผู้จัดทำเว็บไซต์)</li>
-          <li><bdi lang="ar">السماء في القرآن الكريم</bdi> · เอกสารแปล บทที่ 4 ส่วนที่ 1 · จักรวาลวิทยา อ้างอิงหน้า PDF 1–2 และ 13–18</li>
+          <li><bdi lang="ar">السماء في القرآن الكريم</bdi> · เอกสารแปล บทที่ 4 ส่วนที่ 1 · จักรวาลวิทยา อ้างอิงหน้า PDF 1–2 และ 13–18 · อยู่ระหว่างตรวจสอบชื่อผู้เขียน ผู้แปล ปีพิมพ์ และสิทธิ์เผยแพร่เอกสารแปล</li>
           <li><a href="https://tanzil.net/docs/text_license">ตัวบท Tanzil · อุษมานี v1.1 (CC BY 3.0 และเงื่อนไขคงตัวบท)</a> · <a href="https://quranenc.com/th/browse/thai_rwwad">คำแปลไทยโดยศูนย์แปลเราว์วาด · QuranEnc v1.0.1</a></li>
           <li><a href="https://corpus.quran.com/">Quranic Arabic Corpus · คำหลักที่ใช้คัดอายัต</a></li>
           <li><a href="https://quranenc.com/th/browse/thai_mokhtasar">QuranEnc · อัลมุคตะศอร ฉบับภาษาไทย</a> · <a href="https://www.tafsir.sa/publication/5294/al-mkhtsr-fy-at-tfsyr">Tafsir Center for Quranic Studies · ผู้จัดทำต้นฉบับ</a></li>
@@ -1279,7 +1281,7 @@
       </ul></section>
       <section><h3>วิธีคำนวณและข้อมูลปฏิทิน</h3><ul>
           <li><a href="https://data.humdata.org/dataset/cod-ab-tha">OCHA / HDX · Thailand COD-AB</a> · จุดอ้างอิง ADM2 จำนวน 928 อำเภอและเขต · <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a></li>
-          <li>ไฟล์แนบ การคำนวณหาทิศกิบลัต.xlsx และ สมการเวลาและเดคลิเนชัน.xlsx · ใช้เปรียบเทียบผลคำนวณ</li>
+          <li>ไฟล์คำนวณอ้างอิงของนิแวะเต๊ะ หะยีวามิง · การคำนวณหาทิศกิบลัต.xlsx และ สมการเวลาและเดคลิเนชัน.xlsx · ใช้เปรียบเทียบผลคำนวณ</li>
           <li><a href="https://praytimes.org/calculation">PrayTimes · มุมและวิธีคำนวณเวลาละหมาด</a></li>
           <li><a href="https://github.com/cosinekitty/astronomy">Astronomy Engine · ข้อมูลตำแหน่งและเวลาเหตุการณ์ดาราศาสตร์สำหรับการคำนวณของเว็บ</a></li>
           <li><a href="https://ssd.jpl.nasa.gov/horizons/manual.html">JPL Horizons · คู่มือสำหรับเทียบตำแหน่งดาราศาสตร์</a></li>
@@ -1293,7 +1295,7 @@
       </ul></section>
       <section><h3>ภาพถ่ายและพื้นผิว 3D</h3><ul>
           <li><a href="https://svs.gsfc.nasa.gov/4720/">NASA Scientific Visualization Studio · CGI Moon Kit, พื้นผิว LROC และระดับภูมิประเทศ LOLA</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg">Gregory H. Revera · ภาพดวงจันทร์สำรอง FullMoon2010 (CC BY-SA 3.0; ครอปและปรับขนาด)</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg">Gregory H. Revera · ภาพดวงจันทร์สำรอง FullMoon2010 (ครอปและปรับขนาด)</a> · เผยแพร่ภาพดัดแปลงภายใต้ <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
           <li><a href="https://esahubble.org/images/heic1007a/">NASA, ESA, M. Livio และทีม Hubble 20th Anniversary (STScI) · Mystic Mountain</a> · <a href="https://esahubble.org/copyright/">CC BY 4.0</a> · WebP</li>
           <li><a href="https://www.esahubble.org/images/heic0601a/">NASA, ESA, M. Robberto (STScI/ESA) และทีม Hubble Space Telescope Orion Treasury Project · เนบิวลานายพราน</a> · <a href="https://www.esahubble.org/copyright/">CC BY 4.0</a></li>
           <li><a href="https://esawebb.org/images/weic2212a/">NASA, ESA, CSA, STScI · ภาพสนามลึกของเจมส์ เวบบ์</a> · <a href="https://esawebb.org/copyright/">CC BY 4.0</a> · WebP</li>
@@ -1524,6 +1526,7 @@
   {
     "no": 1,
     "en": "Andromeda",
+    "abbr": "And",
     "mean": "Andromeda",
     "th": "กลุ่มดาวแอนดรอเมดา",
     "ar": "المرأة المسلسلة",
@@ -1532,6 +1535,7 @@
   {
     "no": 2,
     "en": "Antlia",
+    "abbr": "Ant",
     "mean": "Air Pump",
     "th": "กลุ่มดาวเครื่องสูบลม",
     "ar": "مفرغة الهواء",
@@ -1540,6 +1544,7 @@
   {
     "no": 3,
     "en": "Apus",
+    "abbr": "Aps",
     "mean": "Bird of Paradise",
     "th": "กลุ่มดาวนกการเวก",
     "ar": "طائر الفردوس",
@@ -1548,6 +1553,7 @@
   {
     "no": 4,
     "en": "Aquarius",
+    "abbr": "Aqr",
     "mean": "Water Carrier",
     "th": "กลุ่มดาวคนแบกหม้อน้ำ, กลุ่มดาวกุมภ์",
     "ar": "الدلو",
@@ -1556,6 +1562,7 @@
   {
     "no": 5,
     "en": "Aquila",
+    "abbr": "Aql",
     "mean": "Eagle",
     "th": "กลุ่มดาวนกอินทรี",
     "ar": "العقاب",
@@ -1564,6 +1571,7 @@
   {
     "no": 6,
     "en": "Ara",
+    "abbr": "Ara",
     "mean": "Altar",
     "th": "กลุ่มดาวแท่นบูชา",
     "ar": "المجمرة",
@@ -1572,6 +1580,7 @@
   {
     "no": 7,
     "en": "Aries",
+    "abbr": "Ari",
     "mean": "Ram",
     "th": "กลุ่มดาวแกะ, กลุ่มดาวเมษ",
     "ar": "الحمل",
@@ -1580,6 +1589,7 @@
   {
     "no": 8,
     "en": "Auriga",
+    "abbr": "Aur",
     "mean": "Charioteer",
     "th": "กลุ่มดาวสารถี",
     "ar": "ممسك الأعنة",
@@ -1587,7 +1597,9 @@
   },
   {
     "no": 9,
-    "en": "Bootes",
+    "en": "Boötes",
+    "atlasKey": "Bootes",
+    "abbr": "Boo",
     "mean": "Bean Driver",
     "th": "กลุ่มดาวคนเลี้ยงสัตว์",
     "ar": "العواء",
@@ -1596,6 +1608,7 @@
   {
     "no": 10,
     "en": "Caelum",
+    "abbr": "Cae",
     "mean": "Chisel",
     "th": "กลุ่มดาวสิ่ว",
     "ar": "آلة النقاش",
@@ -1604,6 +1617,7 @@
   {
     "no": 11,
     "en": "Camelopardalis",
+    "abbr": "Cam",
     "atlasKey": "Camelopardus",
     "mean": "Giraffe",
     "th": "กลุ่มดาวยีราฟ",
@@ -1613,6 +1627,7 @@
   {
     "no": 12,
     "en": "Cancer",
+    "abbr": "Cnc",
     "mean": "Crab",
     "th": "กลุ่มดาวปู, กลุ่มดาวกรกฎ",
     "ar": "السرطان",
@@ -1621,6 +1636,7 @@
   {
     "no": 13,
     "en": "Canes Venatici",
+    "abbr": "CVn",
     "mean": "Hunting Dogs",
     "th": "กลุ่มดาวหมาล่าเนื้อ",
     "ar": "السلوقيان",
@@ -1629,6 +1645,7 @@
   {
     "no": 14,
     "en": "Canis Major",
+    "abbr": "CMa",
     "mean": "Great Dog, Big Dog",
     "th": "กลุ่มดาวหมาใหญ่",
     "ar": "الكلب الأكبر",
@@ -1637,6 +1654,7 @@
   {
     "no": 15,
     "en": "Canis Minor",
+    "abbr": "CMi",
     "mean": "Little Dog, Lesser Dog",
     "th": "กลุ่มดาวหมาเล็ก",
     "ar": "الكلب الأصغر",
@@ -1645,6 +1663,7 @@
   {
     "no": 16,
     "en": "Capricornus",
+    "abbr": "Cap",
     "mean": "Sea Goat",
     "th": "กลุ่มดาวแพะทะเล, กลุ่มดาวมกร",
     "ar": "الجدي",
@@ -1653,6 +1672,7 @@
   {
     "no": 17,
     "en": "Carina",
+    "abbr": "Car",
     "mean": "Keel",
     "th": "กลุ่มดาวกระดูกงูเรือ",
     "ar": "القاعدة",
@@ -1661,6 +1681,7 @@
   {
     "no": 18,
     "en": "Cassiopeia",
+    "abbr": "Cas",
     "mean": "Cassiopeia",
     "th": "กลุ่มดาวแคสซิโอเปีย",
     "ar": "الكرسي",
@@ -1669,6 +1690,7 @@
   {
     "no": 19,
     "en": "Centaurus",
+    "abbr": "Cen",
     "mean": "Centaur",
     "th": "กลุ่มดาวคนครึ่งม้า",
     "ar": "قنطور",
@@ -1677,6 +1699,7 @@
   {
     "no": 20,
     "en": "Cepheus",
+    "abbr": "Cep",
     "mean": "Cepheus",
     "th": "กลุ่มดาวซีฟิอัส",
     "ar": "الملتهب",
@@ -1685,6 +1708,7 @@
   {
     "no": 21,
     "en": "Cetus",
+    "abbr": "Cet",
     "mean": "Sea Monster, Whale",
     "th": "กลุ่มดาวซีตัส,กลุ่มดาววาฬ",
     "ar": "قيطس",
@@ -1693,6 +1717,7 @@
   {
     "no": 22,
     "en": "Chamaeleon",
+    "abbr": "Cha",
     "mean": "Chameleon",
     "th": "กลุ่มดาวกิ้งก่าคะมีเลียน",
     "ar": "الحرباء",
@@ -1701,6 +1726,7 @@
   {
     "no": 23,
     "en": "Circinus",
+    "abbr": "Cir",
     "mean": "Compasses",
     "th": "กลุ่มดาววงเวียน",
     "ar": "البيكار",
@@ -1709,6 +1735,7 @@
   {
     "no": 24,
     "en": "Columba",
+    "abbr": "Col",
     "mean": "Dove",
     "th": "กลุ่มดาวนกเขา",
     "ar": "الحمامة",
@@ -1717,6 +1744,7 @@
   {
     "no": 25,
     "en": "Coma Berenices",
+    "abbr": "Com",
     "mean": "Berenice s Hair",
     "th": "กลุ่มดาวผมเบเรนิซ",
     "ar": "الهلبة",
@@ -1725,6 +1753,7 @@
   {
     "no": 26,
     "en": "Corona Australis",
+    "abbr": "CrA",
     "mean": "Southern Crown",
     "th": "กลุ่มดาวมงกุฎใต้",
     "ar": "",
@@ -1733,6 +1762,7 @@
   {
     "no": 27,
     "en": "Corona Borealis",
+    "abbr": "CrB",
     "mean": "Northern Crown",
     "th": "กลุ่มดาวมงกุฎเหนือ",
     "ar": "الإكليل الشمالي",
@@ -1741,6 +1771,7 @@
   {
     "no": 28,
     "en": "Corvus",
+    "abbr": "Crv",
     "mean": "Crow",
     "th": "กลุ่มดาวนกกา",
     "ar": "الغراب",
@@ -1749,6 +1780,7 @@
   {
     "no": 29,
     "en": "Crater",
+    "abbr": "Crt",
     "mean": "Cup",
     "th": "กลุ่มดาวถ้วย",
     "ar": "الباطية",
@@ -1757,6 +1789,7 @@
   {
     "no": 30,
     "en": "Crux",
+    "abbr": "Cru",
     "mean": "Southern Cross, Cross",
     "th": "กลุ่มดาวกางเขนใต้",
     "ar": "صليب الجنوب",
@@ -1765,6 +1798,7 @@
   {
     "no": 31,
     "en": "Cygnus",
+    "abbr": "Cyg",
     "mean": "Swan",
     "th": "กลุ่มดาวหงส์",
     "ar": "الدجاجة",
@@ -1773,6 +1807,7 @@
   {
     "no": 32,
     "en": "Delphinus",
+    "abbr": "Del",
     "mean": "Dolphin",
     "th": "กลุ่มดาวโลมา",
     "ar": "الدلفين",
@@ -1781,6 +1816,7 @@
   {
     "no": 33,
     "en": "Dorado",
+    "abbr": "Dor",
     "mean": "Swordfish",
     "th": "กลุ่มดาวปลากระโทงแทง",
     "ar": "أبو سيف",
@@ -1789,6 +1825,7 @@
   {
     "no": 34,
     "en": "Draco",
+    "abbr": "Dra",
     "mean": "Dragon",
     "th": "กลุ่มดาวมังกร",
     "ar": "التنين",
@@ -1797,6 +1834,7 @@
   {
     "no": 35,
     "en": "Equuleus",
+    "abbr": "Equ",
     "mean": "Little Horse",
     "th": "กลุ่มดาวม้าแกลบ",
     "ar": "قطعة الفرس",
@@ -1805,6 +1843,7 @@
   {
     "no": 36,
     "en": "Eridanus",
+    "abbr": "Eri",
     "mean": "River",
     "th": "กลุ่มดาวแม่น้ำ",
     "ar": "النهر",
@@ -1813,6 +1852,7 @@
   {
     "no": 37,
     "en": "Fornax",
+    "abbr": "For",
     "mean": "Furnace",
     "th": "กลุ่มดาวเตาหลอม",
     "ar": "الكور",
@@ -1821,6 +1861,7 @@
   {
     "no": 38,
     "en": "Gemini",
+    "abbr": "Gem",
     "mean": "Twins",
     "th": "กลุ่มดาวคนคู่, กลุ่มดาวมิถุน, กลุ่มดาวเมถุน",
     "ar": "التوأمان",
@@ -1829,6 +1870,7 @@
   {
     "no": 39,
     "en": "Grus",
+    "abbr": "Gru",
     "mean": "Crane",
     "th": "กลุ่มดาวนกกระเรียน",
     "ar": "الكركي",
@@ -1837,6 +1879,7 @@
   {
     "no": 40,
     "en": "Hercules",
+    "abbr": "Her",
     "mean": "Hercules",
     "th": "กลุ่มดาวเฮอร์คิวลีส",
     "ar": "الجاثي",
@@ -1845,6 +1888,7 @@
   {
     "no": 41,
     "en": "Horologium",
+    "abbr": "Hor",
     "mean": "Clock",
     "th": "กลุ่มดาวนาฬิกา",
     "ar": "الساعة",
@@ -1853,6 +1897,7 @@
   {
     "no": 42,
     "en": "Hydra",
+    "abbr": "Hya",
     "mean": "Sea serpent, Monster",
     "th": "กลุ่มดาวงูไฮดรา",
     "ar": "الحية",
@@ -1861,6 +1906,7 @@
   {
     "no": 43,
     "en": "Hydrus",
+    "abbr": "Hyi",
     "mean": "Water Snake",
     "th": "กลุ่มดาวงูไฮดรัส",
     "ar": "ثعبان البحر",
@@ -1869,6 +1915,7 @@
   {
     "no": 44,
     "en": "Indus",
+    "abbr": "Ind",
     "mean": "Indian, American Indian",
     "th": "กลุ่มดาวอินเดียนแดง",
     "ar": "الهندي",
@@ -1877,6 +1924,7 @@
   {
     "no": 45,
     "en": "Lacerta",
+    "abbr": "Lac",
     "mean": "Lizard",
     "th": "กลุ่มดาวกิ้งก่า",
     "ar": "العظاءة",
@@ -1885,6 +1933,7 @@
   {
     "no": 46,
     "en": "Leo",
+    "abbr": "Leo",
     "mean": "Lion",
     "th": "กลุ่มดาวสิงโต, กลุ่มดาวสิงห์",
     "ar": "الأسد",
@@ -1893,6 +1942,7 @@
   {
     "no": 47,
     "en": "Leo Minor",
+    "abbr": "LMi",
     "mean": "Little Lion, Lion Cub",
     "th": "กลุ่มดาวสิงโตเล็ก",
     "ar": "الأسد الأصغر",
@@ -1901,6 +1951,7 @@
   {
     "no": 48,
     "en": "Lepus",
+    "abbr": "Lep",
     "mean": "Hare",
     "th": "กลุ่มดาวกระต่ายป่า",
     "ar": "الأرنب",
@@ -1909,6 +1960,7 @@
   {
     "no": 49,
     "en": "Libra",
+    "abbr": "Lib",
     "mean": "Scales",
     "th": "กลุ่มดาวตาชั่ง, กลุ่มดาวตุลย์",
     "ar": "الميزان",
@@ -1917,6 +1969,7 @@
   {
     "no": 50,
     "en": "Lupus",
+    "abbr": "Lup",
     "mean": "Wolf",
     "th": "กลุ่มดาวหมาป่า",
     "ar": "السبع",
@@ -1925,6 +1978,7 @@
   {
     "no": 51,
     "en": "Lynx",
+    "abbr": "Lyn",
     "mean": "Lynx",
     "th": "กลุ่มดาวแมวป่า",
     "ar": "الوشق",
@@ -1933,6 +1987,7 @@
   {
     "no": 52,
     "en": "Lyra",
+    "abbr": "Lyr",
     "mean": "Lyre",
     "th": "กลุ่มดาวพิณ",
     "ar": "القيثارة",
@@ -1941,6 +1996,7 @@
   {
     "no": 53,
     "en": "Mensa",
+    "abbr": "Men",
     "mean": "Table Mountain",
     "th": "กลุ่มดาวภูเขา",
     "ar": "الجبل",
@@ -1949,6 +2005,7 @@
   {
     "no": 54,
     "en": "Microscopium",
+    "abbr": "Mic",
     "mean": "Microscope",
     "th": "กลุ่มดาวกล้องจุลทรรศน์",
     "ar": "المجهر",
@@ -1957,6 +2014,7 @@
   {
     "no": 55,
     "en": "Monoceros",
+    "abbr": "Mon",
     "mean": "Unicorn",
     "th": "กลุ่มดาวยูนิคอร์น",
     "ar": "وحيد القرن",
@@ -1965,6 +2023,7 @@
   {
     "no": 56,
     "en": "Musca",
+    "abbr": "Mus",
     "mean": "Fly",
     "th": "กลุ่มดาวแมลงวัน",
     "ar": "الذبابة",
@@ -1973,6 +2032,7 @@
   {
     "no": 57,
     "en": "Norma",
+    "abbr": "Nor",
     "mean": "Rule",
     "th": "กลุ่มดาวไม้ฉาก",
     "ar": "مربع النجار",
@@ -1981,6 +2041,7 @@
   {
     "no": 58,
     "en": "Octans",
+    "abbr": "Oct",
     "mean": "Octant",
     "th": "กลุ่มดาวออกแทนต์",
     "ar": "الثمن",
@@ -1989,6 +2050,7 @@
   {
     "no": 59,
     "en": "Ophiuchus",
+    "abbr": "Oph",
     "mean": "Serpent Bearer",
     "th": "กลุ่มดาวคนแบกงู",
     "ar": "الحواء",
@@ -1997,6 +2059,7 @@
   {
     "no": 60,
     "en": "Orion",
+    "abbr": "Ori",
     "mean": "Hunter",
     "th": "กลุ่มดาวนายพราน",
     "ar": "الجبار",
@@ -2005,6 +2068,7 @@
   {
     "no": 61,
     "en": "Pavo",
+    "abbr": "Pav",
     "mean": "Peacock",
     "th": "กลุ่มดาวนกยูง",
     "ar": "الطاووس",
@@ -2013,6 +2077,7 @@
   {
     "no": 62,
     "en": "Pegasus",
+    "abbr": "Peg",
     "mean": "Winged Horse",
     "th": "กลุ่มดาวม้าบิน",
     "ar": "الفرس الأعظم",
@@ -2021,6 +2086,7 @@
   {
     "no": 63,
     "en": "Perseus",
+    "abbr": "Per",
     "mean": "Perseus",
     "th": "กลุ่มดาวเพอร์ซิอัส",
     "ar": "حامل رأس الغول",
@@ -2029,6 +2095,7 @@
   {
     "no": 64,
     "en": "Phoenix",
+    "abbr": "Phe",
     "mean": "Phoenix",
     "th": "กลุ่มดาวนกฟีนิกซ์",
     "ar": "العنقاء",
@@ -2037,6 +2104,7 @@
   {
     "no": 65,
     "en": "Pictor",
+    "abbr": "Pic",
     "mean": "Painter",
     "th": "กลุ่มดาวขาตั้งภาพ",
     "ar": "آلة الرسام",
@@ -2045,6 +2113,7 @@
   {
     "no": 66,
     "en": "Pisces",
+    "abbr": "Psc",
     "mean": "Fishes",
     "th": "กลุ่มดาวปลา, กลุ่มดาวมีน",
     "ar": "الحوت",
@@ -2053,14 +2122,16 @@
   {
     "no": 67,
     "en": "Piscis Austrinus",
+    "abbr": "PsA",
     "mean": "Southern Fish",
-    "th": "กลุ่มดาวปลาทางใต้",
+    "th": "กลุ่มดาวปลาใต้",
     "ar": "الحوت الجنوبي",
     "z": false
   },
   {
     "no": 68,
     "en": "Puppis",
+    "abbr": "Pup",
     "mean": "Poop, Stern",
     "th": "กลุ่มดาวท้ายเรือ",
     "ar": "الكوثل",
@@ -2069,6 +2140,7 @@
   {
     "no": 69,
     "en": "Pyxis",
+    "abbr": "Pyx",
     "mean": "Compass",
     "th": "กลุ่มดาวเข็มทิศ",
     "ar": "بيت الإبرة",
@@ -2077,6 +2149,7 @@
   {
     "no": 70,
     "en": "Reticulum",
+    "abbr": "Ret",
     "mean": "Net",
     "th": "กลุ่มดาวตาข่าย",
     "ar": "الشبكة",
@@ -2085,6 +2158,7 @@
   {
     "no": 71,
     "en": "Sagitta",
+    "abbr": "Sge",
     "mean": "Arrow",
     "th": "กลุ่มดาวลูกศร",
     "ar": "السهم",
@@ -2093,6 +2167,7 @@
   {
     "no": 72,
     "en": "Sagittarius",
+    "abbr": "Sgr",
     "mean": "Archer",
     "th": "กลุ่มดาวคนยิงธนู, กลุ่มดาวธนู",
     "ar": "الرامي",
@@ -2101,6 +2176,7 @@
   {
     "no": 73,
     "en": "Scorpius",
+    "abbr": "Sco",
     "mean": "Scorpion",
     "th": "กลุ่มดาวแมงป่อง, กลุ่มดาวพิจิก",
     "ar": "العقرب",
@@ -2109,6 +2185,7 @@
   {
     "no": 74,
     "en": "Sculptor",
+    "abbr": "Scl",
     "mean": "Sculptor",
     "th": "กลุ่มดาวช่างแกะสลัก",
     "ar": "معمل النحات",
@@ -2117,6 +2194,7 @@
   {
     "no": 75,
     "en": "Scutum",
+    "abbr": "Sct",
     "mean": "Shield",
     "th": "กลุ่มดาวโล่",
     "ar": "الترس",
@@ -2125,6 +2203,7 @@
   {
     "no": 76,
     "en": "Serpens",
+    "abbr": "Ser",
     "mean": "Serpent",
     "th": "กลุ่มดาวงู",
     "ar": "",
@@ -2133,6 +2212,7 @@
   {
     "no": 77,
     "en": "Sextans",
+    "abbr": "Sex",
     "mean": "Sextant",
     "th": "กลุ่มดาวเซกซ์แทนต์",
     "ar": "السدس",
@@ -2141,6 +2221,7 @@
   {
     "no": 78,
     "en": "Taurus",
+    "abbr": "Tau",
     "mean": "Bull",
     "th": "กลุ่มดาววัว, กลุ่มดาวพฤษภ",
     "ar": "الثور",
@@ -2149,6 +2230,7 @@
   {
     "no": 79,
     "en": "Telescopium",
+    "abbr": "Tel",
     "mean": "Telescope",
     "th": "กลุ่มดาวกล้องโทรทรรศน์",
     "ar": "المرقب",
@@ -2157,6 +2239,7 @@
   {
     "no": 80,
     "en": "Triangulum",
+    "abbr": "Tri",
     "mean": "Triangle",
     "th": "กลุ่มดาวสามเหลี่ยม",
     "ar": "المثلث",
@@ -2165,6 +2248,7 @@
   {
     "no": 81,
     "en": "Triangulum Australe",
+    "abbr": "TrA",
     "mean": "Southern Triangle",
     "th": "กลุ่มดาวสามเหลี่ยมใต้",
     "ar": "المثلث الجنوبي",
@@ -2173,6 +2257,7 @@
   {
     "no": 82,
     "en": "Tucana",
+    "abbr": "Tuc",
     "mean": "Toucan",
     "th": "กลุ่มดาวนกทูแคน",
     "ar": "الطوقان",
@@ -2181,6 +2266,7 @@
   {
     "no": 83,
     "en": "Ursa Major",
+    "abbr": "UMa",
     "mean": "Great Bear, Big Bear",
     "th": "กลุ่มดาวหมีใหญ่",
     "ar": "الدب الأكبر",
@@ -2189,6 +2275,7 @@
   {
     "no": 84,
     "en": "Ursa Minor",
+    "abbr": "UMi",
     "mean": "Little Bear",
     "th": "กลุ่มดาวหมีเล็ก",
     "ar": "الدب الأصغر",
@@ -2197,6 +2284,7 @@
   {
     "no": 85,
     "en": "Vela",
+    "abbr": "Vel",
     "mean": "Sail",
     "th": "กลุ่มดาวใบเรือ",
     "ar": "الشجاع",
@@ -2205,6 +2293,7 @@
   {
     "no": 86,
     "en": "Virgo",
+    "abbr": "Vir",
     "mean": "Virgin",
     "th": "กลุ่มดาวหญิงสาว, กลุ่มดาวกันย์",
     "ar": "العذراء",
@@ -2213,6 +2302,7 @@
   {
     "no": 87,
     "en": "Volans",
+    "abbr": "Vol",
     "mean": "Flying Fish",
     "th": "กลุ่มดาวปลาบิน",
     "ar": "السمكة الطائرة",
@@ -2221,6 +2311,7 @@
   {
     "no": 88,
     "en": "Vulpecula",
+    "abbr": "Vul",
     "mean": "Fox",
     "th": "กลุ่มดาวหมาจิ้งจอก",
     "ar": "الثعلب",
@@ -2652,6 +2743,9 @@
           <p>ตำแหน่งดาวบนขอบฟ้าเปลี่ยนตามสถานที่และเวลา ใช้วิธีด้านล่างเมื่อมองเห็นดาวอ้างอิงและขอบฟ้าได้ชัด</p>
           <p><a href="https://science.nasa.gov/solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/">NASA · วิธีหาดาวเหนือ</a> · <a href="https://assa.saao.ac.za/wp-content/uploads/sites/23/2024/01/Celestial-direction-finding.pdf">Astronomical Society of Southern Africa · วิธีหาทิศจากดาว</a></p>
         </section>
+        <p>ชื่อภาษาอาหรับที่แสดงใช้ระบุกลุ่มดาวในปัจจุบัน การยืนยันถ้อยคำในตำราของอัศ-ศูฟีต้องอาศัยหลักฐานต้นฉบับรายชื่อ กลุ่มดาวสมัยใหม่ เช่น Antlia เกิดขึ้นภายหลังยุคของท่าน</p>
+        <p>Sirius เป็นชื่อจากภาษากรีก ดาวดวงเดียวกันมีชื่ออาหรับว่า <bdi lang="ar" dir="rtl">الشِّعْرَى</bdi> ใน <a href="https://quran.com/53/49">ซูเราะฮ์อันนัจม์ 53:49</a></p>
+        <p class="reader-meta"><a href="https://vizier.cds.unistra.fr/vizier/VizieR/constellations.htx">ตัวย่อกลุ่มดาว · CDS VizieR</a></p>
         <p id="constellationCount" class="reader-meta" role="status"></p>
         <div id="constellationTableBody" class="constellation-index"></div>
         <details class="reader-disclosure reader-section">
@@ -2659,7 +2753,7 @@
           <div class="reader-table-wrap" tabindex="0" role="region" aria-label="ชื่อดาวฤกษ์ที่มีรากศัพท์ภาษาอาหรับ">
             <table class="reader-table">
               <thead><tr><th scope="col">ชื่อสากล</th><th scope="col">ชื่ออาหรับ</th><th scope="col">ตำแหน่งในกลุ่มดาว</th><th scope="col">ความหมายภาษาไทย</th></tr></thead>
-              <caption>เทียบชื่อกับ <a href="https://iauarchive.eso.org/public/themes/naming_stars/">IAU Working Group on Star Names</a></caption><tbody>${ARABIC_STARS_SAMPLE.map(s => `<tr><th scope="row">${s.common}</th><td>${s.ar}</td><td>${s.star}</td><td>${starNameMeanings[s.common]}</td></tr>`).join('')}</tbody>
+              <caption>เทียบชื่อกับ <a href="https://iauarchive.eso.org/public/themes/naming_stars/">IAU Working Group on Star Names</a></caption><tbody>${ARABIC_STARS_SAMPLE.map(s => `<tr><th scope="row">${s.common}</th><td lang="ar" dir="rtl">${s.ar}</td><td>${s.star}</td><td>${starNameMeanings[s.common]}</td></tr>`).join('')}</tbody>
             </table>
           </div>
         </details>`;
@@ -2689,7 +2783,7 @@
         if (!q) return true;
         if (mode === 'qibla' && STAR_DIRECTION_GUIDES.get(c.en).toLowerCase().includes(q)) return true;
         return (
-          c.en.toLowerCase().includes(q) ||
+          c.abbr.toLowerCase().includes(q) || c.atlasKey?.toLowerCase().includes(q) || c.en.toLowerCase().includes(q) ||
           c.mean.toLowerCase().includes(q) ||
           c.th.toLowerCase().includes(q) ||
           c.ar.includes(q)
@@ -2702,7 +2796,7 @@
           <summary><strong>${c.th}</strong><span class="reader-meta" lang="en">${c.en}</span><span class="reader-index-arabic" lang="ar" dir="rtl">${c.ar}</span></summary>
           <div class="reader-entry reader-prose">
             <dl class="reader-facts">
-              <div><dt>ความหมายของชื่อกลุ่มดาว</dt><dd>${c.th.replaceAll('กลุ่มดาว', '').replaceAll(', ', ' / ').trim()}</dd></div>
+              <div><dt>ตัวย่อ IAU</dt><dd lang="en">${c.abbr}</dd></div><div><dt>ความหมายของชื่อกลุ่มดาว</dt><dd>${c.th.replaceAll('กลุ่มดาว', '').replaceAll(', ', ' / ').trim()}</dd></div>
               ${c.z ? '<div><dt>ประเภท</dt><dd>จักรราศี</dd></div>' : ''}
             </dl>
             ${mode === 'qibla' ? `<p>${STAR_DIRECTION_GUIDES.get(c.en)}</p>` : ''}
@@ -2736,7 +2830,7 @@
           <div class="glass-panel sphere-solver">
             <h3 style="color:var(--peach);margin-bottom:10px;">เครื่องคำนวณสามเหลี่ยมทรงกลม</h3>
             <p style="font-size:13.5px;line-height:1.65;color:#ccc;margin-bottom:12px;">
-              สามเหลี่ยมทรงกลม ABC เกิดจากส่วนโค้งของวงกลมใหญ่ 3 วงตัดกัน ใช้<strong>กฎของโคไซน์ (Cosine Law)</strong>:
+              หากรู้เพียงค่า sin A เช่น 0.5 มุมอาจเป็น 30° หรือ 150° จึงต้องมีข้อมูลอื่นช่วยเลือกคำตอบ เครื่องมือนี้ใช้ด้านทั้งสามหามุมภายในด้วย arccos ในช่วง 0° ถึง 180°<br>สามเหลี่ยมทรงกลม ABC เกิดจากส่วนโค้งของวงกลมใหญ่ 3 วงตัดกัน ใช้<strong>กฎของโคไซน์ (Cosine Law)</strong>:
               <code style="display:block;padding:8px;background:rgba(0,0,0,0.6);border-radius:8px;margin:6px 0;color:#ffd7ae;">cos(a) = cos(b)·cos(c) + sin(b)·sin(c)·cos(A)</code>
             </p>
             <div class="form-row">
@@ -2835,6 +2929,10 @@
       const b = parseFloat(document.getElementById('sp_b').value) || 0;
       const c = parseFloat(document.getElementById('sp_c').value) || 0;
 
+      if (![a,b,c].every(side => side > 0 && side < 180) || a+b <= c || b+c <= a || c+a <= b || a+b+c >= 360) {
+        document.getElementById('spResultBox').textContent = 'ด้านทั้งสามไม่ประกอบเป็นสามเหลี่ยมทรงกลมที่มีด้านเป็นส่วนโค้งสั้น';
+        return;
+      }
       const cosA = (Math.cos(a * DEG) - Math.cos(b * DEG) * Math.cos(c * DEG)) / (Math.sin(b * DEG) * Math.sin(c * DEG));
       const cosB = (Math.cos(b * DEG) - Math.cos(a * DEG) * Math.cos(c * DEG)) / (Math.sin(a * DEG) * Math.sin(c * DEG));
       const cosC = (Math.cos(c * DEG) - Math.cos(a * DEG) * Math.cos(b * DEG)) / (Math.sin(a * DEG) * Math.sin(b * DEG));
@@ -2871,7 +2969,7 @@
             ${locationControl('updateQiblaView')}
           </div>
 
-          <div class="grid-2" id="qiblaResultContainer"></div>
+          <p>พิกัดกะอ์บะฮ์ 21.4225°N, 39.8262°E · อ่านมุมตามเข็มนาฬิกาจากทิศเหนือจริง หากใช้เข็มทิศแม่เหล็ก ต้องชดเชยมุมเบี่ยงเบนแม่เหล็กของพื้นที่</p><div class="grid-2" id="qiblaResultContainer"></div>
         </div>
       `;
       updateQiblaView();
@@ -2977,7 +3075,7 @@
             </div>
           </div>
 
-          <div id="prayerTimesOutput"></div>
+          <p>เวลาละหมาดเป็นผลคำนวณตามพิกัด ค่าเริ่มต้นใช้มุมสนธยาดาราศาสตร์ 18° สำหรับซุบฮิและอิชาอ์ เงาอัศริ 1 เท่า และเผื่อ 2 นาทีหลังเที่ยงสุริยะและหลังอาทิตย์ตก โปรดเทียบตารางที่ใช้ในท้องถิ่น สำหรับวันเริ่มเดือนในไทยให้ยึดประกาศสำนักจุฬาราชมนตรี</p><div id="prayerTimesOutput"></div>
         </div>
 
         <div class="glass-panel" style="margin-bottom:0;">
@@ -3162,6 +3260,7 @@
           <h3 id="community-title">ความคิดเห็นและคะแนนจากผู้ใช้งาน</h3>
           <p>ส่งความคิดเห็นได้ด้วยนามแฝง ข้อความและคะแนนจะแสดงต่อสาธารณะ โปรดหลีกเลี่ยงข้อมูลส่วนตัว</p>
           <div class="community-columns">
+            <p>ชื่อที่แสดง คะแนน และข้อความจะเผยแพร่ให้ผู้อื่นอ่านได้ <a href="/privacy.html">อ่านนโยบายความเป็นส่วนตัวและวิธีขอลบข้อมูล</a></p>
             <form class="community-form" data-community-form>
               <label>ชื่อหรือนามแฝง<input name="name" maxlength="45" autocomplete="nickname" required></label>
               <fieldset>
@@ -3276,6 +3375,18 @@
   <script src="navigation.js"></script>
   <script src="community.js"></script>
   <script src="exhibition.js"></script>
-  <script type="module" src="moon-viewer.js?v=astronaut"></script>
+  <script type="module">
+    const activate = document.getElementById('activate-moon');
+    const start = () => {
+      activate.hidden = true;
+      import('./moon-viewer.js?v=astronaut').catch(() => { activate.hidden = false; });
+    };
+    if (matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) {
+      activate.hidden = false;
+      activate.addEventListener('click', start);
+    } else {
+      start();
+    }
+  </script>
 </body>
 </html>
