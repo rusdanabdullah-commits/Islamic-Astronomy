@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://islamic-astronomy-pi.vercel.app/sitemap.xml

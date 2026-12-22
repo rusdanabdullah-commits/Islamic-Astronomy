@@ -36,7 +36,7 @@ function renderCosmologySimulation({scene, future = "expansion"} = {}) {
         <div class="sim-canvas-wrap">
           <canvas id="cosmo3dCanvas" tabindex="0" role="img" aria-label="ฉากสามมิติของเอกภพ" aria-describedby="cosmoCanvasHelp"></canvas>
         </div>
-        <figcaption id="cosmoCanvasHelp">ลากเพื่อหมุน หรือใช้ปุ่มลูกศรเมื่อเลือกภาพ กด + หรือ − เพื่อซูม เส้น A–B ช่วยเทียบระยะในแต่ละช่วง สี ระยะ และเวลาเป็นสัญลักษณ์ มุมกล้องมองบริเวณตัวอย่างของเอกภพ</figcaption>
+        <figcaption id="cosmoCanvasHelp">ขนาด ระยะทาง และเวลาย่อส่วนเพื่ออธิบายปรากฏการณ์ · ลากเพื่อหมุน หรือใช้ปุ่มลูกศรเมื่อเลือกภาพ กด + หรือ − เพื่อซูม เส้น A–B ช่วยเทียบระยะในแต่ละช่วง สี ระยะ และเวลาเป็นสัญลักษณ์ มุมกล้องมองบริเวณตัวอย่างของเอกภพ</figcaption>
       </figure>
       <div class="reader-controls">
         <button id="cosmoBack" ${fixed ? 'hidden' : ''} class="reader-action" type="button">ช่วงก่อนหน้า</button>

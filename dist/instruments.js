@@ -557,6 +557,13 @@ function renderInstrumentsModal(container) {
         ) + '<p>A เป็นมุมทิศดวงอาทิตย์ θ เป็นมุมหมุนหน้าปัด ใช้ผล atan2 เป็นองศา</p>'
         : 'เมื่อดวงอาทิตย์อยู่ใต้ขอบฟ้า แบบจำลองไม่มีเงาให้ใช้คำนวณเวลา'];
       readings.push(['หน้าปัดคลาดจากเหนือจริง', angle.toFixed(1) + '°'], ['เวลาที่อ่านจากเงา', shadow ? formatTimeHM(shadow.hour) : '—'], ['เวลาสุริยคติอ้างอิง', formatTimeHM(actual.solarHours)]);
+      if (shadow && !manual) {
+        const longitudeCorrection = 4 * (105 - province.lon);
+        const equationOfTime = ((actual.solarHours * 60 - Number(time.value) + longitudeCorrection + 2160) % 1440) - 720;
+        const civilHours = shadow.hour + (longitudeCorrection - equationOfTime) / 60;
+        readings.push(['เวลาไทยจากเงาที่อ่านได้', formatTimeHM((civilHours + 24) % 24)]);
+        working[1] += `<p>เวลาไทย = เวลาที่อ่านจากเงา + 4(105° − ลองจิจูด) − สมการเวลา โดยค่าชดเชยลองจิจูดคือ ${longitudeCorrection.toFixed(2)} นาที และสมการเวลาคือ ${equationOfTime.toFixed(2)} นาที</p>`;
+      }
       if (shadow) hint = Math.abs(angle) <= 2 ? 'หน้าปัดตรงกับเหนือจริงแล้ว · เวลาสุริยคติอาจต่างจากนาฬิกามาตรฐาน' : 'ลองหมุนหน้าปัดให้ N ตรงกับเหนือจริง แล้วเทียบเวลาอ่านจากเงา';
     }
     lab.querySelector('.instrument-readings').innerHTML = readings.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
