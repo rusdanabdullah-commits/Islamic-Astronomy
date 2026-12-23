@@ -72,12 +72,12 @@ async function mountMoon() {
     scene.add(home);
     const sphere = software ? [64, 40] : lowQuality ? [96, 64] : [128, 88];
     const moon = new THREE.Mesh(new THREE.SphereGeometry(1, ...sphere),
-      new THREE.MeshStandardMaterial({map: color, bumpMap: elevation, bumpScale: .029, roughness: 1}));
+      new THREE.MeshStandardMaterial({map: color, bumpMap: elevation, bumpScale: .043, roughness: 1}));
     home.add(moon);
 
     const motion = createMoonMotion();
     const astronaut = createAstronaut(1.004);
-    astronaut.surface.scale.setScalar(.82);
+    astronaut.surface.scale.setScalar(1.08);
     home.add(astronaut.surface);
 
     const penumbra = new THREE.Mesh(new THREE.PlaneGeometry(.21, .15),
@@ -91,11 +91,12 @@ async function mountMoon() {
     penumbra.position.set(.017, -.001, 0);
     astronaut.surface.add(penumbra);
 
-    const sun = new THREE.DirectionalLight(0xfff4e5, 2.65);
+    const sun = new THREE.DirectionalLight(0xfff8ee, 2.8);
     sun.position.set(-3.2, 1.85, 2.8);
-    scene.add(sun, new THREE.AmbientLight(0xc9dbf5, .30));
+    scene.add(sun, new THREE.AmbientLight(0xe2e9ff, .48));
     camera.position.z = 4.62;
-    let dpr = Math.min(devicePixelRatio || 1, software ? .75 : lowQuality ? 1.25 : 1.8);
+    const minimumDpr = software ? .85 : 1;
+    let dpr = Math.min(devicePixelRatio || 1, software ? 1 : lowQuality ? 1.55 : 2);
     let width = 0;
     let height = 0;
     let visible = false;
@@ -134,8 +135,8 @@ async function mountMoon() {
       if (motion.pose.activity > .15) {
         if (elapsed > .025) slowFrames++;
         if (++frameSamples >= 16) {
-          if (slowFrames >= 8 && dpr > .75) {
-            dpr = Math.max(.75, dpr - .25);
+          if (slowFrames >= 8 && dpr > minimumDpr) {
+            dpr = Math.max(minimumDpr, dpr - .25);
             sizeCanvas();
           }
           frameSamples = slowFrames = 0;

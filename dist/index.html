@@ -937,7 +937,7 @@
   <link rel="stylesheet" href="experience.css">
   <link rel="stylesheet" href="home-motion.css">
   <link rel="stylesheet" href="phenomena/style.css">
-  <link rel="stylesheet" href="exhibition.css">
+  <link rel="stylesheet" href="exhibition.css?v=hero-contrast">
   <link rel="stylesheet" href="instruments.css">
 </head>
 <body>
@@ -3379,7 +3379,7 @@
     const activate = document.getElementById('activate-moon');
     const start = () => {
       activate.hidden = true;
-      import('./moon-viewer.js?v=astronaut').catch(() => { activate.hidden = false; });
+      import('./moon-viewer.js?v=hero-contrast').catch(() => { activate.hidden = false; });
     };
     if (matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) {
       activate.hidden = false;
