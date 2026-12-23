@@ -7,7 +7,6 @@ const controls = document.querySelector('.moon-controls');
 
 async function mountMoon() {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const compact = matchMedia('(max-width: 799px), (pointer: coarse)').matches;
   const {clamp} = THREE.MathUtils;
   const scene = new THREE.Scene();
   const cleanup = new AbortController();
@@ -39,7 +38,7 @@ async function mountMoon() {
 
   try {
     window.addEventListener('pagehide', event => { if (!event.persisted) dispose(); }, {signal});
-    renderer = new THREE.WebGLRenderer({alpha: true, antialias: !compact, powerPreference: 'default'});
+    renderer = new THREE.WebGLRenderer({alpha: true, antialias: true, powerPreference: 'default'});
     const canvas = renderer.domElement;
     canvas.setAttribute('aria-hidden', 'true');
     canvas.addEventListener('webglcontextlost', event => {
@@ -47,7 +46,7 @@ async function mountMoon() {
       dispose();
     }, {signal});
 
-    const lowQuality = compact || renderer.capabilities.maxTextureSize < 4096 || navigator.deviceMemory <= 4;
+    const lowQuality = renderer.capabilities.maxTextureSize < 4096 || navigator.deviceMemory <= 4;
     const gl = renderer.getContext();
     const gpuInfo = gl.getExtension('WEBGL_debug_renderer_info');
     const software = gpuInfo && /swiftshader|llvmpipe|software/i.test(gl.getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL));
@@ -60,11 +59,12 @@ async function mountMoon() {
     };
     const [color, elevation] = await Promise.all([
       load(lowQuality ? './moon-lroc-2k.webp' : './moon-lroc.webp'),
-      load('./moon-lola.jpg')
+      load(lowQuality ? './moon-relief-2k.webp' : './moon-relief-4k.webp')
     ]);
     if (signal.aborted) return;
     color.colorSpace = THREE.SRGBColorSpace;
-    color.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    color.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
+    elevation.anisotropy = color.anisotropy;
 
     const camera = new THREE.PerspectiveCamera(31, 1, .1, 20);
     const home = new THREE.Group();
@@ -72,12 +72,12 @@ async function mountMoon() {
     scene.add(home);
     const sphere = software ? [64, 40] : lowQuality ? [96, 64] : [128, 88];
     const moon = new THREE.Mesh(new THREE.SphereGeometry(1, ...sphere),
-      new THREE.MeshStandardMaterial({map: color, bumpMap: elevation, bumpScale: .029, roughness: 1}));
+      new THREE.MeshStandardMaterial({map: color, bumpMap: elevation, bumpScale: .075, roughness: 1}));
     home.add(moon);
 
     const motion = createMoonMotion();
     const astronaut = createAstronaut(1.004);
-    astronaut.surface.scale.setScalar(.82);
+    astronaut.surface.scale.setScalar(1.08);
     home.add(astronaut.surface);
 
     const penumbra = new THREE.Mesh(new THREE.PlaneGeometry(.21, .15),
@@ -91,11 +91,12 @@ async function mountMoon() {
     penumbra.position.set(.017, -.001, 0);
     astronaut.surface.add(penumbra);
 
-    const sun = new THREE.DirectionalLight(0xfff4e5, 2.65);
-    sun.position.set(-3.2, 1.85, 2.8);
-    scene.add(sun, new THREE.AmbientLight(0xc9dbf5, .30));
+    const sun = new THREE.DirectionalLight(0xfff8ee, 2.8);
+    sun.position.set(-4.2, 2.1, 2.6);
+    scene.add(sun, new THREE.AmbientLight(0xe2e9ff, .42));
     camera.position.z = 4.62;
-    let dpr = Math.min(devicePixelRatio || 1, software ? .75 : lowQuality ? 1.25 : 1.8);
+    const minimumDpr = software ? .85 : 1;
+    let dpr = Math.min(devicePixelRatio || 1, software ? 1.35 : lowQuality ? 1.75 : 2.25);
     let width = 0;
     let height = 0;
     let visible = false;
@@ -104,9 +105,16 @@ async function mountMoon() {
     let frameSamples = 0;
     let slowFrames = 0;
     let drag;
+    const astronautBounds = new THREE.Box3();
+    const frameSlope = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * .9;
 
     function render() {
-      if (width && height && !signal.aborted) renderer.render(scene, camera);
+      if (!width || !height || signal.aborted) return;
+      // Leave headroom for the moving astronaut, including when zoomed in.
+      astronautBounds.setFromObject(astronaut.surface);
+      const {y, z} = astronautBounds.max;
+      camera.position.y = Math.max(0, y - (camera.position.z - z) * frameSlope);
+      renderer.render(scene, camera);
     }
 
     function sizeCanvas() {
@@ -134,8 +142,8 @@ async function mountMoon() {
       if (motion.pose.activity > .15) {
         if (elapsed > .025) slowFrames++;
         if (++frameSamples >= 16) {
-          if (slowFrames >= 8 && dpr > .75) {
-            dpr = Math.max(.75, dpr - .25);
+          if (slowFrames >= 8 && dpr > minimumDpr) {
+            dpr = Math.max(minimumDpr, dpr - .25);
             sizeCanvas();
           }
           frameSamples = slowFrames = 0;
@@ -218,7 +226,7 @@ async function mountMoon() {
         camera.position.z = 4.62;
         idleFor = 60;
       } else {
-        camera.position.z = clamp(camera.position.z + (action === 'in' ? -.24 : .24), 4.4, 6.2);
+        camera.position.z = clamp(camera.position.z + (action === 'in' ? -.34 : .34), 3.25, 6.2);
       }
       requestFrame();
     }, {signal});

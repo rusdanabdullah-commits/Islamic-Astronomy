@@ -11,12 +11,12 @@ export function createAstronaut(radius) {
   const torso = new THREE.Group();
   surface.add(character);
   character.add(torso);
-  const suit = new THREE.MeshStandardMaterial({color: 0xf4f1e8, roughness: .68});
+  const suit = new THREE.MeshStandardMaterial({color: 0xf7f6f2, roughness: .62});
   const joint = new THREE.MeshStandardMaterial({color: 0x384655, roughness: .8});
   const trim = new THREE.MeshStandardMaterial({color: 0x8a9aa8, roughness: .58});
-  const copper = new THREE.MeshStandardMaterial({color: 0xc37643, roughness: .56});
-  const visor = new THREE.MeshPhysicalMaterial({color: 0x293a51, roughness: .26, metalness: .22, clearcoat: 1});
-  const sheen = new THREE.MeshBasicMaterial({color: 0xaed3f5, transparent: true, opacity: .5, depthWrite: false});
+  const copper = new THREE.MeshStandardMaterial({color: 0xde8147, roughness: .56});
+  const visor = new THREE.MeshPhysicalMaterial({color: 0x151f35, roughness: .26, metalness: .22, clearcoat: 1});
+  const sheen = new THREE.MeshBasicMaterial({color: 0xaed3f5, transparent: true, opacity: .72, depthWrite: false});
   const ball = new THREE.SphereGeometry(1, 20, 12);
   const tube = new THREE.CylinderGeometry(1, 1, 1, 14);
   const shape = (parent, material, size, at, geometry = ball) => {
