@@ -3379,7 +3379,7 @@
     const activate = document.getElementById('activate-moon');
     const start = () => {
       activate.hidden = true;
-      import('./moon-viewer.js?v=lunar-detail').catch(() => { activate.hidden = false; });
+      import('./moon-viewer.js?v=astronaut-framing').catch(() => { activate.hidden = false; });
     };
     if (matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) {
       activate.hidden = false;

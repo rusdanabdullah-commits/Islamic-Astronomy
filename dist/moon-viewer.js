@@ -105,9 +105,16 @@ async function mountMoon() {
     let frameSamples = 0;
     let slowFrames = 0;
     let drag;
+    const astronautBounds = new THREE.Box3();
+    const frameSlope = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * .9;
 
     function render() {
-      if (width && height && !signal.aborted) renderer.render(scene, camera);
+      if (!width || !height || signal.aborted) return;
+      // Leave headroom for the moving astronaut, including when zoomed in.
+      astronautBounds.setFromObject(astronaut.surface);
+      const {y, z} = astronautBounds.max;
+      camera.position.y = Math.max(0, y - (camera.position.z - z) * frameSlope);
+      renderer.render(scene, camera);
     }
 
     function sizeCanvas() {
