@@ -22,17 +22,33 @@ export function mountMoonFallback(stage, controls) {
   let yaw = Math.PI;
   let pitch = 0;
   let zoom = 1;
+  let targetYaw = yaw;
+  let targetPitch = pitch;
+  let targetZoom = zoom;
   let frame = 0;
+  let lastFrame = 0;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let drag;
   const map = document.createElement('canvas');
   map.width = pixels;
   map.height = pixels;
   const mapContext = map.getContext('2d');
 
-  function draw() {
+  function draw(now) {
     frame = 0;
+    const dt = lastFrame ? Math.min((now - lastFrame) / 1000, .05) : 1 / 60;
+    lastFrame = now;
+    const blend = reducedMotion.matches ? 1 : 1 - Math.exp(-22 * dt);
+    yaw = approach(yaw, targetYaw);
+    pitch = approach(pitch, targetPitch);
+    zoom = approach(zoom, targetZoom);
     const {width, height} = canvas;
+    if (!width || !height) return;
     ctx.clearRect(0, 0, width, height);
+
+    function approach(current, target) {
+      return Math.abs(target - current) <= .001 ? target : current + (target - current) * blend;
+    }
     const sin = Math.sin(pitch);
     const cos = Math.cos(pitch);
     for (const [i, x, y, z, light] of points) {
@@ -56,6 +72,8 @@ export function mountMoonFallback(stage, controls) {
     const top = Math.max(height * .15, (height - size) * .5 + height * .055);
     ctx.drawImage(map, (width - size) / 2, top, size, size);
     drawAstronaut(ctx, width / 2, top + size * .012, Math.min(size * .21, top * .84));
+    if (yaw !== targetYaw || pitch !== targetPitch || zoom !== targetZoom) requestFrame();
+    else lastFrame = 0;
   }
 
   function requestFrame() {
@@ -64,13 +82,16 @@ export function mountMoonFallback(stage, controls) {
   function resize() {
     const box = stage.getBoundingClientRect();
     const dpr = Math.min(1.5, devicePixelRatio || 1);
-    canvas.width = Math.round(box.width * dpr);
-    canvas.height = Math.round(box.height * dpr);
+    const width = Math.round(box.width * dpr);
+    const height = Math.round(box.height * dpr);
+    if (width === canvas.width && height === canvas.height) return;
+    canvas.width = width;
+    canvas.height = height;
     requestFrame();
   }
   function rotate(dx, dy) {
-    yaw += dx;
-    pitch = Math.max(-1.35, Math.min(1.35, pitch + dy));
+    targetYaw += dx;
+    targetPitch = Math.max(-1.35, Math.min(1.35, targetPitch + dy));
     requestFrame();
   }
 
@@ -109,11 +130,11 @@ export function mountMoonFallback(stage, controls) {
   controls.addEventListener('click', event => {
     const action = event.target.closest('button')?.dataset.moonAction;
     if (action === 'reset') {
-      yaw = Math.PI;
-      pitch = 0;
-      zoom = 1;
+      targetYaw = Math.PI;
+      targetPitch = 0;
+      targetZoom = 1;
     } else if (action) {
-      zoom = Math.max(.75, Math.min(1.45, zoom + (action === 'in' ? .14 : -.14)));
+      targetZoom = Math.max(.75, Math.min(1.45, targetZoom + (action === 'in' ? .14 : -.14)));
     }
     requestFrame();
   });

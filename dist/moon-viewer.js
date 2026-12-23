@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.min.js';
-import { createMoonMotion } from './moon-motion.js';
+import { createMoonMotion } from './moon-motion.js?v=steady-orbit';
 import { createAstronaut } from './moon-astronaut.js';
 
 export async function mountMoon(stage, controls, startupSignal, onContextLost) {
@@ -93,61 +93,49 @@ export async function mountMoon(stage, controls, startupSignal, onContextLost) {
     sun.position.set(-4.2, 2.1, 2.6);
     scene.add(sun, new THREE.AmbientLight(0xe2e9ff, .42));
     camera.position.z = 4.62;
-    const minimumDpr = software ? .85 : 1;
-    let dpr = Math.min(devicePixelRatio || 1, software ? 1.35 : lowQuality ? 1.75 : 2.25);
+    const dpr = Math.min(devicePixelRatio || 1, software ? 1 : lowQuality ? 1.4 : 2);
+    let zoomTarget = camera.position.z;
     let width = 0;
     let height = 0;
     let visible = false;
     let prior = 0;
     let idleFor = 60;
-    let frameSamples = 0;
-    let slowFrames = 0;
     let drag;
-    const astronautBounds = new THREE.Box3();
     const frameSlope = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * .9;
+    // Fit a fixed envelope for the moon and suit so the camera never follows individual steps.
+    const sceneHeadroom = home.position.y + 1.45 * Math.hypot(1, frameSlope);
+    let pendingDetail;
 
     function render() {
       if (!width || !height || signal.aborted) return;
-      // Leave headroom for the moving astronaut, including when zoomed in.
-      astronautBounds.setFromObject(astronaut.surface);
-      const {y, z} = astronautBounds.max;
-      camera.position.y = Math.max(0, y - (camera.position.z - z) * frameSlope);
+      camera.position.y = Math.max(0, sceneHeadroom - camera.position.z * frameSlope);
       renderer.render(scene, camera);
-    }
-
-    function sizeCanvas() {
-      renderer.setPixelRatio(dpr);
-      renderer.setSize(width, height, false);
     }
 
     function tick(now) {
       frame = 0;
       if (!visible || document.hidden || signal.aborted) return;
-      if (!reducedMotion.matches && idleFor > 8 && prior && now - prior < 40) {
-        frame = requestAnimationFrame(tick);
-        return;
-      }
       const elapsed = prior ? (now - prior) / 1000 : 1 / 60;
       prior = now;
       const dt = Math.min(elapsed, .05);
       const reduced = reducedMotion.matches;
       motion.step(dt, reduced);
       if (!drag) idleFor += dt;
+      const zooming = !reduced && Math.abs(camera.position.z - zoomTarget) > .001;
+      camera.position.z = zooming ? THREE.MathUtils.damp(camera.position.z, zoomTarget, 16, dt) : zoomTarget;
       moon.quaternion.copy(motion.orientation);
       astronaut.pose(motion, dt, reduced, idleFor);
-      render();
-
-      if (motion.pose.activity > .15) {
-        if (elapsed > .025) slowFrames++;
-        if (++frameSamples >= 16) {
-          if (slowFrames >= 8 && dpr > minimumDpr) {
-            dpr = Math.max(minimumDpr, dpr - .25);
-            sizeCanvas();
-          }
-          frameSamples = slowFrames = 0;
-        }
+      if (pendingDetail && !drag && !zooming && (reduced || idleFor >= .25)) {
+        const [detail, relief] = pendingDetail;
+        pendingDetail = null;
+        moon.material.map = detail;
+        moon.material.bumpMap = relief;
+        moon.material.needsUpdate = true;
+        color.dispose();
+        resources.delete(color);
       }
-      if (!reduced && (drag || idleFor <= 8)) frame = requestAnimationFrame(tick);
+      render();
+      if (!reduced && (drag || idleFor <= 8 || zooming)) frame = requestAnimationFrame(tick);
     }
 
     function requestFrame() {
@@ -161,21 +149,23 @@ export async function mountMoon(stage, controls, startupSignal, onContextLost) {
     }
 
     function resize() {
-      ({width, height} = stage.getBoundingClientRect());
-      if (!width || !height) return;
+      const bounds = stage.getBoundingClientRect();
+      const nextWidth = Math.round(bounds.width);
+      const nextHeight = Math.round(bounds.height);
+      if (!nextWidth || !nextHeight || nextWidth === width && nextHeight === height) return;
+      width = nextWidth;
+      height = nextHeight;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      sizeCanvas();
+      renderer.setSize(width, height, false);
       requestFrame();
     }
 
     function finish(event) {
       if (!drag || (event && drag.id !== event.pointerId)) return;
-      const flick = event?.type === 'pointerup' && event.pointerType === 'mouse' && !reducedMotion.matches &&
-        drag.sample && event.timeStamp - drag.sample.time < 85;
-      motion.end(flick ? drag.sample.x : 0, flick ? drag.sample.y : 0);
       delete stage.dataset.dragging;
       drag = undefined;
+      requestFrame();
     }
 
     stage.addEventListener('pointerdown', event => {
@@ -183,7 +173,6 @@ export async function mountMoon(stage, controls, startupSignal, onContextLost) {
       drag = {id: event.pointerId, x: event.clientX, y: event.clientY};
       stage.setPointerCapture(event.pointerId);
       stage.dataset.dragging = 'true';
-      motion.begin();
       idleFor = 0;
     }, {signal});
 
@@ -192,9 +181,7 @@ export async function mountMoon(stage, controls, startupSignal, onContextLost) {
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
       const scale = 4.4 / Math.max(240, width);
-      motion.drag(dx * scale, dy * scale, reducedMotion.matches || event.pointerType !== 'mouse');
-      const sampleTime = Math.max(.012, (event.timeStamp - (drag.sample?.time ?? event.timeStamp - 16)) / 1000);
-      drag.sample = {time: event.timeStamp, x: dx * scale / sampleTime * .4, y: dy * scale / sampleTime * .4};
+      motion.drag(dx * scale, dy * scale, reducedMotion.matches);
       drag.x = event.clientX;
       drag.y = event.clientY;
       idleFor = 0;
@@ -228,11 +215,7 @@ export async function mountMoon(stage, controls, startupSignal, onContextLost) {
         if (signal.aborted) return;
         configureColor(detail);
         relief.anisotropy = detail.anisotropy;
-        moon.material.map = detail;
-        moon.material.bumpMap = relief;
-        moon.material.needsUpdate = true;
-        color.dispose();
-        resources.delete(color);
+        pendingDetail = [detail, relief];
         requestFrame();
       } catch {
         // Keep the interactive preview if a detail image is unavailable.
@@ -245,17 +228,18 @@ export async function mountMoon(stage, controls, startupSignal, onContextLost) {
       if (!action) return;
       if (action === 'reset') {
         motion.reset();
-        camera.position.z = 4.62;
+        zoomTarget = 4.62;
         idleFor = 60;
       } else {
         if (action === 'in') loadDetail();
-        camera.position.z = clamp(camera.position.z + (action === 'in' ? -.34 : .34), 3.25, 6.2);
+        zoomTarget = clamp(zoomTarget + (action === 'in' ? -.34 : .34), 3.25, 6.2);
       }
       requestFrame();
     }, {signal});
     document.addEventListener('visibilitychange', requestFrame, {signal});
     reducedMotion.addEventListener('change', requestFrame, {signal});
 
+    renderer.setPixelRatio(dpr);
     stage.append(canvas);
     stage.tabIndex = 0;
     astronaut.pose(motion, 0, reducedMotion.matches, idleFor);

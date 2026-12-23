@@ -1,5 +1,5 @@
 // Adapted from the supplied Orbit Delivery motion.ts, globeMotion.ts and surfaceMotion.ts.
-// Keep its two damped drag springs and local tangent spring; use Al-Falak's lunar radius.
+// Smooth the requested globe orientation while the astronaut walks along the surface.
 import { Euler, MathUtils, Quaternion, Vector3 } from './vendor/three.module.min.js';
 
 const { clamp, damp, smoothstep } = MathUtils;
@@ -9,19 +9,16 @@ const screenUp = new Vector3(0, .926, .378).normalize();
 export function createMoonMotion() {
   const home = new Quaternion().setFromEuler(new Euler(.035, -Math.PI / 2, -.035));
   const orientation = home.clone();
+  const goal = home.clone();
   const delta = new Quaternion();
+  const dragAngles = new Euler();
   const inverse = new Quaternion();
-  const angular = new Vector3();
   const current = new Vector3();
   const target = new Vector3();
   const error = new Vector3();
   const velocity = new Vector3();
   const worldNormal = screenUp.clone();
   const worldVelocity = new Vector3();
-  const position = [0, 0];
-  const goal = [0, 0];
-  const rotationSpeed = [0, 0];
-  let dragging = false;
   let activity = 0;
   let phase = 0;
   let speed = 0;
@@ -29,46 +26,36 @@ export function createMoonMotion() {
 
   function reset() {
     orientation.copy(home);
+    goal.copy(home);
     current.copy(screenUp).applyQuaternion(inverse.copy(home).invert());
     worldNormal.copy(screenUp);
-    position.fill(0);
-    goal.fill(0);
-    rotationSpeed.fill(0);
     velocity.set(0, 0, 0);
     worldVelocity.set(0, 0, 0);
     activity = phase = speed = time = 0;
-    dragging = false;
   }
 
   function step(dt, reduced) {
     time += dt;
-    for (let i = 0; i < 2; i++) {
-      if (dragging) {
-        const stiffness = i ? 70 : 90;
-        const damping = i ? 17 : 18;
-        rotationSpeed[i] += (stiffness * (goal[i] - position[i]) - damping * rotationSpeed[i]) * dt;
-      } else {
-        rotationSpeed[i] = damp(rotationSpeed[i], 0, reduced ? 20 : 5 + i, dt);
-      }
-      rotationSpeed[i] = clamp(rotationSpeed[i], i ? -.85 : -1.55, i ? .85 : 1.55);
-      position[i] += rotationSpeed[i] * dt;
-    }
-
-    angular.set(rotationSpeed[1], rotationSpeed[0], -rotationSpeed[0] * .42);
-    const rate = angular.length();
-    if (rate > 1e-7) {
-      delta.setFromAxisAngle(angular.multiplyScalar(1 / rate), rate * dt);
-      orientation.premultiply(delta).normalize();
-    }
-
+    // An exponential response follows both mouse and touch consistently at different refresh rates.
+    orientation.slerp(goal, reduced ? 1 : 1 - Math.exp(-22 * dt)).normalize();
     target.copy(screenUp).applyQuaternion(inverse.copy(orientation).invert());
-    const cosine = clamp(current.dot(target), -1, 1);
-    error.copy(target).addScaledVector(current, -cosine);
-    if (error.lengthSq() > 1e-12) error.normalize().multiplyScalar(Math.acos(cosine));
-    velocity.addScaledVector(error, (reduced ? 110 : 48) * dt).multiplyScalar(Math.exp(-(reduced ? 21 : 11) * dt));
-    velocity.addScaledVector(current, -velocity.dot(current));
-    current.addScaledVector(velocity, dt).normalize();
-    velocity.addScaledVector(current, -velocity.dot(current));
+    if (reduced) {
+      current.copy(target);
+      velocity.set(0, 0, 0);
+    } else {
+      // Keep the gait spring stable when a rendering frame takes longer than usual.
+      const steps = Math.max(1, Math.ceil(dt * 120));
+      const stepTime = dt / steps;
+      for (let i = 0; i < steps; i++) {
+        const cosine = clamp(current.dot(target), -1, 1);
+        error.copy(target).addScaledVector(current, -cosine);
+        if (error.lengthSq() > 1e-12) error.normalize().multiplyScalar(Math.acos(cosine));
+        velocity.addScaledVector(error, 48 * stepTime).multiplyScalar(Math.exp(-11 * stepTime));
+        velocity.addScaledVector(current, -velocity.dot(current));
+        current.addScaledVector(velocity, stepTime).normalize();
+        velocity.addScaledVector(current, -velocity.dot(current));
+      }
+    }
     worldNormal.copy(current).applyQuaternion(orientation);
     worldVelocity.copy(velocity).applyQuaternion(orientation);
     speed = velocity.length();
@@ -80,27 +67,10 @@ export function createMoonMotion() {
   return {
     orientation, worldNormal, worldVelocity, reset, step,
     get pose() { return { activity, phase, speed, time }; },
-    begin() { goal[0] = position[0]; goal[1] = position[1]; dragging = true; },
-    drag(x, y, reduced) {
-      if (reduced) {
-        delta.setFromEuler(new Euler(y, x, 0));
-        orientation.premultiply(delta).normalize();
-        current.copy(screenUp).applyQuaternion(inverse.copy(orientation).invert());
-        return;
-      }
-      goal[0] = position[0] + clamp(goal[0] - position[0] + x, -1.3, 1.3);
-      goal[1] = position[1] + clamp(goal[1] - position[1] + y, -.9, .9);
+    drag(x, y, immediate) {
+      delta.setFromEuler(dragAngles.set(y, x, 0));
+      goal.premultiply(delta).normalize();
+      if (immediate) orientation.copy(goal);
     },
-    end(flickX = 0, flickY = 0) {
-      if (dragging) {
-        [flickX, flickY].forEach((impulse, axis) => {
-          const limit = axis ? .85 : 1.55;
-          if (Math.abs(impulse) > Math.abs(rotationSpeed[axis])) {
-            rotationSpeed[axis] = clamp(impulse, -limit, limit);
-          }
-        });
-      }
-      dragging = false;
-    }
   };
 }

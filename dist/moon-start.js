@@ -5,7 +5,7 @@ let started = false;
 let fallback;
 
 function startFallback() {
-  fallback ??= import('./moon-fallback.js').then(({mountMoonFallback}) => {
+  fallback ??= import('./moon-fallback.js?v=steady-orbit').then(({mountMoonFallback}) => {
     mountMoonFallback(stage, controls);
     status.textContent = 'โหมดเบา · ลากหรือใช้ปุ่มลูกศรเพื่อหมุน';
   }).catch(() => {
@@ -22,7 +22,7 @@ async function start() {
   const deadline = setTimeout(() => startup.abort(), 3500);
   try {
     const first = await Promise.race([
-      import('./moon-viewer.js?v=quick-start').then(({mountMoon}) =>
+      import('./moon-viewer.js?v=steady-orbit').then(({mountMoon}) =>
         !startup.signal.aborted && mountMoon(stage, controls, startup.signal, startFallback)),
       new Promise(resolve => startup.signal.addEventListener('abort', () => resolve(false), {once: true}))
     ]);
