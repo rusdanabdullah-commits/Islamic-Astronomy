@@ -802,7 +802,8 @@
         "dist/moon-relief-2k.webp",
         "dist/moon-relief-4k.webp",
         "dist/moon-lroc.webp",
-        "dist/moon-lroc-2k.webp"
+        "dist/moon-lroc-2k.webp",
+        "dist/moon-lroc-1k.webp"
       ],
       "status": "VERIFIED_CUSTOM_LICENSE",
       "source": "https://svs.gsfc.nasa.gov/4720/",
