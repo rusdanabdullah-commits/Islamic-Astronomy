@@ -937,7 +937,7 @@
   <link rel="stylesheet" href="experience.css">
   <link rel="stylesheet" href="home-motion.css">
   <link rel="stylesheet" href="phenomena/style.css">
-  <link rel="stylesheet" href="exhibition.css?v=lunar-detail">
+  <link rel="stylesheet" href="exhibition.css?v=moon-quick-start">
   <link rel="stylesheet" href="instruments.css">
 </head>
 <body>
@@ -1022,7 +1022,7 @@
           <div class="moon-stage" role="group" aria-label="แบบจำลองดวงจันทร์กับนักบินอวกาศ ใช้ปุ่มลูกศรเพื่อหมุน">
             <img src="lunar-surface.webp" srcset="lunar-surface-small.webp 820w, lunar-surface.webp 1920w" sizes="(max-width: 799px) 88vw, 48vw" width="1920" height="1825" fetchpriority="high" alt="ภาพถ่ายดวงจันทร์เต็มดวง">
           </div>
-          <button type="button" class="falak-button" id="activate-moon" hidden>หมุนดวงจันทร์แบบ 3D</button>
+          <p id="moon-status" role="status"></p>
           <div class="moon-controls" hidden>
             <span>ลากดวงจันทร์หรือกดลูกศรเพื่อหมุน</span>
             <button type="button" data-moon-action="in">ซูมเข้า</button>
@@ -3375,18 +3375,6 @@
   <script src="navigation.js?v=menu-panel"></script>
   <script src="community.js"></script>
   <script src="exhibition.js"></script>
-  <script type="module">
-    const activate = document.getElementById('activate-moon');
-    const start = () => {
-      activate.hidden = true;
-      import('./moon-viewer.js?v=astronaut-framing').catch(() => { activate.hidden = false; });
-    };
-    if (matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) {
-      activate.hidden = false;
-      activate.addEventListener('click', start);
-    } else {
-      start();
-    }
-  </script>
+  <script type="module" src="moon-start.js"></script>
 </body>
 </html>

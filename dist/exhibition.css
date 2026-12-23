@@ -101,12 +101,12 @@
 .lunar-copy h1 { font-size: clamp(3.5rem,7.35vw,7.3rem); line-height: .89; text-wrap: balance; letter-spacing: -.052em; }
 .lunar-copy .eyebrow { color: var(--exhibit-gold); }
 .lunar-copy .arabic-identity { color: var(--exhibit-blue); }
-.lunar-actions .falak-button:not(.primary), #activate-moon {
+.lunar-actions .falak-button:not(.primary) {
   border-color: #8caddc;
   color: var(--exhibit-blue);
   background: #14264b;
 }
-.lunar-actions .falak-button:not(.primary):is(:hover,:focus-visible), #activate-moon:is(:hover,:focus-visible) {
+.lunar-actions .falak-button:not(.primary):is(:hover,:focus-visible) {
   background: #213968;
 }
 .lunar-portrait figcaption a { color: var(--exhibit-blue); }
@@ -118,7 +118,6 @@
   outline: 2px solid var(--exhibit-blue);
   outline-offset: 4px;
 }
-#activate-moon[hidden] { display: none; }
 .lunar-portrait { width: 100%; }
 .lunar-actions .falak-button { border-radius: 100px; padding-inline: 1.15rem; }
 .lunar-actions .primary { background: var(--exhibit-gold); border-color: var(--exhibit-gold); }
@@ -426,3 +425,5 @@
   gap: .5rem;
 }
 #mobile-navigation :focus-visible { outline: 2px solid var(--exhibit-blue); outline-offset: 2px; }
+#moon-status { margin: .3rem 0 0; font-size: .78rem; color: var(--exhibit-blue); }
+#moon-status:empty { display: none; }

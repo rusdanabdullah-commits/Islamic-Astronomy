@@ -2,10 +2,7 @@ import * as THREE from './vendor/three.module.min.js';
 import { createMoonMotion } from './moon-motion.js';
 import { createAstronaut } from './moon-astronaut.js';
 
-const stage = document.querySelector('.moon-stage');
-const controls = document.querySelector('.moon-controls');
-
-async function mountMoon() {
+export async function mountMoon(stage, controls, startupSignal, onContextLost) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const {clamp} = THREE.MathUtils;
   const scene = new THREE.Scene();
@@ -41,9 +38,11 @@ async function mountMoon() {
     renderer = new THREE.WebGLRenderer({alpha: true, antialias: true, powerPreference: 'default'});
     const canvas = renderer.domElement;
     canvas.setAttribute('aria-hidden', 'true');
+    startupSignal.addEventListener('abort', dispose, {once: true});
     canvas.addEventListener('webglcontextlost', event => {
       event.preventDefault();
       dispose();
+      onContextLost();
     }, {signal});
 
     const lowQuality = renderer.capabilities.maxTextureSize < 4096 || navigator.deviceMemory <= 4;
@@ -57,14 +56,13 @@ async function mountMoon() {
       else resources.add(texture);
       return texture;
     };
-    const [color, elevation] = await Promise.all([
-      load(lowQuality ? './moon-lroc-2k.webp' : './moon-lroc.webp'),
-      load(lowQuality ? './moon-relief-2k.webp' : './moon-relief-4k.webp')
-    ]);
+    const color = await load('./moon-lroc-1k.webp');
     if (signal.aborted) return;
-    color.colorSpace = THREE.SRGBColorSpace;
-    color.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
-    elevation.anisotropy = color.anisotropy;
+    const configureColor = texture => {
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
+    };
+    configureColor(color);
 
     const camera = new THREE.PerspectiveCamera(31, 1, .1, 20);
     const home = new THREE.Group();
@@ -72,7 +70,7 @@ async function mountMoon() {
     scene.add(home);
     const sphere = software ? [64, 40] : lowQuality ? [96, 64] : [128, 88];
     const moon = new THREE.Mesh(new THREE.SphereGeometry(1, ...sphere),
-      new THREE.MeshStandardMaterial({map: color, bumpMap: elevation, bumpScale: .075, roughness: 1}));
+      new THREE.MeshStandardMaterial({map: color, bumpScale: .075, roughness: 1}));
     home.add(moon);
 
     const motion = createMoonMotion();
@@ -149,7 +147,7 @@ async function mountMoon() {
           frameSamples = slowFrames = 0;
         }
       }
-      if (!reduced && (!software || idleFor <= 8)) frame = requestAnimationFrame(tick);
+      if (!reduced && (drag || idleFor <= 8)) frame = requestAnimationFrame(tick);
     }
 
     function requestFrame() {
@@ -173,7 +171,7 @@ async function mountMoon() {
 
     function finish(event) {
       if (!drag || (event && drag.id !== event.pointerId)) return;
-      const flick = event?.type === 'pointerup' && !reducedMotion.matches &&
+      const flick = event?.type === 'pointerup' && event.pointerType === 'mouse' && !reducedMotion.matches &&
         drag.sample && event.timeStamp - drag.sample.time < 85;
       motion.end(flick ? drag.sample.x : 0, flick ? drag.sample.y : 0);
       delete stage.dataset.dragging;
@@ -194,7 +192,7 @@ async function mountMoon() {
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
       const scale = 4.4 / Math.max(240, width);
-      motion.drag(dx * scale, dy * scale, reducedMotion.matches);
+      motion.drag(dx * scale, dy * scale, reducedMotion.matches || event.pointerType !== 'mouse');
       const sampleTime = Math.max(.012, (event.timeStamp - (drag.sample?.time ?? event.timeStamp - 16)) / 1000);
       drag.sample = {time: event.timeStamp, x: dx * scale / sampleTime * .4, y: dy * scale / sampleTime * .4};
       drag.x = event.clientX;
@@ -218,6 +216,30 @@ async function mountMoon() {
       requestFrame();
     }, {signal});
 
+    let detailLoading = false;
+    async function loadDetail() {
+      if (detailLoading || signal.aborted) return;
+      detailLoading = true;
+      try {
+        const [detail, relief] = await Promise.all([
+          load(lowQuality ? './moon-lroc-2k.webp' : './moon-lroc.webp'),
+          load(lowQuality ? './moon-relief-2k.webp' : './moon-relief-4k.webp')
+        ]);
+        if (signal.aborted) return;
+        configureColor(detail);
+        relief.anisotropy = detail.anisotropy;
+        moon.material.map = detail;
+        moon.material.bumpMap = relief;
+        moon.material.needsUpdate = true;
+        color.dispose();
+        resources.delete(color);
+        requestFrame();
+      } catch {
+        // Keep the interactive preview if a detail image is unavailable.
+        detailLoading = false;
+      }
+    }
+
     controls.addEventListener('click', event => {
       const action = event.target.closest('button')?.dataset.moonAction;
       if (!action) return;
@@ -226,6 +248,7 @@ async function mountMoon() {
         camera.position.z = 4.62;
         idleFor = 60;
       } else {
+        if (action === 'in') loadDetail();
         camera.position.z = clamp(camera.position.z + (action === 'in' ? -.34 : .34), 3.25, 6.2);
       }
       requestFrame();
@@ -248,16 +271,14 @@ async function mountMoon() {
       requestFrame();
     });
     intersectionObserver.observe(stage);
+    if (!lowQuality && !software && matchMedia('(pointer: fine)').matches &&
+        !navigator.connection?.saveData && !navigator.connection?.effectiveType?.endsWith('2g')) {
+      const upgrade = setTimeout(loadDetail, 1400);
+      signal.addEventListener('abort', () => clearTimeout(upgrade), {once: true});
+    }
+    return true;
   } catch {
     dispose();
+    return false;
   }
-}
-
-if (stage && controls) {
-  const entrance = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    entrance.disconnect();
-    mountMoon();
-  }, {rootMargin: '120px'});
-  entrance.observe(stage);
 }
