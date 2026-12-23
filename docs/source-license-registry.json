@@ -799,7 +799,8 @@
       "id": "lroc",
       "title": "CGI Moon Kit LROC and LOLA",
       "files": [
-        "dist/moon-lola.jpg",
+        "dist/moon-relief-2k.webp",
+        "dist/moon-relief-4k.webp",
         "dist/moon-lroc.webp",
         "dist/moon-lroc-2k.webp"
       ],
@@ -809,6 +810,7 @@
       "license": "NASA media guidelines",
       "creator": "NASA SVS / LRO",
       "attribution": "NASA SVS / LRO",
+      "modifications": "LOLA elevation ldem_16_uint.tif resampled and converted to lossless WebP in 2K and 4K",
       "checkedOn": "2026-12-12"
     },
     {

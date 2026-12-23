@@ -356,3 +356,73 @@
 @media (max-width: 680px) {
   .community-columns { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Keep the destination groups legible against the hero and within the viewport. */
+.site-header { border-block-end: 1px solid #8eabde35; }
+#desktop-navigation details[data-current] > summary { color: var(--exhibit-gold); }
+#desktop-navigation > a:is(:hover,:focus-visible,[aria-current]),
+#desktop-navigation details[open] > summary,
+#desktop-navigation summary:hover { background: #233555; }
+#desktop-navigation .nav-panel {
+  margin-block-start: .65rem;
+  padding: .65rem;
+  max-height: min(70dvh, 34rem);
+  overflow-y: auto;
+  background: #101d35;
+  border: 1px solid #657ca8;
+  box-shadow: 0 18px 48px #030813a8;
+  overscroll-behavior: contain;
+}
+#desktop-navigation .mega-panel { padding: .85rem; }
+#desktop-navigation .compact-panel { min-width: 15rem; }
+.site-nav .nav-panel a:not(.nav-exhibit a) {
+  width: auto;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .38rem .65rem;
+  border-radius: .45rem;
+}
+.site-nav .nav-panel a:not(.nav-exhibit a):is(:hover,:focus-visible,[aria-current]) {
+  color: #fff3d5;
+  background: #263b61;
+}
+.site-nav .nav-panel h2 a:not(.nav-exhibit a) { min-height: auto; padding-inline: 0; }
+.site-nav .nav-panel p { padding-inline: .05rem; }
+.mega-panel > section:is(:hover,:focus-within) { background: #233451; }
+.mega-panel > section { border: 1px solid #7189b039; }
+#mobile-navigation[open] {
+  inset-inline-start: auto;
+  background: #101d35;
+  padding: 0 1rem 1.25rem;
+}
+.mobile-nav-heading {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  padding: .75rem .25rem;
+  background: #101d35;
+  border-bottom: 1px solid #8eabde50;
+}
+.mobile-nav-heading button { min-width: 44px; padding: 0; font-size: 1.65rem; }
+#mobile-navigation .site-nav > a, #mobile-navigation summary {
+  justify-content: space-between;
+  padding-inline: .8rem;
+  border: 1px solid #657ca86b;
+  border-radius: .55rem;
+  margin-block-start: .6rem;
+}
+#mobile-navigation :is(details[open],details[data-current]) > summary,
+#mobile-navigation .site-nav > a[aria-current] {
+  background: #253a60;
+  color: var(--exhibit-gold);
+}
+#mobile-navigation .nav-panel {
+  padding: .6rem;
+  margin: .35rem 0 0 .5rem;
+  background: #152640;
+  border-color: #657ca86b;
+  border-inline-start: 2px solid #8eabde;
+  gap: .5rem;
+}
+#mobile-navigation :focus-visible { outline: 2px solid var(--exhibit-blue); outline-offset: 2px; }

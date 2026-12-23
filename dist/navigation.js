@@ -13,6 +13,15 @@
 
   function updateActiveRoute() {
     const route = location.hash.split('/')[0] || '#home';
+    for (const nav of [desktop, mobile]) {
+      nav.querySelectorAll('a[href^="#"]').forEach(link => {
+        if (link.hash === route) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      nav.querySelectorAll('details').forEach(group => {
+        group.toggleAttribute('data-current', Boolean(group.querySelector('[aria-current]')));
+      });
+    }
     const active = [...desktop.querySelectorAll('a[href^="#"]')].find(link => link.hash === route);
     const topLevel = active?.closest('details')?.querySelector('summary') || active;
     const visible = topLevel?.getClientRects().length;
